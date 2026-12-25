@@ -32,13 +32,13 @@ nav a{color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:8px;
 nav a:hover{border-color:var(--ln)}
 @media(max-width:760px){nav{margin:0;width:100%}nav a{padding:10px}}
 </style>
-<header><div class="w"><img src="img/logo.png" alt="Outer Space"><div><h1>Desafio dos 52 jogos em um ano</h1><p>Página não oficial do fórum Outer Space</p></div>
+<header><div class="w"><img src="logo.png" alt="Outer Space"><div><h1>Desafio dos 52 jogos em um ano</h1><p>Página não oficial do fórum Outer Space</p></div>
 <nav aria-label="Seções"><a href="#jogador">Jogador</a><a href="#rankings">Rankings</a><a href="#timeline">Timeline</a></nav></div></header>
 <p id="load" class="w" style="padding-block:40px">Carregando os jogos…</p>
 
 <main id="jogador" hidden>
 <style>
-.hero{background:linear-gradient(#07020f66,#07020fdd),url(img/fundo.jpg) center/cover}
+.hero{background:linear-gradient(#07020f66,#07020fdd),url(fundo.jpg) center/cover}
 .hero .w{padding-block:clamp(22px,3vw,40px)}
 .who{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px 28px;align-items:center;margin-top:24px}
 .av{width:clamp(88px,13vw,148px);aspect-ratio:1;border:4px solid var(--aq);outline:4px solid var(--pk);object-fit:cover;display:block;background:var(--pan2)}
@@ -128,7 +128,7 @@ nav a:hover{border-color:var(--ln)}
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), nf=n=>n.toLocaleString('pt-BR');
 const COR=['#ff6f86','#ffa856','#f4dc6a','#62b8ff','#8ffff0','#d794ff','#9be36b'];
 const METAS=[[1,'participou','Participou'],[26,'b26','26 jogos'],[52,'b52','52 jogos'],[70,'b70','70 jogos'],[100,'b100','100 jogos'],[150,'b150','150 jogos']];
-const IMG=n=>window.IMGS?.[n]||'img/'+n;
+const IMG=n=>window.IMGS?.[n]||n;
 let D=[],ANOS=[],JOG=[],LK={},ANT={},RAW=[],img={};
 const S={j:'',a:'',e:'badges',rd:'j',ra:'',rn:50,all:false};
 const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
@@ -166,7 +166,7 @@ const link=j=>/^https:\/\//.test(LK[j]||'')?LK[j]:'';
 const arq=u=>{const n=u.split('?')[0].split('/').pop();return/\.\w+$/.test(n)?n:n+'.jpg'};
 function iniciais(j){if(ini.has(j))return ini.get(j);const c=document.createElement('canvas');c.width=c.height=192;const x=c.getContext('2d');let h=0;for(const q of j)h=(h*31+q.codePointAt(0))%360;x.fillStyle=`hsl(${h} 45% 32%)`;x.fillRect(0,0,192,192);x.fillStyle='#fff';x.font='800 92px Saira,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText((j.match(/[\p{L}\p{N}]/gu)||['?']).slice(0,2).join('').toUpperCase(),96,102);ini.set(j,c);return c}
 function avatar(j){if(avc.has(j))return avc.get(j);
- if(!visto.has(j)){visto.add(j);const s=ls.get('av:'+j),l=[s,!window.DADOS&&link(j)&&'avatares/'+arq(link(j))].filter(Boolean);
+ if(!visto.has(j)){visto.add(j);const s=ls.get('av:'+j),l=[s,!window.DADOS&&link(j)&&'avatares/'+arq(link(j)),!window.DADOS&&link(j)&&arq(link(j))].filter(Boolean);
   const vai=()=>{const u=l.shift();if(!u)return;const i=new Image;i.onload=()=>{avc.set(j,i);if(S.j===j)assina()};i.onerror=vai;i.src=u};vai()}
  return iniciais(j)}
 const src=a=>a.toDataURL?a.toDataURL():a.src;
@@ -249,7 +249,7 @@ function timeline(){
 
 /* ---------- planilha ---------- */
 const script=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.append(s)});
-async function le(f,cols,aba){if(!window.XLSX)await script(window.DADOS||window.claude?'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js':'lib/xlsx.full.min.js');
+async function le(f,cols,aba){if(!window.XLSX)await script(window.DADOS||window.claude?'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js':'xlsx.full.min.js');
  const w=XLSX.read(await f.arrayBuffer()),n=w.SheetNames.includes(aba)?aba:w.SheetNames[0],t=XLSX.utils.sheet_to_json(w.Sheets[n],{header:1,defval:''}),cab=(t[0]||[]).map(x=>chave(lim(x))),ix=cols.map(c=>cab.indexOf(chave(c))),falta=cols.filter((c,i)=>ix[i]<0);
  if(falta.length)throw Error(`Na aba "${n}" faltou: ${falta.join(', ')}. Nada foi alterado.`);
  return t.slice(1).filter(r=>r.some(c=>c!=='')).map(r=>ix.map(i=>String(r[i]).trim()))}
