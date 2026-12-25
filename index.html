@@ -146,10 +146,11 @@ for(const [p,l] of Object.entries({
 const dev=s=>{s=DEV[s]||s;for(const p of['Ubisoft','Capcom','Bandai Namco'])if(s.startsWith(p+' '))return p;return s};
 const lim=s=>String(s??'').replace(/[\u2018\u2019\u00b4`]/g,"'").replace(/[\s\u00a0]+/g,' ').trim();
 const titulo=s=>lim(s).toLowerCase().replace(/(^|[^\p{L}\p{N}'])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/\b(ii|iii|iv|vi|vii|viii|ix|xi|xii|xiii|xiv|xv|xvi)\b/gi,m=>m.toUpperCase());
+const nome=s=>{s=lim(s);return s===s.toLowerCase()?titulo(s):s};
 const chave=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}+]/gu,'')||s;
 function une(rows,c){const g=new Map();for(const r of rows){const k=chave(r[c]);let m=g.get(k);if(!m)g.set(k,m=new Map());m.set(r[c],(m.get(r[c])||0)+1)}
  const best=new Map();for(const[k,m]of g)best.set(k,[...m].sort((a,b)=>b[1]-a[1])[0][0]);for(const r of rows)r[c]=best.get(chave(r[c]))}
-function prepara(raw){const rows=raw.map(r=>({g:titulo(r[0]),d:dev(lim(r[1])),t:lim(r[2]),j:lim(r[3]),o:lim(r[3]),l:lim(r[4]).slice(0,4),a:lim(r[5]).slice(0,4)})).filter(r=>r.g&&r.j&&/^\d{4}$/.test(r.a));
+function prepara(raw){const rows=raw.map(r=>({g:nome(r[0]),d:dev(lim(r[1])),t:lim(r[2]),j:lim(r[3]),o:lim(r[3]),l:lim(r[4]).slice(0,4),a:lim(r[5]).slice(0,4)})).filter(r=>r.g&&r.j&&/^\d{4}$/.test(r.a));
  for(const c of['g','d','t'])une(rows,c);return rows}
 
 const conta=(rows,c)=>{const m=new Map();for(const r of rows)if(r[c])m.set(r[c],(m.get(r[c])||0)+1);return[...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt'))};
