@@ -225,7 +225,7 @@ async function salva(nome,b){if(window.claude?.use){const d=await Promise.race([
 $('baixa').onclick=()=>{const c=document.createElement('canvas');desenha(c,1);const nome=`assinatura-${chave(S.j)||'jogador'}-${S.e==='hist'?'historico':sigAno()}.png`;
  c.toBlob(async b=>{const m=$('smsg');try{
   m.textContent='Preparando o arquivo…';await salva(nome,b);
-  m.textContent='Assinatura pronta: 700 × 110 pixels.'}catch{m.textContent='O download não foi concluído. Você também pode salvar pela prévia acima: botão direito, "Salvar imagem como".'}},'image/png')};
+  m.textContent='Assinatura pronta: 700 × 110 pixels.';evento('assinatura-'+S.e,'Baixou assinatura: '+EST.find(x=>x[0]===S.e)[1])}catch{m.textContent='O download não foi concluído. Você também pode salvar pela prévia acima: botão direito, "Salvar imagem como".'}},'image/png')};
 function meuAvatar(f){if(!f)return;const i=new Image,j=S.j;i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=192;const s=Math.min(i.width,i.height);c.getContext('2d').drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,192,192);avc.set(j,c);ls.set('av:'+j,c.toDataURL('image/jpeg',.9));assina();$('smsg').textContent='Avatar incluído na assinatura de '+j+'.'};i.onerror=()=>$('smsg').textContent='Não consegui abrir essa imagem.';i.src=URL.createObjectURL(f)}
 addEventListener('paste',e=>{const f=[...e.clipboardData.files].find(f=>f.type.startsWith('image/'));if(f&&!$('jogador').hidden){e.preventDefault();meuAvatar(f)}});
 
@@ -265,6 +265,11 @@ $('fk').onchange=async e=>{const f=e.target.files[0],m=$('km');if(!f)return;m.te
 function semLink(){const l=JOG.filter(j=>!link(j));$('ft').textContent=l.length?`${l.length} jogadores ainda sem link. Eles aparecem com as iniciais:`:'Todos os jogadores têm link.';$('fl').innerHTML=l.map(j=>`<li>${esc(j)} (${[...new Set(D.filter(r=>r.j===j).map(r=>r.a))].join(', ')})</li>`).join('')}
 $('dj').onclick=async()=>{try{await salva('dados.json',new Blob(['{"links":'+JSON.stringify(LK)+',\n"jogos":[\n'+RAW.map(r=>JSON.stringify(r)).join(',\n')+'\n]}'],{type:'application/json'}));$('dm').textContent='Arquivo gerado. Confira se o nome é exatamente dados.json antes de enviar.'}catch{$('dm').textContent='O download não foi concluído.'}};
 
+/* ---------- contador de visitas (GoatCounter, sem cookies) ---------- */
+const evento=(p,t)=>{try{window.goatcounter?.count?.({path:p,title:t,event:true})}catch{}};
+const evAba=()=>{const h=location.hash.slice(1);if(h==='rankings'||h==='timeline')evento('aba-'+h,'Abriu '+h)};
+if(location.hostname==='desafio52jogos.github.io'){window.goatcounter={path:'/'};const s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://desafio52jogos.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';s.onload=evAba;document.head.append(s)}
+
 /* ---------- navegação ---------- */
 const V=['jogador','rankings','timeline','planilha'];
 function rota(){const h=V.includes(location.hash.slice(1))?location.hash.slice(1):'jogador';V.forEach(v=>$(v).hidden=v!==h);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
@@ -275,7 +280,7 @@ function apelidos(rows){const g=new Map(),ult=new Map();ANT={};for(const r of ro
 function instala(rows){apelidos(rows);D=rows;ANOS=[...new Set(D.map(r=>r.a))].sort();const rk=conta(D,'j');JOG=rk.map(x=>x[0]).sort((a,b)=>a.localeCompare(b,'pt'));
  $('pj').innerHTML=JOG.map(j=>`<option>${esc(j)}</option>`).join('');const u=ANOS.at(-1);if(!JOG.includes(S.j)){S.j=conta(D.filter(r=>r.a===u),'j')[0][0]}S.a=u;S.ra=u;jogador();rankings();timeline();semLink()}
 $('pj').onchange=e=>{S.j=e.target.value;if(!S.a)S.a='';jogador()};
-addEventListener('hashchange',()=>{rota();scrollTo(0,0)});
+addEventListener('hashchange',()=>{rota();scrollTo(0,0);evAba()});
 (async()=>{try{
  const im=(k,u)=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>{img[k]=i;ok()};i.onerror=no;i.src=u});
  const [raw]=await Promise.all([window.DADOS||fetch('dados.json',{cache:'no-cache'}).then(r=>r.json()),...['logo','trofeu','participou','b26','b52','b70','b100','b150',...CQ.map(c=>'c-'+c[0])].map(k=>im(k,IMG(k+'.png'))),Promise.race([document.fonts.load('800 20px Saira').catch(()=>0),new Promise(r=>setTimeout(r,2500))])]);
