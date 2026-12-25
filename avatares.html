@@ -1,0 +1,4 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>avatares</title><meta name="viewport" content="width=device-width"><style>body{background:#07020f;color:#f6effa;font:16px system-ui;margin:24px}img{width:72px;height:72px;object-fit:cover;margin:3px}</style></head><body><h1>Cópia dos avatares</h1><p id="m">Carregando…</p><div id="d"></div><script>
+fetch('dados.json',{cache:'no-cache'}).then(r=>r.json()).then(({links})=>{const u=[...new Set(Object.values(links))];let ok=0,no=0;const s=()=>m.textContent=`${ok} de ${u.length} carregados`+(no?`, ${no} falharam`:'')+(ok+no===u.length?'. Agora aperte Ctrl+S e salve como "Página da Web, completa".':'…');
+for(const x of u)if(/^https:/.test(x)){const i=new Image;i.onload=()=>{ok++;s()};i.onerror=()=>{no++;i.remove();s()};i.src=x;i.title=x;d.append(i)}}).catch(()=>m.textContent='Não consegui ler o dados.json.')
+</script></body></html>

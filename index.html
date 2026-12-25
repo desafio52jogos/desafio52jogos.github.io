@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Desafio dos 52 jogos</title>
+<meta name="claude:search" content="Painel do Desafio dos 52 Jogos em um ano, página não oficial do fórum Outer Space. Mostra o perfil de cada jogador com badges por meta, rankings de jogadores, jogos, estúdios e gêneros, uma timeline por ano e um gerador de assinatura em PNG. Visual escuro, roxo e verde-água. Uma área do organizador lê a planilha Excel e gera os dados atualizados.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07020f;--pan:#170720;--pan2:#2a0b36;--ink:#f6effa;--mut:#bda9c8;--aq:#8ffff0;--pk:#ff4fa0;--ln:#44224f}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Saira,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.08;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.mut{color:var(--mut)}
+button,select,input,.file{font:inherit;color:var(--ink);background:var(--pan2);border:1px solid var(--ln);border-radius:8px;min-height:44px;padding:8px 14px}
+button,.file{cursor:pointer}button:hover,.file:hover{border-color:var(--aq)}
+[aria-pressed=true],[aria-current=page],.go{background:var(--aq)!important;color:#0b1a1c!important;border-color:var(--aq);font-weight:600}
+:focus-visible,.file:focus-within{outline:3px solid var(--pk);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.file{display:inline-flex;align-items:center;position:relative}.file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{border-bottom:1px solid var(--ln);background:var(--bg)}
+header .w{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding-block:14px}
+header img{height:40px;display:block}
+header h1{font-size:22px}header p{font-size:13px;color:var(--mut)}
+nav{display:flex;gap:6px;margin-left:auto;overflow-x:auto}
+nav a{color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:8px;border:1px solid transparent;white-space:nowrap}
+nav a:hover{border-color:var(--ln)}
+@media(max-width:760px){nav{margin:0;width:100%}nav a{padding:10px}}
+</style>
+<header><div class="w"><img src="img/logo.png" alt="Outer Space"><div><h1>Desafio dos 52 jogos em um ano</h1><p>Página não oficial do fórum Outer Space</p></div>
+<nav aria-label="Seções"><a href="#jogador">Jogador</a><a href="#rankings">Rankings</a><a href="#timeline">Timeline</a></nav></div></header>
+<p id="load" class="w" style="padding-block:40px">Carregando os jogos…</p>
+
+<main id="jogador" hidden>
+<style>
+.hero{background:linear-gradient(#07020f66,#07020fdd),url(img/fundo.jpg) center/cover}
+.hero .w{padding-block:clamp(22px,3vw,40px)}
+.who{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px 28px;align-items:center;margin-top:24px}
+.av{width:clamp(88px,13vw,148px);aspect-ratio:1;border:4px solid var(--aq);outline:4px solid var(--pk);object-fit:cover;display:block;background:var(--pan2)}
+#nome{font-size:clamp(30px,5vw,52px);overflow-wrap:anywhere}
+.tot{text-align:right}.tot b{display:block;font-size:clamp(56px,10vw,112px);line-height:.9;font-weight:800;color:var(--aq)}
+.track{position:relative;height:18px;border-radius:9px;background:var(--pan2);margin:104px 34px 40px 30px;border:1px solid var(--ln)}
+.track i{position:absolute;inset:0 auto 0 0;background:var(--aq);border-radius:9px}
+.ms{position:absolute;bottom:26px;transform:translateX(-50%);text-align:center}
+.ms img{height:66px;display:block;margin:auto}.ms span{position:absolute;top:92px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:14px;font-weight:600}
+.ms.off img{filter:grayscale(1) brightness(.45);opacity:.6}.ms.off span{color:var(--mut);font-weight:400}
+@media(max-width:620px){.who{grid-template-columns:auto minmax(0,1fr)}.tot{grid-column:1/-1;text-align:left;display:flex;align-items:end;gap:14px}.ms img{height:34px}.track{margin:66px 24px 38px 20px}.ms span{top:60px;font-size:13px}}
+</style>
+<section class="hero"><div class="w">
+<div class="row"><label for="pj">Jogador</label><select id="pj" style="max-width:260px"></select><div class="row" id="pa" role="group" aria-label="Ano do desafio"></div></div>
+<div class="who"><img class="av" id="av" alt=""><div><h2 id="nome"></h2><p id="frase"></p></div><div class="tot"><b id="n"></b><span id="nl"></span></div></div>
+<div class="track" id="track"></div>
+</div></section>
+<style>
+.cq{background:var(--bg)}.cq .w{padding-block:32px 36px}
+#cq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 24px;margin-top:18px}
+#cq div{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;align-items:center}#cq img{width:74px;display:block}#cq b{display:block;line-height:1.2}#cq small{font-size:14px;color:var(--mut);line-height:1.35;display:block}
+#cq .off img{filter:grayscale(1) brightness(.5);opacity:.6}#cq .off b{color:var(--mut);font-weight:400}
+@media(max-width:1000px){#cq{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){#cq{gap:16px 10px}#cq div{grid-template-columns:48px minmax(0,1fr);gap:8px}#cq img{width:48px}}
+</style>
+<section class="cq"><div class="w"><h2>Conquistas</h2><p class="mut" id="cqt"></p><div id="cq"></div></div></section>
+<style>
+.sig{background:var(--pan)}.sig .w{padding-block:36px}
+#baixa{background:var(--pk)!important;border-color:var(--pk);color:#1a0410!important}
+#cv{width:100%;max-width:1050px;display:block;margin:18px 0;border:1px solid var(--ln)}
+</style>
+<section class="sig"><div class="w"><h2>Assinatura para o fórum</h2><p class="mut" id="sigano"></p>
+<canvas id="cv" width="1400" height="220" role="img" aria-label="Prévia da assinatura"></canvas>
+<div class="row"><div class="row" id="est" role="group" aria-label="Modelo da assinatura"></div>
+<button class="go" id="baixa">Baixar PNG</button></div><p id="smsg" class="mut" role="status" style="margin-top:10px"></p></div></section>
+<style>
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;padding-block:40px}
+@media(max-width:860px){.g{grid-template-columns:minmax(0,1fr)}}
+.b{margin-top:10px}.b div{display:flex;justify-content:space-between;gap:10px;font-size:15px}.b u{display:block;height:8px;border-radius:4px;background:var(--aq);text-decoration:none;min-width:3px}
+.mini{width:26px;height:26px;object-fit:cover;vertical-align:middle;margin-right:8px;background:var(--pan2);border-radius:3px}
+.jogos{columns:3 280px;column-gap:36px;list-style:none;margin:16px 0 0;padding:0}.jogos li{break-inside:avoid;padding:7px 0;border-bottom:1px solid var(--ln);overflow-wrap:anywhere}.jogos small{display:block;color:var(--mut);font-size:14px}
+</style>
+<div class="w"><div class="g"><section><h3>Jogos por ano</h3><div id="c1"></div></section><section><h3>Gêneros preferidos</h3><div id="c2"></div></section><section><h3>Estúdios preferidos</h3><div id="c3"></div></section></div>
+<section style="padding-bottom:56px"><div class="row" style="justify-content:space-between"><h2>Jogos zerados</h2><input id="qj" type="search" placeholder="Buscar jogo ou estúdio" aria-label="Buscar nos jogos deste jogador"></div><ul class="jogos" id="lj"></ul><button id="mj" style="margin-top:16px">Mostrar todos</button></section></div>
+</main>
+
+<main id="rankings" hidden>
+<style>
+#rankings .w{padding-block:32px 56px}#rankings .row{margin-top:14px}
+#rk{list-style:none;padding:0;margin:20px 0}
+#rk li{display:grid;grid-template-columns:44px minmax(110px,250px) minmax(0,1fr) 56px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--ln)}
+#rk .p{font-weight:800;font-size:20px;color:var(--mut)}#rk .top .p{color:var(--aq)}
+#rk .t{text-align:right;font-weight:800;font-size:19px}
+#rk .bar{display:flex;height:18px;gap:1px}#rk .bar i{display:block}
+#rk .mini{width:32px;height:32px}#tl li:first-child .mini{width:44px;height:44px}#tl ol li{align-items:center;padding:2px 0}#rk a{color:var(--ink);overflow-wrap:anywhere;text-underline-offset:3px}#rk span{overflow-wrap:anywhere}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}.lg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px}
+@media(max-width:560px){#rk li{grid-template-columns:32px minmax(0,1fr) 48px;gap:4px 10px}#rk .bar{grid-column:2/4;grid-row:2;height:10px}}
+</style>
+<div class="w"><h2 id="rt"></h2><div class="row" id="rd" role="group" aria-label="Tipo de ranking"></div><div class="row"><div class="row" id="ra" role="group" aria-label="Ano" style="margin:0"></div><input id="qr" type="search" placeholder="Buscar no ranking" aria-label="Buscar no ranking"></div>
+<div class="lg" id="lg" style="margin-top:16px"></div><ol id="rk"></ol><button id="mr">Mostrar mais</button></div>
+</main>
+
+<main id="timeline" hidden>
+<style>
+#timeline .w{padding-block:32px 56px}
+.kf{display:flex;flex-wrap:wrap;gap:18px 48px;margin:22px 0 30px}.kf b{display:block;font-size:clamp(34px,5vw,54px);line-height:1;font-weight:800;color:var(--aq)}
+#tl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(252px,1fr);gap:14px;overflow-x:auto;padding-bottom:10px}#tl ol span:first-child{display:flex;align-items:center}#tl .mini{flex:none}
+#tl article{background:var(--pan);border-top:6px solid;padding:18px}
+#tl h3{font-size:38px}#tl dl{margin:0}#tl dt{color:var(--mut);font-size:14px;margin-top:14px}#tl dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+#tl ol{list-style:none;margin:0;padding:0}#tl ol li{display:flex;justify-content:space-between;gap:8px}#tl ol li:first-child{font-size:17px;font-weight:800;color:var(--aq)}#tl ol span:last-child{flex:none}
+</style>
+<div class="w"><h2>O desafio, ano a ano</h2><div class="kf" id="kf"></div><div id="tl" tabindex="0" role="region" aria-label="Resumo por ano, do mais recente ao mais antigo"></div></div>
+</main>
+
+<main id="planilha" hidden>
+<style>#planilha .w{padding-block:32px 72px}#planilha p{max-width:66ch;margin-top:12px}#pm{font-weight:600}</style>
+<style>#planilha ol{padding-left:22px;max-width:70ch}#planilha li{margin-top:26px}#planilha li p{margin-top:8px}#fl{columns:3 200px;padding:0;list-style:none}#fl li{margin:0;padding:4px 0}</style>
+<div class="w"><h2>Atualizar o desafio</h2>
+<p>Os arquivos são lidos só neste navegador. Nada muda para os visitantes até você enviar o novo dados.json ao GitHub.</p>
+<ol><li><h3>Jogos</h3><p>O Excel geral, com as colunas Jogo, Desenvolvedora, Gênero, Jogador, Lançamento e Desafio.</p><p><span class="file go">Escolher planilha de jogos<input type="file" id="fx" accept=".xlsx,.xls,.csv" aria-label="Escolher planilha de jogos"></span></p><p id="pm" role="status"></p></li>
+<li><h3>Links dos avatares</h3><p>Só quando houver gente nova. Colunas Jogador e URL. Os links já cadastrados são mantidos.</p><p><span class="file">Escolher planilha de links<input type="file" id="fk" accept=".xlsx,.xls,.csv" aria-label="Escolher planilha de links"></span></p><p id="km" role="status"></p><p id="ft"></p><ul id="fl"></ul></li>
+<li><h3>Conferir e baixar</h3><p>Veja o resultado nas outras abas. Se estiver certo, baixe o arquivo e envie ao GitHub no lugar do antigo.</p><p><button id="dj">Baixar dados.json</button></p><p id="dm" role="status"></p></li></ol></div>
+</main>
+<footer class="w" style="padding-block:24px 40px;border-top:1px solid var(--ln)"><a href="#planilha" style="color:var(--mut)">Área do organizador</a></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), nf=n=>n.toLocaleString('pt-BR');
+const COR=['#ff6f86','#ffa856','#f4dc6a','#62b8ff','#8ffff0','#d794ff','#9be36b'];
+const METAS=[[1,'participou','Participou'],[26,'b26','26 jogos'],[52,'b52','52 jogos'],[70,'b70','70 jogos'],[100,'b100','100 jogos'],[150,'b150','150 jogos']];
+const IMG=n=>window.IMGS?.[n]||'img/'+n;
+let D=[],ANOS=[],JOG=[],LK={},ANT={},RAW=[],img={};
+const S={j:'',a:'',e:'badges',rd:'j',ra:'',rn:50,all:false};
+const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+
+/* ---------- limpeza: as mesmas regras do Power Query, mais a união de grafias ---------- */
+const DEV={};
+for(const [p,l] of Object.entries({
+ 'Nintendo':'Game Freak|HAL Laboratory|Intelligent Systems|Nintendo EAD|Nintendo EPD|1-UP Studio',
+ 'Activision':'Infinity Ward|Treyarch|Raven Software|Beenox|Sledgehammer Games|Toys for Bob',
+ 'PlayStation Studios':'Naughty Dog|Santa Monica Studio|Insomniac Games|Guerrilla Games|Sucker Punch Productions|Polyphony Digital',
+ 'Electronic Arts':'BioWare|DICE|Respawn Entertainment|Codemasters|EA Canada|EA Sports',
+ 'Sega':'Atlus|Ryu Ga Gotoku Studio|Creative Assembly',
+ 'Ubisoft':'Ubisoft Montreal|Ubisoft Quebec|Massive Entertainment',
+ 'Take-Two Interactive':'Rockstar Games|Rockstar North|2K Games|2K'}))for(const x of l.split('|'))DEV[x]=p;
+const dev=s=>{s=DEV[s]||s;for(const p of['Ubisoft','Capcom','Bandai Namco'])if(s.startsWith(p+' '))return p;return s};
+const lim=s=>String(s??'').replace(/[\u2018\u2019\u00b4`]/g,"'").replace(/[\s\u00a0]+/g,' ').trim();
+const titulo=s=>lim(s).toLowerCase().replace(/(^|[^\p{L}\p{N}'])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/\b(ii|iii|iv|vi|vii|viii|ix|xi|xii|xiii|xiv|xv|xvi)\b/gi,m=>m.toUpperCase());
+const chave=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}+]/gu,'')||s;
+function une(rows,c){const g=new Map();for(const r of rows){const k=chave(r[c]);let m=g.get(k);if(!m)g.set(k,m=new Map());m.set(r[c],(m.get(r[c])||0)+1)}
+ const best=new Map();for(const[k,m]of g)best.set(k,[...m].sort((a,b)=>b[1]-a[1])[0][0]);for(const r of rows)r[c]=best.get(chave(r[c]))}
+function prepara(raw){const rows=raw.map(r=>({g:titulo(r[0]),d:dev(lim(r[1])),t:lim(r[2]),j:lim(r[3]),o:lim(r[3]),l:lim(r[4]).slice(0,4),a:lim(r[5]).slice(0,4)})).filter(r=>r.g&&r.j&&/^\d{4}$/.test(r.a));
+ for(const c of['g','d','t'])une(rows,c);return rows}
+
+const conta=(rows,c)=>{const m=new Map();for(const r of rows)if(r[c])m.set(r[c],(m.get(r[c])||0)+1);return[...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt'))};
+const lider=l=>{const t=l.filter(x=>x[1]===l[0][1]).map(x=>x[0]);return t.join(', ')+' ('+l[0][1]+')'};
+const cor=a=>COR[(a-2021+700)%7];
+const bot=(el,ops,at,fn)=>{el.innerHTML=ops.map(([v,t])=>`<button data-v="${esc(v)}" aria-pressed="${v===at}">${esc(t)}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)fn(b.dataset.v)}};
+const barras=(el,l,c)=>{const m=Math.max(1,...l.map(x=>x[1]));el.innerHTML=l.map(([k,n])=>`<div class="b"><div><span>${esc(k)}</span><b>${n}</b></div><u style="width:${n/m*100}%;background:${c?c(k):'var(--aq)'}"></u></div>`).join('')};
+
+/* ---------- avatar ----------
+ Na tela, a foto vem direto do link do fórum e muda junto com ele.
+ No PNG o navegador só aceita imagem do próprio site: a foto colada pela pessoa ou a cópia em avatares/. */
+const avc=new Map(),ini=new Map(),visto=new Set();
+const link=j=>/^https:\/\//.test(LK[j]||'')?LK[j]:'';
+const arq=u=>{const n=u.split('?')[0].split('/').pop();return/\.\w+$/.test(n)?n:n+'.jpg'};
+function iniciais(j){if(ini.has(j))return ini.get(j);const c=document.createElement('canvas');c.width=c.height=192;const x=c.getContext('2d');let h=0;for(const q of j)h=(h*31+q.codePointAt(0))%360;x.fillStyle=`hsl(${h} 45% 32%)`;x.fillRect(0,0,192,192);x.fillStyle='#fff';x.font='800 92px Saira,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText((j.match(/[\p{L}\p{N}]/gu)||['?']).slice(0,2).join('').toUpperCase(),96,102);ini.set(j,c);return c}
+function avatar(j){if(avc.has(j))return avc.get(j);
+ if(!visto.has(j)){visto.add(j);const s=ls.get('av:'+j),l=[s,!window.DADOS&&link(j)&&'avatares/'+arq(link(j))].filter(Boolean);
+  const vai=()=>{const u=l.shift();if(!u)return;const i=new Image;i.onload=()=>{avc.set(j,i);if(S.j===j)assina()};i.onerror=vai;i.src=u};vai()}
+ return iniciais(j)}
+const src=a=>a.toDataURL?a.toDataURL():a.src;
+const mini=j=>`<img class="mini" loading="lazy" alt="" data-i="${esc(j)}" src="${esc(link(j)||src(iniciais(j)))}">`;
+document.addEventListener('error',e=>{const t=e.target;if(t.dataset?.i){const j=t.dataset.i;delete t.dataset.i;t.src=src(iniciais(j))}},true);
+function foto(){const e=$('av'),own=ls.get('av:'+S.j);e.dataset.i=S.j;e.src=own||link(S.j)||src(iniciais(S.j));e.alt='Avatar de '+S.j}
+
+/* ---------- jogador ---------- */
+function jogador(){
+ const meus=D.filter(r=>r.j===S.j),pa=conta(meus,'a').sort((a,b)=>a[0]-b[0]),anos=pa.map(x=>x[0]);
+ if(S.a&&!anos.includes(S.a))S.a=anos.at(-1);
+ ls.set('j',S.j);ls.set('a',S.a);$('pj').value=S.j;
+ bot($('pa'),[...anos.map(a=>[a,a]),['','Todos']],S.a,v=>{S.a=v;jogador()});
+ const v=S.a?meus.filter(r=>r.a===S.a):meus,melhor=[...pa].sort((a,b)=>b[1]-a[1])[0],nb=S.a?v.length:melhor[1];
+ $('nome').textContent=S.j;foto();$('n').textContent=v.length;$('nl').textContent=S.a?'jogos em '+S.a:'jogos desde '+anos[0];
+ if(S.a){const rk=conta(D.filter(r=>r.a===S.a),'j'),pos=1+rk.filter(x=>x[1]>v.length).length,f=52-v.length;$('frase').textContent=`${pos}º entre ${rk.length} participantes. `+(f>0?(f>1?`Faltaram ${f} para os 52.`:`Faltou 1 para os 52.`):f?`Passou da meta em ${-f}.`:'Bateu a meta na conta exata.')}
+ else $('frase').textContent=`${anos.length} ${anos.length>1?'desafios':'desafio'}. Melhor ano: ${melhor[0]}, com ${melhor[1]}. As badges abaixo são desse ano.`;
+ $('track').innerHTML=`<i style="width:${Math.min(100,nb/1.5)}%"></i>`+METAS.map(([m,f,t])=>`<div class="ms ${nb>=m?'':'off'}" style="left:${m/1.5}%"><img src="${IMG(f+'.png')}" alt="${t}${nb>=m?'':' (não alcançada)'}"><span>${m===1?'Início':m}</span></div>`).join('');
+ barras($('c1'),pa,cor);barras($('c2'),conta(v,'t').slice(0,6));barras($('c3'),conta(v,'d').slice(0,6));
+ mostraCq();S.all=false;if(ANT[S.j])$('frase').textContent+=` Antes: ${ANT[S.j].join(', ')}.`;lista(v);$('qj').oninput=()=>lista(v);$('mj').onclick=()=>{S.all=true;lista(v)};assina()}
+function lista(v){const q=chave($('qj').value.trim()||'~'),b=$('qj').value.trim();const l=v.filter(r=>!b||chave(r.g+r.d).includes(q)).sort((x,y)=>x.g.localeCompare(y.g,'pt',{numeric:true}));const m=S.all?l:l.slice(0,60);
+ $('lj').innerHTML=m.map(r=>`<li>${esc(r.g)}<small>${esc(r.d)}, ${esc(r.l)}${S.a?'':' · zerado em '+esc(r.a)}</small></li>`).join('')||'<li>Nenhum jogo encontrado.</li>';$('mj').hidden=l.length<=m.length;$('mj').textContent=`Mostrar todos os ${l.length}`}
+
+/* ---------- conquistas ---------- */
+const CQ=[['retro','Retrô'],['antenado','Antenado'],['fa','Fã de carteirinha','Fã'],['ecletico','Eclético'],['maratona','Maratonista'],['campeao','Campeão do ano','Campeão'],['veterano','Veterano'],['lenda','Lenda']];
+function doAno(j,a){const v=D.filter(r=>r.j===j&&r.a===a),n=v.filter(r=>+r.l<2000).length,l=v.filter(r=>r.l===a).length,d=conta(v,'d')[0],t=new Set(v.map(r=>r.t)).size,g=conta(v,'g')[0],rk=conta(D.filter(r=>r.a===a),'j'),pos=1+rk.filter(x=>x[1]>v.length).length;
+ return{retro:[n>=20,`${n} de 20 jogos lançados antes de 2000`,`${n} jogos de antes de 2000`],antenado:[l>=10,`${l} de 10 lançamentos do ano`,`${l} lançamentos do ano`],fa:[d[1]>=10,`${d[1]} de 10 jogos do mesmo estúdio`,`${d[1]} jogos: ${d[0]}`],ecletico:[t>=20,`${t} de 20 gêneros`,`${t} gêneros diferentes`],maratona:[g[1]>=3,`Zerar o mesmo jogo 3 vezes`,`${g[0]}, ${g[1]} vezes`],campeao:[pos===1,`Terminar em 1º (ficou em ${pos}º)`,`1º lugar em ${a}`]}}
+function conquistas(j,a){const meus=[...new Set(D.filter(r=>r.j===j).map(r=>r.a))].sort(),q52=meus.filter(y=>D.filter(r=>r.j===j&&r.a===y).length>=52).length,T=ANOS.length,o={};
+ if(a)Object.assign(o,doAno(j,a));else{const m=meus.map(y=>[y,doAno(j,y)]);for(const k in m[0][1]){const w=m.filter(x=>x[1][k][0]).map(x=>x[0]);o[k]=[w.length>0,'Ainda não conquistada','Em '+w.join(', ')]}}
+ o.veterano=[meus.length===T,`Participou de ${meus.length} dos ${T} desafios`,`Participou dos ${T} desafios`];o.lenda=[q52===T,`52+ em ${q52} dos ${T} anos`,`52+ em todos os ${T} anos`];
+ return CQ.map(([k,n,c])=>({k,n,c:c||n,ok:o[k][0],t:o[k][0]?o[k][2]:o[k][1]}))}
+function mostraCq(){const l=conquistas(S.j,S.a),n=l.filter(x=>x.ok).length;$('cqt').textContent=`${n} de ${l.length}`+(S.a?` em ${S.a}. Veterano e Lenda contam a carreira toda.`:' somando todos os anos.');
+ $('cq').innerHTML=[...l].sort((a,b)=>b.ok-a.ok).map(x=>`<div class="${x.ok?'':'off'}"><img src="${IMG('c-'+x.k+'.png')}" alt=""><span><b>${x.n}</b><small>${esc(x.t)}</small></span></div>`).join('')}
+
+/* ---------- assinatura ---------- */
+const EST=[['badges','Badges'],['conq','Conquistas'],['hist','Histórico'],['claro','Troféu claro'],['escuro','Troféu escuro']];
+const sigAno=()=>S.a||D.filter(r=>r.j===S.j).reduce((m,r)=>r.a>m?r.a:m,'');
+function desenha(c,k){
+ const W=700,H=110;c.width=W*k;c.height=H*k;const x=c.getContext('2d');x.scale(k,k);x.imageSmoothingQuality='high';
+ const meus=D.filter(r=>r.j===S.j),a=sigAno(),h=S.e==='hist',n=h?meus.length:meus.filter(r=>r.a===a).length,dk=S.e==='escuro',ink=dk?'#fff':'#10132b',sub=dk?'#ddd':'#4a4d5e';
+ const T=(s,px,py,sz,wt=600,al='center',col=ink,mw)=>{x.fillStyle=col;x.textAlign=al;x.textBaseline='alphabetic';do x.font=`${wt} ${sz}px Saira,sans-serif`;while(mw&&x.measureText(s).width>mw&&--sz>8);x.fillText(s,px,py)};
+ const I=(i,cx,cy,mw,mh)=>{const s=Math.min(mw/i.width,mh/i.height);x.drawImage(i,cx-i.width*s/2,cy-i.height*s/2,i.width*s,i.height*s)};
+ x.fillStyle=dk?'#4b4b52':'#fff';x.fillRect(0,0,W,H);x.fillStyle=dk?'#6d6d75':'#e6e6ea';x.fillRect(0,0,W,24);x.strokeStyle=dk?'#888':'#b9b9c2';x.strokeRect(.5,.5,W-1,H-1);
+ const av=avatar(S.j),s=Math.min(av.width,av.height)||1;x.fillStyle=dk?'#ddd':'#8a8a96';x.fillRect(14,8,78,78);if(av.width)x.drawImage(av,(av.width-s)/2,(av.height-s)/2,s,s,16,10,74,74);
+ T(S.j,53,102,12,600,'center',ink,98);
+ T('Desafio dos 52 jogos em um ano'+(h?'':' · '+a),345,17,14,800);
+ I(img.logo,638,24,84,38);T('Total de jogos',638,60,12,400,'center',sub);T(String(n),638,92,32,800);
+ if(h){const l=ANOS.slice(-7),st=460/l.length;l.forEach((y,i)=>{const q=meus.filter(r=>r.a===y).length,X=115+st*(i+.5);T(q?String(q):'–',X,70,Math.min(32,st*.42),800,'center',q>=52?'#a5126a':ink);T(y,X,95,13,400,'center',sub)})}
+ else if(S.e==='badges'){const l=METAS.filter(m=>n>=m[0]),st=Math.min(92,456/l.length);l.forEach(([m,f,t],i)=>{const X=345+(i-(l.length-1)/2)*st;I(img[f],X,58,74,66);T(t,X,103,12,600,'center',sub,st-4)})}
+ else if(S.e==='conq'){const l=conquistas(S.j,a).filter(x=>x.ok),st=Math.min(92,456/(l.length||1));if(!l.length)T('Nenhuma conquista em '+a+' ainda',345,72,16,600,'center',sub);l.forEach((x,i)=>{const X=345+(i-(l.length-1)/2)*st;I(img['c-'+x.k],X,58,Math.min(74,st+10),66);T(x.c,X,103,12,600,'center',sub,st-4)})}
+ else{I(img.trofeu,155,63,60,80);x.strokeStyle=dk?'#aaa':'#b9b9c2';x.beginPath();x.moveTo(205,40);x.lineTo(565,40);x.moveTo(205,92);x.lineTo(565,92);x.stroke();T(S.j,385,76,30,800,'center',ink,350)}
+}
+function assina(){bot($('est'),EST,S.e,v=>{S.e=v;assina()});$('sigano').textContent=S.e==='hist'?'Todos os anos, com destaque para os que bateram 52.':`Referente ao desafio de ${sigAno()}. Troque o ano lá em cima para gerar outra.`;desenha($('cv'),2);$('smsg').textContent=avc.has(S.j)?'':'A foto desta pessoa ainda não tem cópia no site, por isso a assinatura sai com as iniciais. Para incluir agora: clique com o botão direito na foto lá em cima, escolha "Copiar imagem" e cole nesta página com Ctrl+V.'}
+async function salva(nome,b){if(window.claude?.use){const d=await Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(r,8000,null))]);if(!d)throw 0;await d.save({filename:nome,data:b})}else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nome;a.click()}}
+$('baixa').onclick=()=>{const c=document.createElement('canvas');desenha(c,1);const nome=`assinatura-${chave(S.j)||'jogador'}-${S.e==='hist'?'historico':sigAno()}.png`;
+ c.toBlob(async b=>{const m=$('smsg');try{
+  m.textContent='Preparando o arquivo…';await salva(nome,b);
+  m.textContent='Assinatura pronta: 700 × 110 pixels.'}catch{m.textContent='O download não foi concluído. Você também pode salvar pela prévia acima: botão direito, "Salvar imagem como".'}},'image/png')};
+function meuAvatar(f){if(!f)return;const i=new Image,j=S.j;i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=192;const s=Math.min(i.width,i.height);c.getContext('2d').drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,192,192);avc.set(j,c);ls.set('av:'+j,c.toDataURL('image/jpeg',.9));assina();$('smsg').textContent='Avatar incluído na assinatura de '+j+'.'};i.onerror=()=>$('smsg').textContent='Não consegui abrir essa imagem.';i.src=URL.createObjectURL(f)}
+addEventListener('paste',e=>{const f=[...e.clipboardData.files].find(f=>f.type.startsWith('image/'));if(f&&!$('jogador').hidden){e.preventDefault();meuAvatar(f)}});
+
+/* ---------- rankings ---------- */
+const DIM=[['j','Jogadores'],['g','Jogos'],['d','Estúdios'],['t','Gêneros'],['l','Ano de lançamento']];
+function rankings(){
+ bot($('rd'),DIM,S.rd,v=>{S.rd=v;S.rn=50;$('qr').value='';rankings()});bot($('ra'),[...ANOS.map(a=>[a,a]),['','Todos']],S.ra,v=>{S.ra=v;S.rn=50;rankings()});
+ $('rt').textContent='Ranking de '+DIM.find(d=>d[0]===S.rd)[1].toLowerCase()+(S.ra?' em '+S.ra:', todos os anos');
+ $('lg').innerHTML=S.ra?'':ANOS.map(a=>`<span><i style="background:${cor(a)}"></i>${a}</span>`).join('');
+ const v=S.ra?D.filter(r=>r.a===S.ra):D,l=conta(v,S.rd),mx=l[0]?.[1]||1,per=new Map();for(const r of v){const k=r[S.rd]+'\u0001'+r.a;per.set(k,(per.get(k)||0)+1)}
+ let pos=0,ant=-1;const c=l.map(([k,n],i)=>{if(n!==ant){pos=i+1;ant=n}return[k,n,pos]}),q=$('qr').value.trim(),f=q?c.filter(x=>chave(x[0]).includes(chave(q))):c;
+ $('rk').innerHTML=f.slice(0,S.rn).map(([k,n,p])=>`<li class="${p<4?'top':''}"><span class="p">${p}º</span>${S.rd==='j'?`<span>${mini(k)}<a href="#jogador" data-j="${esc(k)}">${esc(k)}</a></span>`:`<span>${esc(k)}</span>`}<span class="bar">${(S.ra?[S.ra]:ANOS).map(a=>{const y=per.get(k+'\u0001'+a);return y?`<i title="${a}: ${y}" style="width:${y/mx*100}%;background:${cor(a)}"></i>`:''}).join('')}</span><span class="t">${nf(n)}</span></li>`).join('')||'<li><span></span><span>Nada encontrado.</span></li>';
+ $('mr').hidden=f.length<=S.rn}
+$('mr').onclick=()=>{S.rn+=100;rankings()};$('qr').oninput=()=>{S.rn=50;rankings()};
+$('rk').onclick=e=>{const a=e.target.closest('[data-j]');if(a){S.j=a.dataset.j;S.a=S.ra;jogador();scrollTo(0,0)}};
+
+/* ---------- timeline ---------- */
+function timeline(){
+ $('kf').innerHTML=[[JOG.length,'participantes'],[D.length,'jogos zerados'],[new Set(D.map(r=>r.g)).size,'títulos diferentes'],[new Set(D.map(r=>r.d)).size,'estúdios']].map(([n,t])=>`<div><b>${nf(n)}</b>${t}</div>`).join('');
+ $('tl').innerHTML=[...ANOS].reverse().map(a=>{const v=D.filter(r=>r.a===a),j=conta(v,'j'),c3=j[Math.min(2,j.length-1)][1],m=j.filter(x=>x[1]>=52).length;
+ return`<article style="border-color:${cor(a)}"><h3>${a}</h3><dl><dt>Pódio</dt><dd><ol>${j.filter(x=>x[1]>=c3).map(x=>`<li><span>${mini(x[0])}${esc(x[0])}</span><span>${x[1]}</span></li>`).join('')}</ol></dd><dt>Bateram os 52</dt><dd>${m} de ${j.length} participantes</dd><dt>Jogos zerados</dt><dd>${nf(v.length)}</dd><dt>Jogo mais zerado</dt><dd>${esc(lider(conta(v,'g')))}</dd><dt>Estúdio</dt><dd>${esc(lider(conta(v,'d')))}</dd><dt>Gênero</dt><dd>${esc(lider(conta(v,'t')))}</dd></dl></article>`}).join('')}
+
+/* ---------- planilha ---------- */
+const script=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.append(s)});
+async function le(f,cols,aba){if(!window.XLSX)await script(window.DADOS||window.claude?'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js':'lib/xlsx.full.min.js');
+ const w=XLSX.read(await f.arrayBuffer()),n=w.SheetNames.includes(aba)?aba:w.SheetNames[0],t=XLSX.utils.sheet_to_json(w.Sheets[n],{header:1,defval:''}),cab=(t[0]||[]).map(x=>chave(lim(x))),ix=cols.map(c=>cab.indexOf(chave(c))),falta=cols.filter((c,i)=>ix[i]<0);
+ if(falta.length)throw Error(`Na aba "${n}" faltou: ${falta.join(', ')}. Nada foi alterado.`);
+ return t.slice(1).filter(r=>r.some(c=>c!=='')).map(r=>ix.map(i=>String(r[i]).trim()))}
+const erro=x=>x.message?.startsWith('Na aba')?x.message:'Não consegui ler esse arquivo. Confira se é a planilha certa.';
+$('fx').onchange=async e=>{const f=e.target.files[0],m=$('pm');if(!f)return;m.textContent='Lendo a planilha…';try{
+ const c=await le(f,['Jogo','Desenvolvedora','Gênero','Jogador','Lançamento','Desafio'],'Desafio 52 jogos'),novo=prepara(c);if(!novo.length){m.textContent='Não achei nenhuma linha com jogo, jogador e ano do desafio preenchidos.';return}
+ RAW=c;instala(novo);const fora=c.length-novo.length;m.textContent=`Pronto: ${nf(novo.length)} jogos, ${JOG.length} jogadores, desafios de ${ANOS[0]} a ${ANOS.at(-1)}.`+(fora?` ${nf(fora)} linhas ficaram de fora por falta de jogo, jogador ou ano.`:'')
+ }catch(x){m.textContent=erro(x)}e.target.value=''};
+$('fk').onchange=async e=>{const f=e.target.files[0],m=$('km');if(!f)return;m.textContent='Lendo os links…';try{let n=0;
+ for(const[j,u]of await le(f,['Jogador','URL'],'Planilha1')){if(!j||!/^https:\/\//.test(u))continue;LK[j]=u.replace(/(outerspace\.com\.br\/data\/avatars\/)\w(\/\d+\/\d+\.jpg).*/,'$1l$2');n++}
+ visto.clear();instala(D);m.textContent=`${n} links lidos.`}catch(x){m.textContent=erro(x)}e.target.value=''};
+function semLink(){const l=JOG.filter(j=>!link(j));$('ft').textContent=l.length?`${l.length} jogadores ainda sem link. Eles aparecem com as iniciais:`:'Todos os jogadores têm link.';$('fl').innerHTML=l.map(j=>`<li>${esc(j)} (${[...new Set(D.filter(r=>r.j===j).map(r=>r.a))].join(', ')})</li>`).join('')}
+$('dj').onclick=async()=>{try{await salva('dados.json',new Blob(['{"links":'+JSON.stringify(LK)+',\n"jogos":[\n'+RAW.map(r=>JSON.stringify(r)).join(',\n')+'\n]}'],{type:'application/json'}));$('dm').textContent='Arquivo gerado. Confira se o nome é exatamente dados.json antes de enviar.'}catch{$('dm').textContent='O download não foi concluído.'}};
+
+/* ---------- navegação ---------- */
+const V=['jogador','rankings','timeline','planilha'];
+function rota(){const h=V.includes(location.hash.slice(1))?location.hash.slice(1):'jogador';V.forEach(v=>$(v).hidden=v!==h);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+function apelidos(rows){const g=new Map(),ult=new Map();ANT={};for(const r of rows){const a=ult.get(r.o);if(!a||r.a>a)ult.set(r.o,r.a)}
+ for(const j of ult.keys()){const id=/outerspace\.com\.br\/data\/avatars\/\w\/\d+\/(\d+)\./.exec(LK[j]||'')?.[1];if(id)g.set(id,[...(g.get(id)||[]),j])}
+ const novo=new Map();for(const l of g.values())if(l.length>1){l.sort((a,b)=>ult.get(b).localeCompare(ult.get(a)));l.slice(1).forEach(j=>novo.set(j,l[0]));ANT[l[0]]=l.slice(1)}
+ for(const r of rows)r.j=novo.get(r.o)||r.o}
+function instala(rows){apelidos(rows);D=rows;ANOS=[...new Set(D.map(r=>r.a))].sort();const rk=conta(D,'j');JOG=rk.map(x=>x[0]).sort((a,b)=>a.localeCompare(b,'pt'));
+ $('pj').innerHTML=JOG.map(j=>`<option>${esc(j)}</option>`).join('');const u=ANOS.at(-1);if(!JOG.includes(S.j)){S.j=conta(D.filter(r=>r.a===u),'j')[0][0]}S.a=u;S.ra=u;jogador();rankings();timeline();semLink()}
+$('pj').onchange=e=>{S.j=e.target.value;if(!S.a)S.a='';jogador()};
+addEventListener('hashchange',()=>{rota();scrollTo(0,0)});
+(async()=>{try{
+ const im=(k,u)=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>{img[k]=i;ok()};i.onerror=no;i.src=u});
+ const [raw]=await Promise.all([window.DADOS||fetch('dados.json',{cache:'no-cache'}).then(r=>r.json()),...['logo','trofeu','participou','b26','b52','b70','b100','b150',...CQ.map(c=>'c-'+c[0])].map(k=>im(k,IMG(k+'.png'))),Promise.race([document.fonts.load('800 20px Saira').catch(()=>0),new Promise(r=>setTimeout(r,2500))])]);
+ S.j=ls.get('j')||'';const a=ls.get('a');LK=raw.links;RAW=raw.jogos;instala(prepara(RAW));if(a!==null&&a!==S.a){S.a=a;jogador()}
+ $('load').hidden=true;rota()}catch(x){console.error(x);$('load').textContent='Não consegui carregar os dados. Recarregue a página.'}})();
+}
+</script></body></html>
