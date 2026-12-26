@@ -1,0 +1,40 @@
+name: Buscar capas
+on:
+  workflow_dispatch:
+    inputs:
+      refazer:
+        description: Tentar de novo os jogos que ficaram sem capa
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: [dados.json, capas-manual.csv]
+permissions:
+  contents: write
+  pages: write
+concurrency: capas
+jobs:
+  capas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Baixar o site
+        run: git clone --depth 1 "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" .
+      - name: Procurar as capas
+        env:
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+          REFAZER: ${{ inputs.refazer }}
+        run: python3 buscar-capas.py
+      - name: Salvar e publicar
+        run: |
+          git config user.name "capas"
+          git config user.email "desafio52jogos@outlook.com"
+          git add capas*.json capas*.csv
+          if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
+          git commit -m "Atualiza as capas"
+          git pull --rebase
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
