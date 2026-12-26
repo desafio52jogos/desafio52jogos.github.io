@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Desafio dos 52 jogos</title>
-<meta name="claude:search" content="Painel do Desafio dos 52 Jogos em um ano, página não oficial do fórum Outer Space. Mostra o perfil de cada jogador com badges por meta, rankings de jogadores, jogos, estúdios e gêneros, uma timeline por ano e um gerador de assinatura em PNG. Visual escuro, roxo e verde-água. Uma área do organizador lê a planilha Excel e gera os dados atualizados.">
+<meta name="claude:search" content="Painel do Desafio dos 52 Jogos em um ano, página não oficial do fórum Outer Space. Mostra o perfil de cada jogador com badges por meta, rankings de jogadores, jogos, estúdios e gêneros, uma timeline por ano, curiosidades sobre cada participante e um gerador de assinatura em PNG. Visual escuro, roxo e verde-água. Uma área do organizador lê a planilha Excel e gera os dados atualizados.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600;800&display=swap">
 <style>
@@ -30,10 +30,10 @@ header h1{font-size:22px}header p{font-size:13px;color:var(--mut)}
 nav{display:flex;gap:6px;margin-left:auto;overflow-x:auto}
 nav a{color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:8px;border:1px solid transparent;white-space:nowrap}
 nav a:hover{border-color:var(--ln)}
-@media(max-width:760px){nav{margin:0;width:100%}nav a{padding:10px}}
+@media(max-width:760px){nav{margin:0;width:100%;gap:2px}nav a{padding:10px 7px;font-size:15px}}
 </style>
 <header><div class="w"><img src="logo.png" alt="Outer Space"><div><h1>Desafio dos 52 jogos em um ano</h1><p>Página não oficial do fórum Outer Space</p></div>
-<nav aria-label="Seções"><a href="#jogador">Jogador</a><a href="#rankings">Rankings</a><a href="#timeline">Timeline</a></nav></div></header>
+<nav aria-label="Seções"><a href="#jogador">Jogador</a><a href="#rankings">Rankings</a><a href="#timeline">Timeline</a><a href="#curiosidades">Curiosidades</a></nav></div></header>
 <p id="load" class="w" style="padding-block:40px">Carregando os jogos…</p>
 
 <main id="jogador" hidden>
@@ -53,7 +53,7 @@ nav a:hover{border-color:var(--ln)}
 </style>
 <section class="hero"><div class="w">
 <div class="row"><label for="pj">Jogador</label><select id="pj" style="max-width:260px"></select><div class="row" id="pa" role="group" aria-label="Ano do desafio"></div></div>
-<div class="who"><img class="av" id="av" alt=""><div><h2 id="nome"></h2><p id="frase"></p></div><div class="tot"><b id="n"></b><span id="nl"></span></div></div>
+<div class="who"><img class="av" id="av" alt=""><div><h2 id="nome"></h2><p id="frase"></p><p style="margin-top:8px"><a id="vc" href="#curiosidades" style="color:var(--aq)">Ver curiosidades</a></p></div><div class="tot"><b id="n"></b><span id="nl"></span></div></div>
 <div class="track" id="track"></div>
 </div></section>
 <style>
@@ -112,6 +112,29 @@ nav a:hover{border-color:var(--ln)}
 <div class="w"><h2>O desafio, ano a ano</h2><div class="kf" id="kf"></div><div id="tl" tabindex="0" role="region" aria-label="Resumo por ano, do mais recente ao mais antigo"></div></div>
 </main>
 
+<main id="curiosidades" hidden>
+<style>
+#curiosidades .w{padding-block:32px 40px}
+.cz{background:var(--pan)}
+.czf{display:grid;grid-template-columns:auto minmax(0,1.35fr) minmax(0,1fr);gap:24px 36px;align-items:start;margin-top:24px}
+#czt{font-size:clamp(28px,4vw,44px);color:var(--aq);overflow-wrap:anywhere;text-wrap:balance}
+#czn{font-size:20px;font-weight:600;margin-top:6px;overflow-wrap:anywhere}#czx{font-size:18px;margin-top:14px;max-width:60ch}
+#cza{color:var(--mut);margin-top:12px;max-width:60ch}
+#czd{margin:0}#czd dt{color:var(--mut);font-size:14px}#czd dd{margin:0 0 12px;font-weight:600;overflow-wrap:anywhere}
+.lk{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.lk:hover{color:var(--aq)}.lk:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
+#czc,#czl{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:0 40px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+#czc li,#czl li{border-top:1px solid var(--ln);padding:18px 0 22px}#czc p{margin:6px 0 10px}
+#czc .row{gap:6px 16px}#czc .row span{display:inline-flex;align-items:center}
+#czl li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px}#czl .mini{width:60px;height:60px;margin:0}#czl p{margin-top:6px}#czl h3{color:var(--aq)}#czl p.mut{font-size:15px}
+@media(max-width:900px){.czf{grid-template-columns:auto minmax(0,1fr)}#czd{grid-column:1/-1}}@media(max-width:560px){.czf{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="cz"><div class="w"><h2>Curiosidades</h2><p class="mut" style="margin-top:8px">O que o histórico, o apelido e o avatar contam sobre cada participante.</p>
+<div class="row" style="margin-top:16px"><label for="czj">Jogador</label><select id="czj" style="max-width:260px"></select><button class="go" id="czs">Sortear alguém</button></div>
+<div class="czf"><img class="av" id="czi" alt=""><div aria-live="polite"><h3 id="czt"></h3><p id="czn"></p><p id="czx"></p><p id="cza"></p></div><dl id="czd"></dl></div></div></section>
+<div class="w" id="czcw"><h2>Coincidências do desafio</h2><ul id="czc"></ul></div>
+<div class="w" style="padding-top:8px"><div class="row" style="justify-content:space-between"><h2>Todos os participantes</h2><input id="czq" type="search" placeholder="Buscar nome ou assunto" aria-label="Buscar nas curiosidades"></div><ul id="czl"></ul><button id="czm">Mostrar mais</button></div>
+</main>
+
 <main id="planilha" hidden>
 <style>#planilha .w{padding-block:32px 72px}#planilha p{max-width:66ch;margin-top:12px}#pm{font-weight:600}</style>
 <style>#planilha ol{padding-left:22px;max-width:70ch}#planilha li{margin-top:26px}#planilha li p{margin-top:8px}#fl{columns:3 200px;padding:0;list-style:none}#fl li{margin:0;padding:4px 0}</style>
@@ -130,7 +153,7 @@ const COR=['#ff6f86','#ffa856','#f4dc6a','#62b8ff','#8ffff0','#d794ff','#9be36b'
 const METAS=[[1,'participou','Participou'],[26,'b26','26 jogos'],[52,'b52','52 jogos'],[70,'b70','70 jogos'],[100,'b100','100 jogos'],[150,'b150','150 jogos']];
 const IMG=n=>window.IMGS?.[n]||n;
 let D=[],ANOS=[],JOG=[],LK={},ANT={},RAW=[],img={};
-const S={j:'',a:'',e:'badges',rd:'j',ra:'',rn:50,all:false};
+const S={j:'',a:'',e:'badges',rd:'j',ra:'',rn:50,all:false,c:'',cn:24};
 const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 
 /* ---------- limpeza: as mesmas regras do Power Query, mais a união de grafias ---------- */
@@ -182,7 +205,7 @@ function jogador(){
  ls.set('j',S.j);ls.set('a',S.a);$('pj').value=S.j;
  bot($('pa'),[...anos.map(a=>[a,a]),['','Todos']],S.a,v=>{S.a=v;jogador()});
  const v=S.a?meus.filter(r=>r.a===S.a):meus,melhor=[...pa].sort((a,b)=>b[1]-a[1])[0],nb=S.a?v.length:melhor[1];
- $('nome').textContent=S.j;foto();$('n').textContent=v.length;$('nl').textContent=S.a?'jogos em '+S.a:'jogos desde '+anos[0];
+ $('nome').textContent=S.j;$('vc').href='#curiosidades/'+encodeURIComponent(S.j);foto();$('n').textContent=v.length;$('nl').textContent=S.a?'jogos em '+S.a:'jogos desde '+anos[0];
  if(S.a){const rk=conta(D.filter(r=>r.a===S.a),'j'),pos=1+rk.filter(x=>x[1]>v.length).length,f=52-v.length;$('frase').textContent=`${pos}º entre ${rk.length} participantes. `+(f>0?(f>1?`Faltaram ${f} para os 52.`:`Faltou 1 para os 52.`):f?`Passou da meta em ${-f}.`:'Bateu a meta na conta exata.')}
  else $('frase').textContent=`${anos.length} ${anos.length>1?'desafios':'desafio'}. Melhor ano: ${melhor[0]}, com ${melhor[1]}. As badges abaixo são desse ano.`;
  $('track').innerHTML=`<i style="width:${Math.min(100,nb/1.5)}%"></i>`+METAS.map(([m,f,t])=>`<div class="ms ${nb>=m?'':'off'}" style="left:${m/1.5}%"><img src="${IMG(f+'.png')}" alt="${t}${nb>=m?'':' (não alcançada)'}"><span>${m===1?'Início':m}</span></div>`).join('');
@@ -248,6 +271,42 @@ function timeline(){
  $('tl').innerHTML=[...ANOS].reverse().map(a=>{const v=D.filter(r=>r.a===a),j=conta(v,'j'),c3=j[Math.min(2,j.length-1)][1],m=j.filter(x=>x[1]>=52).length;
  return`<article style="border-color:${cor(a)}"><h3>${a}</h3><dl><dt>Pódio</dt><dd><ol>${j.filter(x=>x[1]>=c3).map(x=>`<li><span>${mini(x[0])}${esc(x[0])}</span><span>${x[1]}</span></li>`).join('')}</ol></dd><dt>Bateram os 52</dt><dd>${m} de ${j.length} participantes</dd><dt>Jogos zerados</dt><dd>${nf(v.length)}</dd><dt>Jogo mais zerado</dt><dd>${esc(lider(conta(v,'g')))}</dd><dt>Estúdio</dt><dd>${esc(lider(conta(v,'d')))}</dd><dt>Gênero</dt><dd>${esc(lider(conta(v,'t')))}</dd></dl></article>`}).join('')}
 
+/* ---------- curiosidades ----------
+ Os textos ficam em curiosidades.json: t = título, x = texto, a = frase sobre o avatar.
+ Os números são calculados na hora: {n} jogos, {novo} lançamentos do ano, {d:Estúdio}, {t:Gênero}, {g:Jogo exato}, {s:parte do nome}.
+ Quem ainda não tem texto recebe um resumo automático. */
+let CZ={jogadores:{},coincidencias:[]};
+const chJ=(j,l)=>`<button class="lk" data-c="${esc(j)}">${esc(l||j)}</button>`;
+const enche=(s,v)=>s.replace(/\{(\w+)(?::([^}]+))?\}/g,(m,k,q)=>k==='n'?nf(v.length):k==='novo'?v.filter(r=>r.l===r.a).length:k==='s'?v.filter(r=>r.g.toLowerCase().includes(q.toLowerCase())).length:'dtg'.includes(k)?v.filter(r=>r[k]===q).length:m);
+function curio(j,v=D.filter(r=>r.j===j)){const T=CZ.jogadores,c=T[j]||(ANT[j]||[]).map(x=>T[x]).find(Boolean);
+ if(c)return{t:c.t,x:enche(c.x,v),a:enche(c.a||'',v)};
+ const n=v.length,g=conta(v,'t')[0],d=conta(v,'d')[0],an=[...new Set(v.map(r=>r.a))].sort();
+ return{t:'Ficha em construção',x:`${n} ${n>1?'jogos':'jogo'} desde ${an[0]}.`+(g?` O gênero que mais aparece é ${g[0]} (${g[1]})`+(d?` e o estúdio é ${d[0]} (${d[1]}).`:'.'):''),a:''}}
+function fatos(j){const v=D.filter(r=>r.j===j),o=[],meus=new Set(v.map(r=>r.g)),por=new Map();
+ for(const r of D){let s=por.get(r.j);if(!s)por.set(r.j,s=new Set());s.add(r.g)}
+ const rec=[];for(const k of['t','d'])for(const[x,n]of conta(v,k)){if(n<5||x==='desconhecido')continue;const top=conta(D.filter(r=>r[k]===x),'j')[0][1];if(n===top)rec.push([x,n])}
+ if(rec.length)o.push(['Recorde do desafio',esc(rec.sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>`${x[0]} (${x[1]})`).join(', '))]);
+ const l=v.filter(r=>+r.l>1950).sort((a,b)=>a.l-b.l)[0];if(l)o.push(['Jogo mais antigo',esc(`${l.g}, de ${l.l}`)]);
+ const m=conta(v,'g')[0];if(m&&m[1]>1)o.push(['Mais repetido',esc(`${m[0]}, ${m[1]} vezes`)]);
+ let b=null;for(const[k,s]of por){if(k===j)continue;let c=0;for(const g of meus)if(s.has(g))c++;const p=c/Math.sqrt(meus.size*s.size);if(c>1&&(!b||p>b[2]))b=[k,c,p]}
+ if(b)o.push(['Gosto mais parecido',`${chJ(b[0])}, com ${b[1]} jogos em comum`]);
+ /* exclusivos: ignora títulos contidos em outros, que costumam ser só grafias diferentes */
+ const out=[...new Set(D.filter(r=>r.j!==j).map(r=>chave(r.g)))].filter(k=>k.length>3),ex=[...meus].filter(g=>{const k=chave(g);return k.length>3&&!out.some(x=>x.includes(k)||k.includes(x))});
+ if(ex.length){const p=ex.length/3;o.push(['Só na lista de '+esc(j),esc([...new Set([0,1,2].map(i=>ex[Math.floor(i*p)]))].join(', ')+(ex.length>3?` e mais ${ex.length-3}`:''))])}
+ return o}
+function ficha(){if(!JOG.includes(S.c))S.c=S.j;const c=curio(S.c),i=$('czi');$('czj').value=S.c;i.dataset.i=S.c;i.src=ls.get('av:'+S.c)||link(S.c)||src(iniciais(S.c));i.alt='Avatar de '+S.c;
+ $('czt').textContent=c.t;$('czn').innerHTML=`<a href="#jogador" data-j="${esc(S.c)}" style="color:inherit">${esc(S.c)}</a>`;$('czx').textContent=c.x;$('cza').textContent=c.a?`Avatar${CZ.avatares?` (${CZ.avatares})`:''}: ${c.a}`:'';
+ $('czd').innerHTML=fatos(S.c).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}
+function listaCz(){const q=chave($('czq').value.trim()||'~'),b=$('czq').value.trim(),por=new Map(JOG.map(j=>[j,[]]));for(const r of D)por.get(r.j).push(r);
+ const l=JOG.map(j=>[j,curio(j,por.get(j))]).filter(([j,c])=>!b||chave(j+c.t+c.x+c.a).includes(q));
+ $('czl').innerHTML=l.slice(0,S.cn).map(([j,c])=>`<li>${mini(j)}<div><h3>${esc(c.t)}</h3><b>${chJ(j)}</b><p>${esc(c.x)}</p>${c.a?`<p class="mut">${esc(c.a)}</p>`:''}</div></li>`).join('')||'<li style="display:block">Nada encontrado.</li>';$('czm').hidden=l.length<=S.cn}
+function curiosidades(){$('czj').innerHTML=JOG.map(j=>`<option>${esc(j)}</option>`).join('');const c=(CZ.coincidencias||[]).filter(x=>x.j.every(j=>JOG.includes(j)));$('czcw').hidden=!c.length;
+ $('czc').innerHTML=c.map(x=>`<li><h3>${esc(x.t)}</h3><p>${esc(x.x)}</p><div class="row">${x.j.map(j=>`<span>${mini(j)}${chJ(j)}</span>`).join('')}</div></li>`).join('');ficha();listaCz()}
+function abreCz(j){S.c=j;ficha();history.replaceState(null,'','#curiosidades/'+encodeURIComponent(j))}
+$('czj').onchange=e=>abreCz(e.target.value);$('czs').onclick=()=>{let j;do j=JOG[Math.floor(Math.random()*JOG.length)];while(j===S.c&&JOG.length>1);abreCz(j)};
+$('czq').oninput=()=>{S.cn=24;listaCz()};$('czm').onclick=()=>{S.cn+=48;listaCz()};
+$('curiosidades').addEventListener('click',e=>{const c=e.target.closest('[data-c]'),a=e.target.closest('[data-j]');if(c){abreCz(c.dataset.c);scrollTo(0,0)}else if(a){S.j=a.dataset.j;S.a='';jogador()}});
+
 /* ---------- planilha ---------- */
 const script=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.append(s)});
 async function le(f,cols,aba){if(!window.XLSX)await script(window.DADOS||window.claude?'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js':'xlsx.full.min.js');
@@ -267,24 +326,24 @@ $('dj').onclick=async()=>{try{await salva('dados.json',new Blob(['{"links":'+JSO
 
 /* ---------- contador de visitas (GoatCounter, sem cookies) ---------- */
 const evento=(p,t)=>{try{window.goatcounter?.count?.({path:p,title:t,event:true})}catch{}};
-const evAba=()=>{const h=location.hash.slice(1);if(h==='rankings'||h==='timeline')evento('aba-'+h,'Abriu '+h)};
+const evAba=()=>{const h=location.hash.slice(1).split('/')[0];if(['rankings','timeline','curiosidades'].includes(h))evento('aba-'+h,'Abriu '+h)};
 if(location.hostname==='desafio52jogos.github.io'){window.goatcounter={path:'/'};const s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://desafio52jogos.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';s.onload=evAba;document.head.append(s)}
 
 /* ---------- navegação ---------- */
-const V=['jogador','rankings','timeline','planilha'];
-function rota(){const h=V.includes(location.hash.slice(1))?location.hash.slice(1):'jogador';V.forEach(v=>$(v).hidden=v!==h);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+const V=['jogador','rankings','timeline','curiosidades','planilha'];
+function rota(){const [p,q]=location.hash.slice(1).split('/'),h=V.includes(p)?p:'jogador';if(h==='curiosidades'&&q){try{const j=decodeURIComponent(q);if(JOG.includes(j)&&j!==S.c){S.c=j;ficha()}}catch{}}V.forEach(v=>$(v).hidden=v!==h);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 function apelidos(rows){const g=new Map(),ult=new Map();ANT={};for(const r of rows){const a=ult.get(r.o);if(!a||r.a>a)ult.set(r.o,r.a)}
  for(const j of ult.keys()){const id=/outerspace\.com\.br\/data\/avatars\/\w\/\d+\/(\d+)\./.exec(LK[j]||'')?.[1];if(id)g.set(id,[...(g.get(id)||[]),j])}
  const novo=new Map();for(const l of g.values())if(l.length>1){l.sort((a,b)=>ult.get(b).localeCompare(ult.get(a)));l.slice(1).forEach(j=>novo.set(j,l[0]));ANT[l[0]]=l.slice(1)}
  for(const r of rows)r.j=novo.get(r.o)||r.o}
 function instala(rows){apelidos(rows);D=rows;ANOS=[...new Set(D.map(r=>r.a))].sort();const rk=conta(D,'j');JOG=rk.map(x=>x[0]).sort((a,b)=>a.localeCompare(b,'pt'));
- $('pj').innerHTML=JOG.map(j=>`<option>${esc(j)}</option>`).join('');const u=ANOS.at(-1);if(!JOG.includes(S.j)){S.j=conta(D.filter(r=>r.a===u),'j')[0][0]}S.a=u;S.ra=u;jogador();rankings();timeline();semLink()}
+ $('pj').innerHTML=JOG.map(j=>`<option>${esc(j)}</option>`).join('');const u=ANOS.at(-1);if(!JOG.includes(S.j)){S.j=conta(D.filter(r=>r.a===u),'j')[0][0]}S.a=u;S.ra=u;jogador();rankings();timeline();curiosidades();semLink()}
 $('pj').onchange=e=>{S.j=e.target.value;if(!S.a)S.a='';jogador()};
 addEventListener('hashchange',()=>{rota();scrollTo(0,0);evAba()});
 (async()=>{try{
  const im=(k,u)=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>{img[k]=i;ok()};i.onerror=no;i.src=u});
- const [raw]=await Promise.all([window.DADOS||fetch('dados.json',{cache:'no-cache'}).then(r=>r.json()),...['logo','trofeu','participou','b26','b52','b70','b100','b150',...CQ.map(c=>'c-'+c[0])].map(k=>im(k,IMG(k+'.png'))),Promise.race([document.fonts.load('800 20px Saira').catch(()=>0),new Promise(r=>setTimeout(r,2500))])]);
- S.j=ls.get('j')||'';const a=ls.get('a');LK=raw.links;RAW=raw.jogos;instala(prepara(RAW));if(a!==null&&a!==S.a){S.a=a;jogador()}
+ const [raw,cz]=await Promise.all([window.DADOS||fetch('dados.json',{cache:'no-cache'}).then(r=>r.json()),window.CURIOSIDADES||fetch('curiosidades.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null),...['logo','trofeu','participou','b26','b52','b70','b100','b150',...CQ.map(c=>'c-'+c[0])].map(k=>im(k,IMG(k+'.png'))),Promise.race([document.fonts.load('800 20px Saira').catch(()=>0),new Promise(r=>setTimeout(r,2500))])]);
+ S.j=ls.get('j')||'';const a=ls.get('a');if(cz?.jogadores)CZ=cz;LK=raw.links;RAW=raw.jogos;instala(prepara(RAW));if(a!==null&&a!==S.a){S.a=a;jogador()}
  $('load').hidden=true;rota()}catch(x){console.error(x);$('load').textContent='Não consegui carregar os dados. Recarregue a página.'}})();
 }
 </script></body></html>
