@@ -9,14 +9,17 @@ Roda no GitHub (aba Actions, "Buscar capas"). Gera:
 Para corrigir uma capa na mao, crie capas-manual.csv com as colunas Jogo;Capa
 (Capa = link de uma imagem, ou "nenhuma" para usar a arte automatica).
 """
-import csv, difflib, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
+import csv, difflib, json, os, re, sys, threading, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 
 IGDB = os.environ.get('IGDB_URL', 'https://api.igdb.com/v4')
 TOKEN = os.environ.get('TOKEN_URL', 'https://id.twitch.tv/oauth2/token')
 WIKI = os.environ.get('WIKI_URL', 'https://en.wikipedia.org/w/api.php')
 CID, SEC = os.environ.get('TWITCH_CLIENT_ID', '').strip(), os.environ.get('TWITCH_CLIENT_SECRET', '').strip()
 REFAZER = os.environ.get('REFAZER') == 'true'
+VERSAO = 2                 # aumente para procurar tudo de novo no IGDB
+LIMITE = time.time() + 48 * 60  # para antes do limite da acao e salva o que achou
 AGENTE = 'desafio52jogos/1.0 (https://desafio52jogos.github.io; desafio52jogos@outlook.com)'
 
 # ---------- nomes ----------
@@ -45,15 +48,15 @@ def nota(nome, outro):
 def base(nome):
     s = re.sub(r'\s*[\(\[].*?[\)\]]', '', nome)
     s = re.split(r'\s+DLCs?\b|\s+\+\s+|\s+/\s+|\s+\|\s+', s)[0]
-    s = re.sub(r'\s+1$', '', s).strip(' :-')
+    s = re.sub(r'\s+(1|(19|20)\d\d)$', '', s).strip(' :-')
     return s if len(s) > 2 and s != nome else ''
 
 # ---------- rede ----------
-ultimo = 0.0
+ultimo, trava = 0.0, threading.Lock()
 def pede(url, dados=None, cab=None, espera=0.27):
     global ultimo
     for tentativa in range(6):
-        time.sleep(max(0, ultimo + espera - time.time())); ultimo = time.time()
+        with trava: time.sleep(max(0, ultimo + espera - time.time())); ultimo = time.time()
         try:
             q = urllib.request.Request(url, data=dados, headers={'User-Agent': AGENTE, **(cab or {})})
             with urllib.request.urlopen(q, timeout=40) as r: return json.load(r)
@@ -73,15 +76,28 @@ def entra():
     return {'Client-ID': CID, 'Authorization': 'Bearer ' + t, 'Accept': 'application/json', 'Content-Type': 'text/plain'}
 
 CAMPOS = 'fields name,first_release_date,release_dates.y,alternative_names.name,cover.image_id;'
-def procura(nomes, cab):
-    def corpo(l): return '\n'.join('query games "%d" { search "%s"; %s limit 20; };' % (i, re.sub(r'["\\;{}]', ' ', n), CAMPOS) for i, n in l).encode()
-    try: r = pede(IGDB + '/multiquery', corpo(list(enumerate(nomes))), cab)
+def procura(nome, cab):
+    """Uma busca por vez: dentro de /multiquery o IGDB responde vazio, sem avisar."""
+    corpo = 'search "%s"; %s limit 30;' % (re.sub(r'["\\;{}]', ' ', nome).strip(), CAMPOS)
+    try: return pede(IGDB + '/games', corpo.encode(), cab)
     except urllib.error.HTTPError as e:
-        if e.code in (401, 403): sys.exit(f'O IGDB recusou o acesso (erro {e.code}).')
-        if len(nomes) == 1: print('  sem resposta para', nomes[0]); return [[]]
-        return [procura([n], cab)[0] for n in nomes]  # um nome estranho nao derruba os outros
-    d = {int(x['name']): x.get('result', []) for x in r}
-    return [d.get(i, []) for i in range(len(nomes))]
+        if e.code in (401, 403): raise
+        return [] if e.code == 400 else None
+    except Exception: return None
+def variantes(nome):
+    """O nome como esta, depois sem acento e pontuacao, depois sem "Remake", "HD" etc."""
+    v = [nome, ' '.join(re.findall(r"[^\W_]+", sem_acento(nome).replace("'", '')))]
+    v.append(' '.join(p for p in v[1].split() if p not in REFEITO)); o = []
+    for x in v:
+        if x and x.lower() not in [y.lower() for y in o]: o.append(x)
+    return o
+def acha(nome, ano, cab, eh_base, rapido=False):
+    for v in variantes(nome)[:1 if rapido else 3]:
+        c = procura(v, cab)
+        if c is None: return None  # falha de rede: tenta de novo na proxima rodada
+        a = escolhe(nome, ano, c, eh_base)
+        if a: return a
+    return {}
 
 def anos(c):
     l = [x['y'] for x in c.get('release_dates', []) if isinstance(x, dict) and x.get('y')]
@@ -171,24 +187,30 @@ def main():
     man, reg = manual(), abre('capas-registro.json', {})
     def falta(k):
         r = reg.get(k)
-        return k not in man and (not r or r.get('a') != jogos[k][1] or (REFAZER and r['s'] == 'sem capa'))
-    fila = sorted((k for k in jogos if falta(k)), key=lambda k: -vezes[k])
+        return k not in man and (not r or r.get('a') != jogos[k][1] or r.get('v') != VERSAO or (REFAZER and r['s'] == 'sem capa'))
+    fila = sorted((k for k in jogos if falta(k)), key=lambda k: (bool(reg.get(k, {}).get('i')), -vezes[k]))  # sem capa primeiro
     print(f'{len(jogos)} jogos na planilha, {len(fila)} para procurar.', flush=True)
     if fila:
         cab = entra()
+        if not procura('Hades', cab): sys.exit('O IGDB respondeu vazio ate para "Hades". A consulta precisa ser revista.')
         def passada(l, nome_de, eh_base):
-            for p in range(0, len(l), 10):
-                b = l[p:p + 10]
-                for k, cand in zip(b, procura([nome_de(k) for k in b], cab)):
-                    a = escolhe(nome_de(k), jogos[k][1], cand, eh_base)
-                    if a or not eh_base: reg[k] = dict(a or dict(s='sem capa'), a=jogos[k][1])
-                if p % 500 == 0: print(f'  {p + len(b)} de {len(l)}', flush=True); salva(reg, jogos, vezes, man)
+            for p in range(0, len(l), 40):
+                if time.time() > LIMITE: print('Tempo no fim: o resto fica para a proxima rodada.'); return
+                b = l[p:p + 40]
+                with ThreadPoolExecutor(4) as ex: res = list(ex.map(lambda k: acha(nome_de(k), jogos[k][1], cab, eh_base, bool(reg.get(k, {}).get('i'))), b))
+                for k, a in zip(b, res):
+                    if a: reg[k] = dict(a, a=jogos[k][1], v=VERSAO)
+                    elif a == {} and not eh_base:
+                        velho = reg.get(k, {})  # o que a Wikipedia ja tinha achado continua valendo
+                        reg[k] = dict(velho if velho.get('i') and velho.get('a') == jogos[k][1] else dict(s='sem capa'), a=jogos[k][1], v=VERSAO)
+                    elif a is None: reg.setdefault(k, dict(s='sem capa', a=-1))
+                if p % 400 == 0: print(f'  {p + len(b)} de {len(l)}', flush=True); salva(reg, jogos, vezes, man)
         passada(fila, lambda k: jogos[k][0], False)
-        resto = [k for k in fila if reg[k]['s'] == 'sem capa' and base(jogos[k][0])]
+        resto = [k for k in fila if reg.get(k, {}).get('s') == 'sem capa' and base(jogos[k][0])]
         print(f'Segunda tentativa, pelo jogo base: {len(resto)}', flush=True); passada(resto, lambda k: base(jogos[k][0]), True)
-        resto = {k: jogos[k] for k in fila if reg[k]['s'] == 'sem capa'}
+        resto = {k: jogos[k] for k in fila if reg.get(k, {}).get('s') == 'sem capa'}
         print(f'Terceira tentativa, na Wikipedia: {len(resto)}', flush=True)
-        for k, a in wiki(resto).items(): reg[k] = dict(a, a=jogos[k][1])
+        for k, a in wiki(resto).items(): reg[k] = dict(a, a=jogos[k][1], v=VERSAO)
     cap = salva(reg, jogos, vezes, man)
     c = Counter(reg.get(k, {}).get('s', 'manual') for k in jogos)
     t = f'{len(cap)} de {len(jogos)} jogos com capa ({100 * len(cap) / max(1, len(jogos)):.0f}%). ' + ', '.join(f'{s}: {n}' for s, n in c.most_common())
