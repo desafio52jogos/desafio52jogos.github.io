@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Desafio dos 52 jogos</title>
-<meta name="claude:search" content="Painel do Desafio dos 52 Jogos em um ano, página não oficial do fórum Outer Space. Mostra o perfil de cada jogador com badges por meta, rankings de jogadores, jogos, estúdios e gêneros, uma timeline por ano, curiosidades sobre cada participante e um gerador de assinatura em PNG. Visual escuro, roxo e verde-água. Uma área do organizador lê a planilha Excel e gera os dados atualizados.">
+<meta name="claude:search" content="Painel do Desafio dos 52 Jogos em um ano, página não oficial do fórum Outer Space. Mostra o perfil de cada jogador com badges por meta, rankings de jogadores, jogos, estúdios e gêneros, uma timeline por ano, curiosidades sobre cada participante, duelo entre jogadores, um quiz, página de cada jogo com capa e quem zerou, sugestões do que jogar, retrospectiva do ano em imagem e um gerador de assinatura em PNG. Visual escuro, roxo e verde-água. Uma área do organizador lê a planilha Excel e gera os dados atualizados.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600;800&display=swap">
 <style>
@@ -19,7 +19,7 @@ button,.file{cursor:pointer}button:hover,.file:hover{border-color:var(--aq)}
 :focus-visible,.file:focus-within{outline:3px solid var(--pk);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .file{display:inline-flex;align-items:center;position:relative}.file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
-[hidden]{display:none!important}
+[hidden]{display:none!important}main{scroll-margin-top:400px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
@@ -27,13 +27,13 @@ header{border-bottom:1px solid var(--ln);background:var(--bg)}
 header .w{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding-block:14px}
 header img{height:40px;display:block}
 header h1{font-size:22px}header p{font-size:13px;color:var(--mut)}
-nav{display:flex;gap:6px;margin-left:auto;overflow-x:auto}
-nav a{color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:8px;border:1px solid transparent;white-space:nowrap}
+nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto}
+nav a{color:var(--ink);text-decoration:none;padding:10px;border-radius:8px;border:1px solid transparent;white-space:nowrap}
 nav a:hover{border-color:var(--ln)}
-@media(max-width:760px){nav{margin:0;width:100%;gap:2px}nav a{padding:10px 7px;font-size:15px}}
+@media(max-width:760px){nav{margin:0;width:100%;gap:2px}nav a{padding:10px 7px;font-size:15px}}@media(max-width:560px){nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}nav a{text-align:center;padding:10px 1px;font-size:14px}}
 </style>
 <header><div class="w"><img src="logo.png" alt="Outer Space"><div><h1>Desafio dos 52 jogos em um ano</h1><p>Página não oficial do fórum Outer Space</p></div>
-<nav aria-label="Seções"><a href="#jogador">Jogador</a><a href="#rankings">Rankings</a><a href="#timeline">Timeline</a><a href="#curiosidades">Curiosidades</a></nav></div></header>
+<nav aria-label="Seções"><a href="#jogador">Jogador</a><a href="#rankings">Rankings</a><a href="#jogos">Jogos</a><a href="#duelo">Duelo</a><a href="#timeline">Timeline</a><a href="#curiosidades">Curiosidades</a><a href="#quiz">Quiz</a></nav></div></header>
 <p id="load" class="w" style="padding-block:40px">Carregando os jogos…</p>
 
 <main id="jogador" hidden>
@@ -53,7 +53,7 @@ nav a:hover{border-color:var(--ln)}
 </style>
 <section class="hero"><div class="w">
 <div class="row"><label for="pj">Jogador</label><select id="pj" style="max-width:260px"></select><div class="row" id="pa" role="group" aria-label="Ano do desafio"></div></div>
-<div class="who"><img class="av" id="av" alt=""><div><h2 id="nome"></h2><p id="frase"></p><p style="margin-top:8px"><a id="vc" href="#curiosidades" style="color:var(--aq)">Ver curiosidades</a></p></div><div class="tot"><b id="n"></b><span id="nl"></span></div></div>
+<div class="who"><img class="av" id="av" alt=""><div><h2 id="nome"></h2><p id="frase"></p><p style="margin-top:8px"><a id="vc" href="#curiosidades" style="color:var(--aq)">Ver curiosidades</a> &nbsp; <a id="vd" href="#duelo" style="color:var(--aq)">Desafiar alguém</a></p></div><div class="tot"><b id="n"></b><span id="nl"></span></div></div>
 <div class="track" id="track"></div>
 </div></section>
 <style>
@@ -73,6 +73,14 @@ nav a:hover{border-color:var(--ln)}
 <canvas id="cv" width="1400" height="220" role="img" aria-label="Prévia da assinatura"></canvas>
 <div class="row"><div class="row" id="est" role="group" aria-label="Modelo da assinatura"></div>
 <button class="go" id="baixa">Baixar PNG</button></div><p id="smsg" class="mut" role="status" style="margin-top:10px"></p></div></section>
+<style>
+.rs{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:36px 56px;padding-block:40px 20px;align-items:start}
+#rc{width:100%;display:block;margin:18px 0;border:1px solid var(--ln)}
+#sl{list-style:none;padding:0;margin:18px 0}#sl li{border-top:1px solid var(--ln);padding:11px 0;overflow-wrap:anywhere}#sl b{display:block;font-size:18px;line-height:1.25}#sl small{color:var(--mut);font-size:14px}
+@media(max-width:860px){.rs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="w rs"><section><h2 id="rh"></h2><p class="mut" style="margin-top:8px">O ano resumido em uma imagem para postar no fórum.</p><canvas id="rc" width="1080" height="1350" role="img" aria-label="Prévia da retrospectiva"></canvas><button class="go" id="rb">Baixar retrospectiva</button><p id="rm" class="mut" role="status" style="margin-top:10px"></p></section>
+<section><h2>O que jogar agora</h2><p class="mut" id="sp" style="margin-top:8px"></p><ul id="sl"></ul><button id="sm">Mostrar outros</button></section></div>
 <style>
 .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;padding-block:40px}
 @media(max-width:860px){.g{grid-template-columns:minmax(0,1fr)}}
@@ -109,7 +117,73 @@ nav a:hover{border-color:var(--ln)}
 #tl h3{font-size:38px}#tl dl{margin:0}#tl dt{color:var(--mut);font-size:14px;margin-top:14px}#tl dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 #tl ol{list-style:none;margin:0;padding:0}#tl ol li{display:flex;justify-content:space-between;gap:8px}#tl ol li:first-child{font-size:17px;font-weight:800;color:var(--aq)}#tl ol span:last-child{flex:none}
 </style>
-<div class="w"><h2>O desafio, ano a ano</h2><div class="kf" id="kf"></div><div id="tl" tabindex="0" role="region" aria-label="Resumo por ano, do mais recente ao mais antigo"></div></div>
+<div class="w"><h2>O desafio, ano a ano</h2><div class="kf" id="kf"></div><div id="tl" tabindex="0" role="region" aria-label="Resumo por ano, do mais recente ao mais antigo"></div>
+<style>
+.mt{margin-top:52px}#mtr{min-height:58px;margin:18px 0 10px}#mtr b{font-size:22px;display:block;line-height:1.2}
+#mtb{display:flex;align-items:flex-end;height:240px;border-bottom:1px solid var(--mut);cursor:pointer;touch-action:pan-y}
+#mtb i{flex:1;height:100%;display:flex;align-items:flex-end;padding-inline:1px}#mtb i::before{content:"";display:block;width:100%;height:var(--h);background:var(--aq);border-radius:4px 4px 0 0}
+#mtb i.on::before{background:var(--pk)}#mtb i:hover::before{filter:brightness(1.25)}
+#mtx{display:flex;font-size:13px;color:var(--mut);height:22px}#mtx span{flex:1;position:relative}#mtx em{position:absolute;left:50%;transform:translateX(-50%);font-style:normal;top:3px}
+#mtl{columns:2 300px;column-gap:40px;list-style:none;margin:12px 0 0;padding:0}#mtl li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--ln);break-inside:avoid;overflow-wrap:anywhere}
+.mt details{margin-top:22px}.mt summary{cursor:pointer;color:var(--mut)}.mt table{border-collapse:collapse;margin-top:10px}.mt td,.mt th{text-align:left;padding:4px 18px 4px 0;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--ln)}
+</style>
+<section class="mt"><h2>Máquina do tempo</h2><p class="mut" style="margin-top:8px">Jogos zerados no desafio, pelo ano em que foram lançados. Toque em um ano.</p>
+<div class="row" id="mta" role="group" aria-label="Ano do desafio" style="margin-top:16px"></div>
+<p id="mtr" aria-live="polite"></p><div id="mtb" tabindex="0" role="slider" aria-label="Ano de lançamento"></div><div id="mtx" aria-hidden="true"></div>
+<h3 id="mth" style="margin-top:26px"></h3><ul id="mtl"></ul><details><summary>Ver os números em tabela</summary><table id="mtt"></table></details></section></div>
+</main>
+
+<main id="jogos" hidden>
+<style>
+#jogos .w{padding-block:32px 56px}.gl{color:inherit;text-decoration:underline;text-decoration-color:var(--ln);text-underline-offset:3px}.gl:hover{color:var(--aq);text-decoration-color:var(--aq)}
+.cp{display:block;position:relative;aspect-ratio:264/374;overflow:hidden;border-radius:6px;background:linear-gradient(160deg,hsl(var(--h) 60% 32%),hsl(calc(var(--h) + 35) 65% 14%));container-type:inline-size}
+.cp b{position:absolute;inset:0;padding:9cqw;display:flex;align-items:flex-end;font-size:clamp(11px,var(--f),40px);line-height:1.08;font-weight:800;color:#fff;overflow-wrap:anywhere;overflow:hidden}
+.cp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--pan2)}
+.cg{list-style:none;margin:20px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(30%,150px),1fr));gap:22px 16px}
+.cg a{color:var(--ink);text-decoration:none;display:block;overflow-wrap:anywhere;line-height:1.25;font-weight:600}.cg a:hover{color:var(--aq)}.cg .cp{margin-bottom:9px}.cg a:hover .cp{outline:3px solid var(--aq)}.cg small{display:block;color:var(--mut);font-weight:400;font-size:14px;margin-top:2px}
+.jd{background:var(--pan)}.jt{display:grid;grid-template-columns:minmax(150px,280px) minmax(0,1fr);gap:28px 44px;align-items:start}
+#jn{font-size:clamp(28px,4.6vw,52px);overflow-wrap:anywhere;text-wrap:balance}#ji{color:var(--mut);margin-top:8px}#jr{font-size:19px;margin-top:16px;max-width:52ch}
+#jq{margin:22px 0 0}#jq dt{color:var(--aq);font-weight:800;font-size:20px;margin-top:16px}#jq dd{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:8px 20px}#jq dd span{display:inline-flex;align-items:center;overflow-wrap:anywhere}
+@media(max-width:560px){.jt{grid-template-columns:minmax(0,1fr)}.jt>.cp{max-width:190px;width:100%}.cg{gap:18px 12px}.cg a{font-size:14px}}
+</style>
+<section class="jd" id="jd" hidden><div class="w"><p style="margin-bottom:18px"><a href="#jogos" style="color:var(--aq)">Todos os jogos</a></p><div class="jt"><span class="cp" id="jc"></span><div><h2 id="jn"></h2><p id="ji"></p><p id="jr"></p><dl id="jq"></dl></div></div>
+<div id="jv"><h3 style="margin-top:40px">Quem zerou este também zerou</h3><ul class="cg" id="jvl"></ul></div></div></section>
+<div class="w"><div class="row" style="justify-content:space-between"><h2 id="jh">Jogos do desafio</h2><input id="jb" type="search" placeholder="Buscar jogo ou estúdio" aria-label="Buscar jogo"></div><div class="row" id="jo" role="group" aria-label="Ordem" style="margin-top:14px"></div><ul class="cg" id="jl"></ul><button id="jm">Mostrar mais</button><p class="mut" id="jf" style="margin-top:28px;font-size:14px"></p></div>
+</main>
+
+<main id="duelo" hidden>
+<style>
+#duelo .w{padding-block:32px 56px}#duelo h3{margin:36px 0 10px;text-align:center}
+.dh{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px 28px;align-items:center;margin-top:28px;text-align:center}
+.dh .av{margin:4px auto 14px}.dh .lk{font-size:clamp(19px,3vw,30px);font-weight:800;line-height:1.1}
+.dh .av.z{border-color:var(--pk);outline-color:var(--aq)}
+#dp{font-size:clamp(44px,9vw,96px);font-weight:800;line-height:1;white-space:nowrap}#dq{color:var(--mut);max-width:24ch;margin:8px auto 0;line-height:1.35}
+.dl{max-width:900px;margin:auto}.dl div{display:grid;grid-template-columns:44px minmax(0,1fr) 170px minmax(0,1fr) 44px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--ln);text-align:center}
+.dl span:first-child{text-align:right}.dl span:last-child{text-align:left}.dl u{display:block;height:14px;text-decoration:none;min-width:2px}.dl u.a{background:var(--aq);border-radius:4px 0 0 4px;margin-left:auto}.dl u.z{background:var(--pk);border-radius:0 4px 4px 0}
+.dl span{color:var(--mut);font-variant-numeric:tabular-nums}.dl span.v{color:var(--ink);font-weight:800}.dl em{font-style:normal;overflow-wrap:anywhere;line-height:1.25}
+.dl.n div{grid-template-columns:minmax(0,1fr) minmax(150px,240px) minmax(0,1fr)}.dl.n span{font-size:20px}
+@media(max-width:560px){.dh{gap:10px}.dh .lk{font-size:16px}.dl div{grid-template-columns:30px minmax(0,1fr) 96px minmax(0,1fr) 30px;gap:6px;font-size:14px}.dl.n div{grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr)}#dq{font-size:13px;max-width:13ch}}
+</style>
+<div class="w"><h2>Duelo</h2>
+<div class="row" style="margin-top:14px"><select id="da" aria-label="Primeiro jogador" style="max-width:220px"></select><b>contra</b><select id="db" aria-label="Segundo jogador" style="max-width:220px"></select><button class="go" id="ds">Sortear rival</button></div>
+<div class="dh"><div><img class="av" id="dai" alt=""><button class="lk" id="dan"></button></div><div><div id="dp"></div><p id="dq"></p></div><div><img class="av z" id="dbi" alt=""><button class="lk" id="dbn"></button></div></div>
+<h3>Ano a ano</h3><div class="dl" id="dy"></div><h3>Nos números</h3><div class="dl n" id="dn"></div><h3>Por gênero</h3><div class="dl" id="dg"></div>
+<h3 id="dch"></h3><ul class="jogos" id="dc"></ul><button id="dmt" style="margin-top:16px">Mostrar todos</button></div>
+</main>
+
+<main id="quiz" hidden>
+<style>
+#quiz .w{padding-block:32px 72px;max-width:900px}
+#qt{display:flex;justify-content:space-between;gap:16px;margin-top:20px;font-weight:600}
+#qg{list-style:none;padding:0;margin:14px 0 22px}#qg li{padding:10px 0;border-bottom:1px solid var(--ln);font-size:clamp(19px,2.6vw,24px);font-weight:600;line-height:1.25;overflow-wrap:anywhere}#qg small{font-size:14px;font-weight:400;color:var(--mut);margin-left:8px}
+#qo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}#qo button{padding:14px 8px;overflow-wrap:anywhere;line-height:1.2}#qo .mini{width:84px;height:84px;display:block;margin:0 auto 10px}
+#qo .ok{border-color:var(--aq);outline:3px solid var(--aq)}#qo .no{border-color:var(--pk);outline:3px solid var(--pk)}#qo button:disabled{cursor:default;color:var(--ink)}#qo .x{opacity:.45}
+#qf{margin-top:20px;min-height:30px}#qf p{margin-top:8px;max-width:66ch}#qfim b{display:block;font-size:clamp(60px,12vw,120px);line-height:1;color:var(--aq);margin-top:18px}
+@media(max-width:620px){#qo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="w"><h2>Adivinhe o jogador</h2><p class="mut" style="margin-top:8px">Cinco jogos da mesma lista, quatro suspeitos. Acertou: 2 pontos. Com dica: 1.</p>
+<div id="qz"><div id="qt"><span id="qn"></span><span id="qp"></span></div><ul id="qg"></ul><div id="qo"></div><div class="row" style="margin-top:18px"><button id="qd">Quero uma dica</button><button class="go" id="qx" hidden>Próxima</button></div><div id="qf" role="status"></div></div>
+<div id="qfim" hidden><b id="qr1"></b><p id="qr2" style="font-size:20px"></p><div class="row" style="margin-top:20px"><button class="go" id="qa">Jogar de novo</button><button id="qc">Copiar resultado</button></div><p id="qm" class="mut" role="status" style="margin-top:10px"></p></div></div>
 </main>
 
 <main id="curiosidades" hidden>
@@ -153,7 +227,7 @@ const COR=['#ff6f86','#ffa856','#f4dc6a','#62b8ff','#8ffff0','#d794ff','#9be36b'
 const METAS=[[1,'participou','Participou'],[26,'b26','26 jogos'],[52,'b52','52 jogos'],[70,'b70','70 jogos'],[100,'b100','100 jogos'],[150,'b150','150 jogos']];
 const IMG=n=>window.IMGS?.[n]||n;
 let D=[],ANOS=[],JOG=[],LK={},ANT={},RAW=[],img={};
-const S={j:'',a:'',e:'badges',rd:'j',ra:'',rn:50,all:false,c:'',cn:24};
+const S={j:'',a:'',e:'badges',rd:'j',ra:'',rn:50,all:false,c:'',cn:24,da:'',db:'',dt:false,ma:'',my:'',sn:0,g:'',jo:'n',jn:36};
 const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 
 /* ---------- limpeza: as mesmas regras do Power Query, mais a união de grafias ---------- */
@@ -205,14 +279,14 @@ function jogador(){
  ls.set('j',S.j);ls.set('a',S.a);$('pj').value=S.j;
  bot($('pa'),[...anos.map(a=>[a,a]),['','Todos']],S.a,v=>{S.a=v;jogador()});
  const v=S.a?meus.filter(r=>r.a===S.a):meus,melhor=[...pa].sort((a,b)=>b[1]-a[1])[0],nb=S.a?v.length:melhor[1];
- $('nome').textContent=S.j;$('vc').href='#curiosidades/'+encodeURIComponent(S.j);foto();$('n').textContent=v.length;$('nl').textContent=S.a?'jogos em '+S.a:'jogos desde '+anos[0];
+ $('nome').textContent=S.j;$('vc').href='#curiosidades/'+encodeURIComponent(S.j);$('vd').href='#duelo/'+encodeURIComponent(S.j);foto();$('n').textContent=v.length;$('nl').textContent=S.a?'jogos em '+S.a:'jogos desde '+anos[0];
  if(S.a){const rk=conta(D.filter(r=>r.a===S.a),'j'),pos=1+rk.filter(x=>x[1]>v.length).length,f=52-v.length;$('frase').textContent=`${pos}º entre ${rk.length} participantes. `+(f>0?(f>1?`Faltaram ${f} para os 52.`:`Faltou 1 para os 52.`):f?`Passou da meta em ${-f}.`:'Bateu a meta na conta exata.')}
  else $('frase').textContent=`${anos.length} ${anos.length>1?'desafios':'desafio'}. Melhor ano: ${melhor[0]}, com ${melhor[1]}. As badges abaixo são desse ano.`;
  $('track').innerHTML=`<i style="width:${Math.min(100,nb/1.5)}%"></i>`+METAS.map(([m,f,t])=>`<div class="ms ${nb>=m?'':'off'}" style="left:${m/1.5}%"><img src="${IMG(f+'.png')}" alt="${t}${nb>=m?'':' (não alcançada)'}"><span>${m===1?'Início':m}</span></div>`).join('');
  barras($('c1'),pa,cor);barras($('c2'),conta(v,'t').slice(0,6));barras($('c3'),conta(v,'d').slice(0,6));
- mostraCq();S.all=false;if(ANT[S.j])$('frase').textContent+=` Antes: ${ANT[S.j].join(', ')}.`;lista(v);$('qj').oninput=()=>lista(v);$('mj').onclick=()=>{S.all=true;lista(v)};assina()}
+ mostraCq();S.sn=0;sugere();S.all=false;if(ANT[S.j])$('frase').textContent+=` Antes: ${ANT[S.j].join(', ')}.`;lista(v);$('qj').oninput=()=>lista(v);$('mj').onclick=()=>{S.all=true;lista(v)};assina()}
 function lista(v){const q=chave($('qj').value.trim()||'~'),b=$('qj').value.trim();const l=v.filter(r=>!b||chave(r.g+r.d).includes(q)).sort((x,y)=>x.g.localeCompare(y.g,'pt',{numeric:true}));const m=S.all?l:l.slice(0,60);
- $('lj').innerHTML=m.map(r=>`<li>${esc(r.g)}<small>${esc(r.d)}, ${esc(r.l)}${S.a?'':' · zerado em '+esc(r.a)}</small></li>`).join('')||'<li>Nenhum jogo encontrado.</li>';$('mj').hidden=l.length<=m.length;$('mj').textContent=`Mostrar todos os ${l.length}`}
+ $('lj').innerHTML=m.map(r=>`<li>${gl(r.g)}<small>${esc(r.d)}, ${esc(r.l)}${S.a?'':' · zerado em '+esc(r.a)}</small></li>`).join('')||'<li>Nenhum jogo encontrado.</li>';$('mj').hidden=l.length<=m.length;$('mj').textContent=`Mostrar todos os ${l.length}`}
 
 /* ---------- conquistas ---------- */
 const CQ=[['retro','Retrô'],['antenado','Antenado'],['fa','Fã de carteirinha','Fã'],['ecletico','Eclético'],['maratona','Maratonista'],['campeao','Campeão do ano','Campeão'],['veterano','Veterano'],['lenda','Lenda']];
@@ -243,7 +317,7 @@ function desenha(c,k){
  else if(S.e==='conq'){const l=conquistas(S.j,a).filter(x=>x.ok),st=Math.min(92,456/(l.length||1));if(!l.length)T('Nenhuma conquista em '+a+' ainda',345,72,16,600,'center',sub);l.forEach((x,i)=>{const X=345+(i-(l.length-1)/2)*st;I(img['c-'+x.k],X,58,Math.min(74,st+10),66);T(x.c,X,103,12,600,'center',sub,st-4)})}
  else{I(img.trofeu,155,63,60,80);x.strokeStyle=dk?'#aaa':'#b9b9c2';x.beginPath();x.moveTo(205,40);x.lineTo(565,40);x.moveTo(205,92);x.lineTo(565,92);x.stroke();T(S.j,385,76,30,800,'center',ink,350)}
 }
-function assina(){bot($('est'),EST,S.e,v=>{S.e=v;assina()});$('sigano').textContent=S.e==='hist'?'Todos os anos, com destaque para os que bateram 52.':`Referente ao desafio de ${sigAno()}. Troque o ano lá em cima para gerar outra.`;desenha($('cv'),2);$('smsg').textContent=avc.has(S.j)?'':'A foto desta pessoa ainda não tem cópia no site, por isso a assinatura sai com as iniciais. Para incluir agora: clique com o botão direito na foto lá em cima, escolha "Copiar imagem" e cole nesta página com Ctrl+V.'}
+function assina(){retro();bot($('est'),EST,S.e,v=>{S.e=v;assina()});$('sigano').textContent=S.e==='hist'?'Todos os anos, com destaque para os que bateram 52.':`Referente ao desafio de ${sigAno()}. Troque o ano lá em cima para gerar outra.`;desenha($('cv'),2);$('smsg').textContent=avc.has(S.j)?'':'A foto desta pessoa ainda não tem cópia no site, por isso a assinatura sai com as iniciais. Para incluir agora: clique com o botão direito na foto lá em cima, escolha "Copiar imagem" e cole nesta página com Ctrl+V.'}
 async function salva(nome,b){if(window.claude?.use){const d=await Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(r,8000,null))]);if(!d)throw 0;await d.save({filename:nome,data:b})}else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nome;a.click()}}
 $('baixa').onclick=()=>{const c=document.createElement('canvas');desenha(c,1);const nome=`assinatura-${chave(S.j)||'jogador'}-${S.e==='hist'?'historico':sigAno()}.png`;
  c.toBlob(async b=>{const m=$('smsg');try{
@@ -251,6 +325,116 @@ $('baixa').onclick=()=>{const c=document.createElement('canvas');desenha(c,1);co
   m.textContent='Assinatura pronta: 700 × 110 pixels.';evento('assinatura-'+S.e,'Baixou assinatura: '+EST.find(x=>x[0]===S.e)[1])}catch{m.textContent='O download não foi concluído. Você também pode salvar pela prévia acima: botão direito, "Salvar imagem como".'}},'image/png')};
 function meuAvatar(f){if(!f)return;const i=new Image,j=S.j;i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=192;const s=Math.min(i.width,i.height);c.getContext('2d').drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,192,192);avc.set(j,c);ls.set('av:'+j,c.toDataURL('image/jpeg',.9));assina();$('smsg').textContent='Avatar incluído na assinatura de '+j+'.'};i.onerror=()=>$('smsg').textContent='Não consegui abrir essa imagem.';i.src=URL.createObjectURL(f)}
 addEventListener('paste',e=>{const f=[...e.clipboardData.files].find(f=>f.type.startsWith('image/'));if(f&&!$('jogador').hidden){e.preventDefault();meuAvatar(f)}});
+
+/* ---------- gostos parecidos: base das sugestões e do duelo ---------- */
+let SETS=new Map(),QUEM=new Map();
+function indexa(){SETS=new Map(JOG.map(j=>[j,new Set()]));QUEM=new Map();for(const r of D){SETS.get(r.j).add(r.g);let q=QUEM.get(r.g);if(!q)QUEM.set(r.g,q=new Set());q.add(r.j)}}
+function parecidos(j){const m=SETS.get(j),o=[];for(const[k,s]of SETS){if(k===j)continue;let c=0;for(const g of m)if(s.has(g))c++;if(c>1)o.push([k,c/Math.sqrt(m.size*s.size),c])}return o.sort((a,b)=>b[1]-a[1])}
+const lista3=l=>l.length<3?l.join(' e '):l.slice(0,2).join(', ')+' e mais '+(l.length-2);
+
+/* ---------- o que jogar agora ---------- */
+function sugere(){const m=SETS.get(S.j),ks=[...m].map(chave).filter(k=>k.length>4),pr=parecidos(S.j),sc=new Map();
+ for(const[k,w]of pr)for(const g of SETS.get(k))if(!m.has(g))sc.set(g,(sc.get(g)||0)+w);
+ const novo=g=>{const k=chave(g);return!/\bDLC\b/i.test(g)&&!ks.some(x=>x.includes(k)||k.includes(x))},pop=pr.length<3;
+ let l=pop?[...QUEM].filter(([g])=>!m.has(g)).map(([g,q])=>[g,q.size]):[...sc].filter(([g])=>QUEM.get(g).size>1).map(([g,w])=>[g,w/Math.sqrt(QUEM.get(g).size)]);
+ l=l.sort((a,b)=>b[1]-a[1]).slice(0,90).filter(x=>novo(x[0])).slice(0,42);if(S.sn>=l.length)S.sn=0;
+ const ord=new Map(pr.map((x,i)=>[x[0],i]));
+ $('sp').textContent=pop?'A lista ainda é curta para comparar gostos, então aqui vão os favoritos do desafio que faltam nela.':`Jogos que faltam na lista de ${S.j}, escolhidos por quem tem gosto parecido.`;
+ $('sl').innerHTML=l.slice(S.sn,S.sn+7).map(([g])=>{const r=D.find(r=>r.g===g),q=[...QUEM.get(g)].sort((a,b)=>(ord.get(a)??999)-(ord.get(b)??999));return`<li><b>${gl(g)}</b><small>${esc([r.t,r.l].filter(Boolean).join(', '))}. Na lista de ${esc(lista3(q))}.</small></li>`}).join('')||'<li>Nada a sugerir: já zerou tudo por aqui.</li>';$('sm').hidden=l.length<=7}
+$('sm').onclick=()=>{S.sn+=7;sugere()};
+
+/* ---------- retrospectiva ---------- */
+let fundo=null;{const i=new Image;i.onload=()=>{fundo=i;if(JOG.length)retro()};i.src=IMG('fundo.jpg')}
+function desenhaRetro(c){const W=1080,H=1350,x=c.getContext('2d'),a=sigAno(),meus=D.filter(r=>r.j===S.j),v=meus.filter(r=>r.a===a),n=v.length,F='Saira,"Segoe UI",system-ui,sans-serif';c.width=W;c.height=H;x.imageSmoothingQuality='high';
+ const fit=(s,mw,sz,wt,min)=>{do x.font=`${wt} ${sz}px ${F}`;while(x.measureText(s).width>mw&&--sz>min);return sz};
+ const T=(s,px,py,sz,{wt=600,col='#f6effa',al='left',mw=940}={})=>{fit(s,mw,sz,wt,12);x.fillStyle=col;x.textAlign=al;x.textBaseline='alphabetic';x.fillText(s,px,py)};
+ const T2=(s,px,py,mw)=>{x.font=`600 34px ${F}`;x.fillStyle='#f6effa';x.textAlign='left';const l=[''];for(const w of s.split(' ')){const t=(l.at(-1)+' '+w).trim();if(x.measureText(t).width>mw&&l.at(-1))l.push(w);else l[l.length-1]=t}
+  if(l.length>2){l.length=2;while(x.measureText(l[1]+'…').width>mw)l[1]=l[1].slice(0,-1);l[1]=l[1].trim()+'…'}l.forEach((t,i)=>T(t,px,py+i*40,34,{mw}))};
+ const I=(i,cx,cy,mw,mh)=>{if(!i)return;const k=Math.min(mw/i.width,mh/i.height);x.drawImage(i,cx-i.width*k/2,cy-i.height*k/2,i.width*k,i.height*k)};
+ x.fillStyle='#07020f';x.fillRect(0,0,W,H);if(fundo){const k=Math.max(W/fundo.width,760/fundo.height);x.drawImage(fundo,(W-fundo.width*k)/2,0,fundo.width*k,fundo.height*k);const g=x.createLinearGradient(0,0,0,760);g.addColorStop(0,'#07020f88');g.addColorStop(1,'#07020f');x.fillStyle=g;x.fillRect(0,0,W,H)}
+ T('Retrospectiva '+a,70,104,50,{wt:800,mw:640});I(img.logo,930,86,170,58);
+ const av=avatar(S.j),s=Math.min(av.width,av.height)||1;x.fillStyle='#ff4fa0';x.fillRect(70,160,204,204);x.fillStyle='#8ffff0';x.fillRect(75,165,194,194);if(av.width)x.drawImage(av,(av.width-s)/2,(av.height-s)/2,s,s,81,171,182,182);
+ T(S.j,310,258,76,{wt:800,mw:700});T(curio(S.j,meus).t,310,318,36,{col:'#8ffff0',mw:700});
+ fit(String(n),420,250,800,60);x.fillStyle='#8ffff0';x.textAlign='left';x.fillText(String(n),62,600);const nx=62+x.measureText(String(n)).width+40,mw=W-70-nx;
+ const rk=conta(D.filter(r=>r.a===a),'j'),pos=1+rk.filter(y=>y[1]>n).length,f=52-n;
+ T(n>1?'jogos zerados':'jogo zerado',nx,470,50,{wt:800,mw});T(`${pos}º entre ${rk.length} participantes`,nx,530,36,{mw});T(f>1?`Faltaram ${f} para os 52`:f===1?'Faltou 1 para os 52':f?`${-f} além da meta de 52`:'Meta de 52 na conta exata',nx,582,36,{mw,col:'#bda9c8',wt:400});
+ const bd=[...METAS.filter(m=>n>=m[0]).slice(-1).map(m=>[img[m[1]],m[2]]),...conquistas(S.j,a).filter(z=>z.ok).map(z=>[img['c-'+z.k],z.c])],st=Math.min(156,940/bd.length);
+ bd.forEach(([i,t],k)=>{const X=70+st*(k+.5);I(i,X,712,Math.min(126,st-10),116);T(t,X,806,24,{al:'center',mw:st-10,col:'#bda9c8'})});
+ const g=conta(v,'t')[0],d=conta(v,'d')[0],m=conta(v,'g')[0],old=v.filter(r=>+r.l>1950).sort((p,q)=>p.l-q.l)[0],lc=v.filter(r=>r.l===a).length,ant=[...new Set(meus.map(r=>r.a))].filter(y=>y<a).sort().at(-1),dif=ant?n-meus.filter(r=>r.a===ant).length:0,gs=new Set(v.map(r=>r.t).filter(Boolean)).size,par=parecidos(S.j)[0];
+ const it=[g&&['Gênero do ano',`${g[0]} (${g[1]})`],d&&['Estúdio do ano',`${d[0]} (${d[1]})`],old&&['Jogo mais antigo',`${old.g}, de ${old.l}`],m&&m[1]>1?['Mais repetido',`${m[0]}, ${m[1]} vezes`]:['Variedade',`${gs} ${gs>1?'gêneros diferentes':'gênero'}`],['Lançamentos do ano',lc?`${lc} ${lc>1?'jogos':'jogo'} de ${a}`:'Nenhum: só o que já provou valor'],ant?[`Em relação a ${ant}`,dif>0?`${dif} a mais`:dif<0?`${-dif} a menos`:'Exatamente igual']:par?['Gosto mais parecido',par[0]]:['No desafio','Primeira participação']].filter(Boolean);
+ x.fillStyle='#44224f';it.forEach(([k,t],i)=>{const X=i%2?560:70,Y=846+Math.floor(i/2)*138;x.fillStyle='#44224f';x.fillRect(X,Y,450,2);T(k,X,Y+40,26,{wt:400,col:'#bda9c8',mw:450});T2(t,X,Y+80,450)});
+ T('Desafio dos 52 jogos em um ano',70,1312,26,{col:'#bda9c8',mw:500});T(location.hostname.endsWith('github.io')?location.hostname:'desafio52jogos.github.io',1010,1312,26,{al:'right',col:'#8ffff0',mw:420})}
+function retro(){$('rh').textContent='Retrospectiva '+sigAno();desenhaRetro($('rc'));$('rm').textContent=''}
+$('rb').onclick=()=>{const m=$('rm');m.textContent='Preparando o arquivo…';$('rc').toBlob(async b=>{try{await salva(`retrospectiva-${sigAno()}-${chave(S.j)||'jogador'}.png`,b);m.textContent='Imagem pronta: 1080 × 1350 pixels.';evento('retrospectiva','Baixou retrospectiva')}catch{m.textContent='O download não foi concluído. Use o botão direito na prévia e "Salvar imagem como".'}},'image/png')};
+
+/* ---------- jogos ----------
+ capas.json é gerado pela ação "Buscar capas" no GitHub: nome sem espaços -> código do IGDB ou link. Sem capa, entra a arte com o nome. */
+let CAPAS={},GJ=null;
+const gl=g=>`<a class="gl" href="#jogos/${encodeURIComponent(g)}">${esc(g)}</a>`;
+const capaUrl=g=>{const c=CAPAS[chave(g)];return!c?'':/^https:/.test(c)?c:`https://images.igdb.com/igdb/image/upload/t_cover_big/${c}.jpg`};
+const arte=g=>{let h=0;for(const q of chave(g))h=(h*31+q.codePointAt(0))%997;return`--h:${165+h%175};--f:${Math.max(9,Math.min(17,17-(g.length-12)*.22)).toFixed(1)}cqw`};
+const dentro=g=>{const u=capaUrl(g);return`<b>${esc(g)}</b>`+(u?`<img src="${esc(u)}" alt="" loading="lazy" data-capa="1">`:'')};
+document.addEventListener('error',e=>{if(e.target.dataset?.capa)e.target.remove()},true);
+const cartao=(g,t)=>`<li><a href="#jogos/${encodeURIComponent(g)}"><span class="cp" style="${arte(g)}" aria-hidden="true">${dentro(g)}</span>${esc(g)}<small>${esc(t)}</small></a></li>`;
+const vz=(n,s,p)=>`${nf(n)} ${n===1?s:p}`;
+function basej(){if(!GJ){GJ=new Map();for(const r of D){let x=GJ.get(r.g);if(!x)GJ.set(r.g,x={g:r.g,d:r.d,t:r.t,l:r.l,n:0,k:chave(r.g+r.d)});x.n++}}return GJ}
+function galeria(){bot($('jo'),[['n','Mais zerados'],['l','Mais novos'],['v','Mais antigos'],['a','A a Z']],S.jo,v=>{S.jo=v;S.jn=36;galeria()});const b=$('jb').value.trim(),q=chave(b||'~'),az=(x,y)=>x.g.localeCompare(y.g,'pt',{numeric:true}),an=x=>+x.l>1950?+x.l:0;
+ const l=[...basej().values()].filter(x=>!b||x.k.includes(q)).filter(x=>S.jo!=='v'||an(x)).sort(S.jo==='a'?az:S.jo==='l'?(x,y)=>an(y)-an(x)||y.n-x.n||az(x,y):S.jo==='v'?(x,y)=>an(x)-an(y)||y.n-x.n||az(x,y):(x,y)=>y.n-x.n||az(x,y));
+ $('jh').textContent=b?vz(l.length,'jogo encontrado','jogos encontrados'):`${nf(l.length)} jogos do desafio`;$('jl').innerHTML=l.slice(0,S.jn).map(x=>cartao(x.g,S.jo==='l'||S.jo==='v'?x.l:vz(x.n,'vez','vezes'))).join('');$('jm').hidden=l.length<=S.jn;
+ $('jf').textContent=Object.keys(CAPAS).length?'Capas: IGDB.com e Wikipedia. Onde não há capa, a arte é gerada com o nome do jogo.':''}
+function jogo(){const x=S.g&&basej().get(S.g);$('jd').hidden=!x;document.title=(x?x.g+' · ':'')+'Desafio dos 52 jogos';if(!x)return;const v=D.filter(r=>r.g===x.g),q=QUEM.get(x.g),pos=1+[...basej().values()].filter(y=>y.n>x.n).length;
+ $('jc').style.cssText=arte(x.g);$('jc').innerHTML=dentro(x.g).replace('t_cover_big/','t_cover_big_2x/').replace(' loading="lazy"','');$('jn').textContent=x.g;$('ji').textContent=[x.d,x.t,x.l].filter(Boolean).join(' · ');
+ $('jr').textContent=q.size===1?`Só ${[...q][0]} tem este jogo na lista${x.n>1?`, e zerou ${x.n} vezes`:''}.`:`Zerado ${vz(x.n,'vez','vezes')} por ${q.size} participantes. É o ${pos}º mais zerado do desafio.`;
+ $('jq').innerHTML=conta(v,'a').sort((a,b)=>b[0]-a[0]).map(([a])=>`<dt>${esc(a)}</dt><dd>${conta(v.filter(r=>r.a===a),'j').map(([j,n])=>`<span>${mini(j)}<a class="gl" href="#jogador" data-j="${esc(j)}" data-a="${esc(a)}">${esc(j)}</a>${n>1?`&nbsp;(${n} vezes)`:''}</span>`).join('')}</dd>`).join('');
+ const c=new Map();for(const j of q)for(const g of SETS.get(j))if(g!==x.g)c.set(g,(c.get(g)||0)+1);const l=[...c].filter(y=>y[1]>1&&y[1]/q.size>=.15).map(([g,n])=>[g,n,n/Math.sqrt(QUEM.get(g).size)]).sort((a,b)=>b[2]-a[2]).slice(0,8);$('jv').hidden=l.length<4;$('jvl').innerHTML=l.map(([g,n])=>cartao(g,`${n} dos ${q.size}`)).join('')}
+$('jb').oninput=()=>{S.jn=36;galeria()};$('jm').onclick=()=>{S.jn+=72;galeria()};
+$('jq').addEventListener('click',e=>{const a=e.target.closest('[data-j]');if(a){S.j=a.dataset.j;S.a=a.dataset.a;jogador()}});
+
+/* ---------- duelo ---------- */
+const poeFoto=(i,j)=>{i.dataset.i=j;i.src=ls.get('av:'+j)||link(j)||src(iniciais(j));i.alt='Avatar de '+j};
+function duelo(){if(!JOG.includes(S.da))S.da=S.j;if(!JOG.includes(S.db)||S.db===S.da)S.db=(parecidos(S.da)[0]||[JOG.find(j=>j!==S.da)])[0];
+ const A=D.filter(r=>r.j===S.da),B=D.filter(r=>r.j===S.db),q=(v,c)=>new Map(conta(v,c));$('da').value=S.da;$('db').value=S.db;poeFoto($('dai'),S.da);poeFoto($('dbi'),S.db);$('dan').textContent=S.da;$('dbn').textContent=S.db;
+ const ya=q(A,'a'),yb=q(B,'a'),an=ANOS.filter(y=>ya.has(y)||yb.has(y)),am=an.filter(y=>ya.has(y)&&yb.has(y)),pa=am.filter(y=>ya.get(y)>yb.get(y)).length,pb=am.filter(y=>ya.get(y)<yb.get(y)).length,ep=am.length-pa-pb;
+ $('dp').textContent=am.length?`${pa} × ${pb}`:'–';$('dq').textContent=am.length?`anos vencidos entre os ${am.length} em que os dois jogaram`.replace('entre os 1 em que','no único ano em que')+(ep?`, com ${ep} empate${ep>1?'s':''}`:''):'Nunca jogaram no mesmo ano';
+ const barra=(k,a,b,m)=>`<div><span class="${a>b?'v':''}">${a||'–'}</span><u class="a" style="width:${a/m*100}%;${a?'':'visibility:hidden'}"></u><em>${esc(k)}</em><u class="z" style="width:${b/m*100}%;${b?'':'visibility:hidden'}"></u><span class="${b>a?'v':''}">${b||'–'}</span></div>`;
+ const grupo=(ks,p,s)=>{const m=Math.max(1,...ks.map(k=>Math.max(p.get(k)||0,s.get(k)||0)));return ks.map(k=>barra(k,p.get(k)||0,s.get(k)||0,m)).join('')};
+ $('dy').innerHTML=grupo(an,ya,yb);const ta=q(A,'t'),tb=q(B,'t'),gs=[...new Set([...ta.keys(),...tb.keys()])].sort((x,y)=>(ta.get(y)||0)+(tb.get(y)||0)-(ta.get(x)||0)-(tb.get(x)||0)).slice(0,10);$('dg').innerHTML=grupo(gs,ta,tb);
+ const N=[['Jogos no total',v=>v.length],['Melhor ano',(v,y)=>Math.max(...y.values())],['Anos com 52 ou mais',(v,y)=>[...y.values()].filter(n=>n>=52).length],['Gêneros diferentes',v=>q(v,'t').size],['Estúdios diferentes',v=>q(v,'d').size],['Jogos de antes de 2000',v=>v.filter(r=>+r.l<2000).length],['Zerados no ano do lançamento',v=>v.filter(r=>r.l===r.a).length]];
+ $('dn').innerHTML=N.map(([k,f])=>{const a=f(A,ya),b=f(B,yb);return`<div><span class="${a>b?'v':''}">${nf(a)}</span><em>${k}</em><span class="${b>a?'v':''}">${nf(b)}</span></div>`}).join('');
+ const s=SETS.get(S.db),c=[...SETS.get(S.da)].filter(g=>s.has(g)).sort((x,y)=>x.localeCompare(y,'pt',{numeric:true})),l=S.dt?c:c.slice(0,30);$('dch').textContent=c.length?`${c.length} ${c.length>1?'jogos':'jogo'} em comum`:'Nenhum jogo em comum';
+ $('dc').innerHTML=l.map(g=>`<li>${gl(g)}</li>`).join('');$('dmt').hidden=l.length===c.length;$('dmt').textContent=`Mostrar todos os ${c.length}`}
+function abreDuelo(a,b){S.da=a;S.db=b;S.dt=false;duelo();history.replaceState(null,'','#duelo/'+encodeURIComponent(S.da)+'/'+encodeURIComponent(S.db))}
+$('da').onchange=e=>abreDuelo(e.target.value,e.target.value===S.db?S.da:S.db);$('db').onchange=e=>abreDuelo(e.target.value===S.da?S.db:S.da,e.target.value);
+$('ds').onclick=()=>{let j;do j=JOG[Math.floor(Math.random()*JOG.length)];while((j===S.da||j===S.db)&&JOG.length>2);abreDuelo(S.da,j)};$('dmt').onclick=()=>{S.dt=true;duelo()};
+$('dan').onclick=()=>{S.j=S.da;S.a='';jogador();location.hash='jogador'};$('dbn').onclick=()=>{S.j=S.db;S.a='';jogador();location.hash='jogador'};
+
+/* ---------- máquina do tempo ---------- */
+let MT=[];
+function maquina(){bot($('mta'),[['','Todos'],...ANOS.map(a=>[a,a])],S.ma,v=>{S.ma=v;maquina()});const v=D.filter(r=>+r.l>1950&&(!S.ma||r.a===S.ma)),m=new Map(conta(v,'l')),t=D.filter(r=>+r.l>1950).map(r=>+r.l),a=Math.min(...t),b=Math.max(...t),mx=Math.max(1,...m.values());
+ MT=[];for(let y=a;y<=b;y++)MT.push([String(y),m.get(String(y))||0]);if(!MT.some(x=>x[0]===S.my))S.my='1994';if(!MT.some(x=>x[0]===S.my))S.my=MT.at(-1)[0];
+ $('mtb').innerHTML=MT.map(([y,n])=>`<i data-y="${y}" style="--h:${n/mx*100}%"></i>`).join('');$('mtx').innerHTML=MT.map(([y])=>`<span>${y%10?'':`<em>${y}</em>`}</span>`).join('');$('mtb').setAttribute('aria-valuemin',a);$('mtb').setAttribute('aria-valuemax',b);
+ $('mtt').innerHTML='<tr><th>Lançamento</th><th>Zerados</th></tr>'+MT.map(([y,n])=>`<tr><td>${y}</td><td>${nf(n)}</td></tr>`).join('');anoMt()}
+const doMt=y=>D.filter(r=>r.l===y&&(!S.ma||r.a===S.ma));
+function lerMt(y){const v=doMt(y),g=conta(v,'g')[0],t=`${y}: ${nf(v.length)} ${v.length===1?'jogo zerado':'jogos zerados'}`;$('mtr').innerHTML=`<b>${t}</b>${g?(g[1]>1?`O mais zerado é ${esc(g[0])}, com ${g[1]}.`:`Entre eles, ${esc(g[0])}.`):'Nenhum jogo desse ano por enquanto.'}`;return t}
+function anoMt(){$('mtb').querySelectorAll('i').forEach(i=>i.classList.toggle('on',i.dataset.y===S.my));$('mtb').setAttribute('aria-valuenow',S.my);$('mtb').setAttribute('aria-valuetext',lerMt(S.my));const l=conta(doMt(S.my),'g').slice(0,12);$('mth').textContent=l.length?`Os mais zerados de ${S.my}`:'';$('mtl').innerHTML=l.map(([g,n])=>`<li><span>${gl(g)}</span><b>${n}</b></li>`).join('')}
+$('mtb').onpointerover=e=>{const i=e.target.closest('i');if(i)lerMt(i.dataset.y)};$('mtb').onpointerleave=()=>lerMt(S.my);$('mtb').onclick=e=>{const i=e.target.closest('i');if(i){S.my=i.dataset.y;anoMt()}};
+$('mtb').onkeydown=e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!d)return;e.preventDefault();const k=MT.findIndex(x=>x[0]===S.my)+d;if(MT[k]){S.my=MT[k][0];anoMt()}};
+
+/* ---------- quiz ---------- */
+const Q={n:0,p:0,ja:[],certo:'',dica:false,rod:10};
+const mistura=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[l[i],l[k]]=[l[k],l[i]]}return l};
+function pergunta(){const pool=JOG.filter(j=>SETS.get(j).size>=15),j=mistura(pool.filter(x=>!Q.ja.includes(x)))[0]||mistura(pool)[0];if(!j){$('qz').hidden=true;return}Q.ja.push(j);Q.certo=j;Q.dica=false;Q.n++;
+ const l=mistura(SETS.get(j)),raro=l.filter(g=>QUEM.get(g).size<4),com=l.filter(g=>QUEM.get(g).size>3),gs=mistura([...raro.slice(0,3),...com.slice(0,2),...raro.slice(3)].slice(0,5)),op=mistura([j,...mistura(pool.filter(k=>k!==j&&!gs.every(g=>SETS.get(k).has(g)))).slice(0,3)]);
+ $('qn').textContent=`Rodada ${Q.n} de ${Q.rod}`;$('qp').textContent=`${Q.p} ${Q.p===1?'ponto':'pontos'}`;$('qg').innerHTML=gs.map(g=>`<li>${esc(g)}<small>${esc(D.find(r=>r.g===g).l)}</small></li>`).join('');
+ $('qo').innerHTML=op.map(k=>`<button data-k="${esc(k)}">${mini(k)}${esc(k)}</button>`).join('');$('qf').innerHTML='';$('qd').hidden=false;$('qx').hidden=true}
+function novoQuiz(){Q.n=Q.p=0;Q.ja=[];$('qz').hidden=false;$('qfim').hidden=true;pergunta()}
+$('qd').onclick=()=>{Q.dica=true;$('qd').hidden=true;const v=D.filter(r=>r.j===Q.certo),t=conta(v,'t')[0],c=curio(Q.certo,v);$('qf').innerHTML=`<p>Título na aba Curiosidades: <b>${esc(c.t)}</b>.${t?` Gênero mais zerado: ${esc(t[0])}.`:''}</p>`};
+$('qo').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const ok=b.dataset.k===Q.certo,g=ok?(Q.dica?1:2):0;Q.p+=g;
+ $('qo').querySelectorAll('button').forEach(x=>{x.disabled=true;x.classList.add(x.dataset.k===Q.certo?'ok':x===b?'no':'x')});const c=curio(Q.certo);
+ $('qf').innerHTML=`<h3>${ok?`Acertou! ${g} ${g>1?'pontos':'ponto'}.`:`Era ${esc(Q.certo)}.`}</h3><p>${esc(c.x)}</p>`;$('qp').textContent=`${Q.p} ${Q.p===1?'ponto':'pontos'}`;$('qd').hidden=true;$('qx').hidden=false;$('qx').textContent=Q.n<Q.rod?'Próxima':'Ver resultado';$('qx').focus({preventScroll:true})};
+$('qx').onclick=()=>{if(Q.n<Q.rod)return pergunta();const m=Q.rod*2,rec=Math.max(Q.p,+ls.get('quiz')||0);ls.set('quiz',rec);$('qz').hidden=true;$('qfim').hidden=false;$('qr1').textContent=`${Q.p}/${m}`;$('qm').textContent='';
+ $('qr2').textContent=(Q.p>=m*.8?'Você conhece esse fórum melhor que a moderação.':Q.p>=m*.5?'Bom olho. Dá para ver que você lê o tópico.':'O tópico está lá, esperando a sua leitura.')+` Seu recorde: ${rec}.`;evento('quiz-fim','Terminou o quiz')};
+$('qa').onclick=novoQuiz;$('qc').onclick=async()=>{const t=`Fiz ${Q.p} de ${Q.rod*2} no quiz do Desafio dos 52 jogos: ${location.origin+location.pathname}#quiz`;try{await navigator.clipboard.writeText(t);$('qm').textContent='Resultado copiado. É só colar no tópico.'}catch{$('qm').textContent=t}};
 
 /* ---------- rankings ---------- */
 const DIM=[['j','Jogadores'],['g','Jogos'],['d','Estúdios'],['t','Gêneros'],['l','Ano de lançamento']];
@@ -260,7 +444,7 @@ function rankings(){
  $('lg').innerHTML=S.ra?'':ANOS.map(a=>`<span><i style="background:${cor(a)}"></i>${a}</span>`).join('');
  const v=S.ra?D.filter(r=>r.a===S.ra):D,l=conta(v,S.rd),mx=l[0]?.[1]||1,per=new Map();for(const r of v){const k=r[S.rd]+'\u0001'+r.a;per.set(k,(per.get(k)||0)+1)}
  let pos=0,ant=-1;const c=l.map(([k,n],i)=>{if(n!==ant){pos=i+1;ant=n}return[k,n,pos]}),q=$('qr').value.trim(),f=q?c.filter(x=>chave(x[0]).includes(chave(q))):c;
- $('rk').innerHTML=f.slice(0,S.rn).map(([k,n,p])=>`<li class="${p<4?'top':''}"><span class="p">${p}º</span>${S.rd==='j'?`<span>${mini(k)}<a href="#jogador" data-j="${esc(k)}">${esc(k)}</a></span>`:`<span>${esc(k)}</span>`}<span class="bar">${(S.ra?[S.ra]:ANOS).map(a=>{const y=per.get(k+'\u0001'+a);return y?`<i title="${a}: ${y}" style="width:${y/mx*100}%;background:${cor(a)}"></i>`:''}).join('')}</span><span class="t">${nf(n)}</span></li>`).join('')||'<li><span></span><span>Nada encontrado.</span></li>';
+ $('rk').innerHTML=f.slice(0,S.rn).map(([k,n,p])=>`<li class="${p<4?'top':''}"><span class="p">${p}º</span>${S.rd==='j'?`<span>${mini(k)}<a href="#jogador" data-j="${esc(k)}">${esc(k)}</a></span>`:`<span>${S.rd==='g'?gl(k):esc(k)}</span>`}<span class="bar">${(S.ra?[S.ra]:ANOS).map(a=>{const y=per.get(k+'\u0001'+a);return y?`<i title="${a}: ${y}" style="width:${y/mx*100}%;background:${cor(a)}"></i>`:''}).join('')}</span><span class="t">${nf(n)}</span></li>`).join('')||'<li><span></span><span>Nada encontrado.</span></li>';
  $('mr').hidden=f.length<=S.rn}
 $('mr').onclick=()=>{S.rn+=100;rankings()};$('qr').oninput=()=>{S.rn=50;rankings()};
 $('rk').onclick=e=>{const a=e.target.closest('[data-j]');if(a){S.j=a.dataset.j;S.a=S.ra;jogador();scrollTo(0,0)}};
@@ -326,24 +510,24 @@ $('dj').onclick=async()=>{try{await salva('dados.json',new Blob(['{"links":'+JSO
 
 /* ---------- contador de visitas (GoatCounter, sem cookies) ---------- */
 const evento=(p,t)=>{try{window.goatcounter?.count?.({path:p,title:t,event:true})}catch{}};
-const evAba=()=>{const h=location.hash.slice(1).split('/')[0];if(['rankings','timeline','curiosidades'].includes(h))evento('aba-'+h,'Abriu '+h)};
+const evAba=()=>{const h=location.hash.slice(1).split('/')[0];if(['rankings','jogos','timeline','curiosidades','duelo','quiz'].includes(h))evento('aba-'+h,'Abriu '+h)};
 if(location.hostname==='desafio52jogos.github.io'){window.goatcounter={path:'/'};const s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://desafio52jogos.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';s.onload=evAba;document.head.append(s)}
 
 /* ---------- navegação ---------- */
-const V=['jogador','rankings','timeline','curiosidades','planilha'];
-function rota(){const [p,q]=location.hash.slice(1).split('/'),h=V.includes(p)?p:'jogador';if(h==='curiosidades'&&q){try{const j=decodeURIComponent(q);if(JOG.includes(j)&&j!==S.c){S.c=j;ficha()}}catch{}}V.forEach(v=>$(v).hidden=v!==h);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+const V=['jogador','rankings','jogos','duelo','timeline','curiosidades','quiz','planilha'];
+function rota(){const [p,q,q2]=location.hash.slice(1).split('/'),h=V.includes(p)?p:'jogador';if(h==='curiosidades'&&q){try{const j=decodeURIComponent(q);if(JOG.includes(j)&&j!==S.c){S.c=j;ficha()}}catch{}}if(h==='duelo'){try{const a=decodeURIComponent(q||''),b=decodeURIComponent(q2||'');if(JOG.includes(a)){if(a!==S.da)S.db='';S.da=a}if(JOG.includes(b))S.db=b}catch{}S.dt=false;duelo()}if(h==='quiz'&&!Q.n)novoQuiz();document.title='Desafio dos 52 jogos';if(h==='jogos'){let g='';try{g=decodeURIComponent(q||'')}catch{}S.g=basej().has(g)?g:g?[...basej().keys()].find(x=>chave(x)===chave(g))||'':'';jogo();if(!$('jl').innerHTML)galeria()}V.forEach(v=>$(v).hidden=v!==h);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 function apelidos(rows){const g=new Map(),ult=new Map();ANT={};for(const r of rows){const a=ult.get(r.o);if(!a||r.a>a)ult.set(r.o,r.a)}
  for(const j of ult.keys()){const id=/outerspace\.com\.br\/data\/avatars\/\w\/\d+\/(\d+)\./.exec(LK[j]||'')?.[1];if(id)g.set(id,[...(g.get(id)||[]),j])}
  const novo=new Map();for(const l of g.values())if(l.length>1){l.sort((a,b)=>ult.get(b).localeCompare(ult.get(a)));l.slice(1).forEach(j=>novo.set(j,l[0]));ANT[l[0]]=l.slice(1)}
  for(const r of rows)r.j=novo.get(r.o)||r.o}
 function instala(rows){apelidos(rows);D=rows;ANOS=[...new Set(D.map(r=>r.a))].sort();const rk=conta(D,'j');JOG=rk.map(x=>x[0]).sort((a,b)=>a.localeCompare(b,'pt'));
- $('pj').innerHTML=JOG.map(j=>`<option>${esc(j)}</option>`).join('');const u=ANOS.at(-1);if(!JOG.includes(S.j)){S.j=conta(D.filter(r=>r.a===u),'j')[0][0]}S.a=u;S.ra=u;jogador();rankings();timeline();curiosidades();semLink()}
+ indexa();GJ=null;$('jl').innerHTML='';Q.n=0;$('pj').innerHTML=$('da').innerHTML=$('db').innerHTML=JOG.map(j=>`<option>${esc(j)}</option>`).join('');const u=ANOS.at(-1);if(!JOG.includes(S.j)){S.j=conta(D.filter(r=>r.a===u),'j')[0][0]}S.a=u;S.ra=u;jogador();rankings();timeline();maquina();curiosidades();semLink()}
 $('pj').onchange=e=>{S.j=e.target.value;if(!S.a)S.a='';jogador()};
 addEventListener('hashchange',()=>{rota();scrollTo(0,0);evAba()});
 (async()=>{try{
  const im=(k,u)=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>{img[k]=i;ok()};i.onerror=no;i.src=u});
- const [raw,cz]=await Promise.all([window.DADOS||fetch('dados.json',{cache:'no-cache'}).then(r=>r.json()),window.CURIOSIDADES||fetch('curiosidades.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null),...['logo','trofeu','participou','b26','b52','b70','b100','b150',...CQ.map(c=>'c-'+c[0])].map(k=>im(k,IMG(k+'.png'))),Promise.race([document.fonts.load('800 20px Saira').catch(()=>0),new Promise(r=>setTimeout(r,2500))])]);
- S.j=ls.get('j')||'';const a=ls.get('a');if(cz?.jogadores)CZ=cz;LK=raw.links;RAW=raw.jogos;instala(prepara(RAW));if(a!==null&&a!==S.a){S.a=a;jogador()}
- $('load').hidden=true;rota()}catch(x){console.error(x);$('load').textContent='Não consegui carregar os dados. Recarregue a página.'}})();
+ const [raw,cz,cp]=await Promise.all([window.DADOS||fetch('dados.json',{cache:'no-cache'}).then(r=>r.json()),window.CURIOSIDADES||fetch('curiosidades.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null),window.CAPAS||fetch('capas.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),...['logo','trofeu','participou','b26','b52','b70','b100','b150',...CQ.map(c=>'c-'+c[0])].map(k=>im(k,IMG(k+'.png'))),Promise.race([document.fonts.load('800 20px Saira').catch(()=>0),new Promise(r=>setTimeout(r,2500))])]);
+ S.j=ls.get('j')||'';const a=ls.get('a');if(cz?.jogadores)CZ=cz;if(cp)CAPAS=cp;LK=raw.links;RAW=raw.jogos;instala(prepara(RAW));if(a!==null&&a!==S.a){S.a=a;jogador()}
+ $('load').hidden=true;rota();scrollTo(0,0)}catch(x){console.error(x);$('load').textContent='Não consegui carregar os dados. Recarregue a página.'}})();
 }
 </script></body></html>
