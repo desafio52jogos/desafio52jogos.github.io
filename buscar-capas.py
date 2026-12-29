@@ -161,14 +161,26 @@ def manual():
             o[chave(limpo(l[0]))] = '' if l[1].strip().lower() == 'nenhuma' else l[1].strip()
     return o
 
+ADULTO = re.compile(r'hentai|\bmilfs?\b|erotic|femboy|\bnudes?\b|\bsexts?\b|\bxxx\b', re.I)
+def adulto(k, r, jogos, vezes):  # jogo muito zerado com o tema marcado no IGDB (RPG grande, por exemplo) mantem a capa
+    return bool(ADULTO.search(jogos[k][0]) or (r.get('x') and vezes[k] < 3))
+def marca_adultos(reg, jogos, cab):
+    ids = sorted({r['g'] for k, r in reg.items() if k in jogos and r.get('g') and 'x' not in r}); sim, vistos = set(), set()
+    for p in range(0, len(ids), 400):
+        b = ids[p:p + 400]
+        try: sim |= {x['id'] for x in pede(IGDB + '/games', f"fields id; where id = ({','.join(map(str, b))}) & themes = (42); limit 500;".encode(), cab)}; vistos |= set(b)
+        except Exception as e: print('  Nao consegui verificar os jogos adultos:', e)
+    for r in reg.values():
+        if r.get('g') in vistos: r['x'] = int(r['g'] in sim)
 def salva(reg, jogos, vezes, man):
     grava('capas-registro.json', reg)
-    cap = {k: r['i'] for k, r in reg.items() if k in jogos and r.get('i')}
+    cap = {k: r['i'] for k, r in reg.items() if k in jogos and r.get('i') and not adulto(k, r, jogos, vezes)}
     cap.update({k: v for k, v in man.items() if k in jogos}); cap = {k: v for k, v in cap.items() if v}
     grava('capas.json', cap)
+    sit = lambda k: 'adulto, sem capa de proposito' if adulto(k, reg[k], jogos, vezes) else reg[k]['s']
     def link(i): return '' if not i else i if i.startswith('http') else f'https://images.igdb.com/igdb/image/upload/t_cover_big/{i}.jpg'
-    du = sorted((k for k in jogos if k not in man and reg.get(k, {}).get('s') not in (None, 'certo')), key=lambda k: (reg[k]['s'] != 'sem capa', reg[k]['s'], -vezes[k], k))
-    tabela('capas-conferir.csv', ['Jogo', 'Lancamento', 'Registros', 'Situacao', 'Capa usada', 'Ano da capa', 'Link'], [[*jogos[k], vezes[k], reg[k]['s'], reg[k].get('m', ''), reg[k].get('y') or '', link(reg[k].get('i'))] for k in du])
+    du = sorted((k for k in jogos if k not in man and k in reg and sit(k) != 'certo'), key=lambda k: (reg[k]['s'] != 'sem capa', reg[k]['s'], -vezes[k], k))
+    tabela('capas-conferir.csv', ['Jogo', 'Lancamento', 'Registros', 'Situacao', 'Capa usada', 'Ano da capa', 'Link'], [[*jogos[k], vezes[k], sit(k), reg[k].get('m', ''), reg[k].get('y') or '', link(reg[k].get('i'))] for k in du])
     g = defaultdict(list)
     for k in jogos:
         r = reg.get(k, {})
@@ -178,9 +190,11 @@ def salva(reg, jogos, vezes, man):
 
 def main():
     nomes, dt, vezes = defaultdict(Counter), defaultdict(Counter), Counter()
+    troca = abre('nomes.json', {})  # nomes unidos ou separados, a mesma lista que o site usa
     for r in json.load(open('dados.json', encoding='utf-8'))['jogos']:
-        n = limpo(r[0])
+        n = limpo(r[0]); k = chave(n)
         if not n: continue
+        n = troca.get(f'{k}|{str(r[4])[:4]}') or troca.get(k) or n
         k = chave(n); nomes[k][n] += 1; vezes[k] += 1
         if re.match(r'(19|20)\d\d', str(r[4])): dt[k][int(str(r[4])[:4])] += 1
     jogos = {k: (c.most_common(1)[0][0], dt[k].most_common(1)[0][0] if dt[k] else 0) for k, c in nomes.items()}
@@ -190,8 +204,8 @@ def main():
         return k not in man and (not r or r.get('a') != jogos[k][1] or r.get('v') != VERSAO or (REFAZER and r['s'] == 'sem capa'))
     fila = sorted((k for k in jogos if falta(k)), key=lambda k: (bool(reg.get(k, {}).get('i')), -vezes[k]))  # sem capa primeiro
     print(f'{len(jogos)} jogos na planilha, {len(fila)} para procurar.', flush=True)
+    cab = entra() if fila or any(r.get('g') and 'x' not in r for r in reg.values()) else None
     if fila:
-        cab = entra()
         if not procura('Hades', cab): sys.exit('O IGDB respondeu vazio ate para "Hades". A consulta precisa ser revista.')
         def passada(l, nome_de, eh_base):
             for p in range(0, len(l), 40):
@@ -211,7 +225,9 @@ def main():
         resto = {k: jogos[k] for k in fila if reg.get(k, {}).get('s') == 'sem capa'}
         print(f'Terceira tentativa, na Wikipedia: {len(resto)}', flush=True)
         for k, a in wiki(resto).items(): reg[k] = dict(a, a=jogos[k][1], v=VERSAO)
+    if cab: marca_adultos(reg, jogos, cab)
     cap = salva(reg, jogos, vezes, man)
+    print('Adultos sem capa:', sum(adulto(k, reg[k], jogos, vezes) for k in jogos if k in reg))
     c = Counter(reg.get(k, {}).get('s', 'manual') for k in jogos)
     t = f'{len(cap)} de {len(jogos)} jogos com capa ({100 * len(cap) / max(1, len(jogos)):.0f}%). ' + ', '.join(f'{s}: {n}' for s, n in c.most_common())
     print(t)

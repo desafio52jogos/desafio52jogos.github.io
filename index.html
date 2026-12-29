@@ -247,7 +247,10 @@ const nome=s=>{s=lim(s);return s===s.toLowerCase()?titulo(s):s};
 const chave=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}+]/gu,'')||s;
 function une(rows,c){const g=new Map();for(const r of rows){const k=chave(r[c]);let m=g.get(k);if(!m)g.set(k,m=new Map());m.set(r[c],(m.get(r[c])||0)+1)}
  const best=new Map();for(const[k,m]of g)best.set(k,[...m].sort((a,b)=>b[1]-a[1])[0][0]);for(const r of rows)r[c]=best.get(chave(r[c]))}
-function prepara(raw){const rows=raw.map(r=>({g:nome(r[0]),d:dev(lim(r[1])),t:lim(r[2]),j:lim(r[3]),o:lim(r[3]),l:lim(r[4]).slice(0,4),a:lim(r[5]).slice(0,4)})).filter(r=>r.g&&r.j&&/^\d{4}$/.test(r.a));
+/* nomes.json: grafias que viram um nome só e jogos de anos diferentes que dividiam o mesmo nome ('nome|ano'). A planilha não muda. */
+let NOMES={};
+const certo=(g,l)=>{const k=chave(g);return NOMES[k+'|'+l]||NOMES[k]||g};
+function prepara(raw){const rows=raw.map(r=>({g:certo(nome(r[0]),lim(r[4]).slice(0,4)),d:dev(lim(r[1])),t:lim(r[2]),j:lim(r[3]),o:lim(r[3]),l:lim(r[4]).slice(0,4),a:lim(r[5]).slice(0,4)})).filter(r=>r.g&&r.j&&/^\d{4}$/.test(r.a));
  for(const c of['g','d','t'])une(rows,c);return rows}
 
 const conta=(rows,c)=>{const m=new Map();for(const r of rows)if(r[c])m.set(r[c],(m.get(r[c])||0)+1);return[...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt'))};
@@ -515,7 +518,7 @@ if(location.hostname==='desafio52jogos.github.io'){window.goatcounter={path:'/'}
 
 /* ---------- navegação ---------- */
 const V=['jogador','rankings','jogos','duelo','timeline','curiosidades','quiz','planilha'];
-function rota(){const [p,q,q2]=location.hash.slice(1).split('/'),h=V.includes(p)?p:'jogador';if(h==='curiosidades'&&q){try{const j=decodeURIComponent(q);if(JOG.includes(j)&&j!==S.c){S.c=j;ficha()}}catch{}}if(h==='duelo'){try{const a=decodeURIComponent(q||''),b=decodeURIComponent(q2||'');if(JOG.includes(a)){if(a!==S.da)S.db='';S.da=a}if(JOG.includes(b))S.db=b}catch{}S.dt=false;duelo()}if(h==='quiz'&&!Q.n)novoQuiz();document.title='Desafio dos 52 jogos';if(h==='jogos'){let g='';try{g=decodeURIComponent(q||'')}catch{}S.g=basej().has(g)?g:g?[...basej().keys()].find(x=>chave(x)===chave(g))||'':'';jogo();if(!$('jl').innerHTML)galeria()}V.forEach(v=>$(v).hidden=v!==h);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+function rota(){const [p,q,q2]=location.hash.slice(1).split('/'),h=V.includes(p)?p:'jogador';if(h==='curiosidades'&&q){try{const j=decodeURIComponent(q);if(JOG.includes(j)&&j!==S.c){S.c=j;ficha()}}catch{}}if(h==='duelo'){try{const a=decodeURIComponent(q||''),b=decodeURIComponent(q2||'');if(JOG.includes(a)){if(a!==S.da)S.db='';S.da=a}if(JOG.includes(b))S.db=b}catch{}S.dt=false;duelo()}if(h==='quiz'&&!Q.n)novoQuiz();document.title='Desafio dos 52 jogos';if(h==='jogos'){let g='';try{g=certo(decodeURIComponent(q||''),'')}catch{}S.g=basej().has(g)?g:g?[...basej().keys()].find(x=>chave(x)===chave(g))||'':'';jogo();if(!$('jl').innerHTML)galeria()}V.forEach(v=>$(v).hidden=v!==h);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 function apelidos(rows){const g=new Map(),ult=new Map();ANT={};for(const r of rows){const a=ult.get(r.o);if(!a||r.a>a)ult.set(r.o,r.a)}
  for(const j of ult.keys()){const id=/outerspace\.com\.br\/data\/avatars\/\w\/\d+\/(\d+)\./.exec(LK[j]||'')?.[1];if(id)g.set(id,[...(g.get(id)||[]),j])}
  const novo=new Map();for(const l of g.values())if(l.length>1){l.sort((a,b)=>ult.get(b).localeCompare(ult.get(a)));l.slice(1).forEach(j=>novo.set(j,l[0]));ANT[l[0]]=l.slice(1)}
@@ -526,8 +529,8 @@ $('pj').onchange=e=>{S.j=e.target.value;if(!S.a)S.a='';jogador()};
 addEventListener('hashchange',()=>{rota();scrollTo(0,0);evAba()});
 (async()=>{try{
  const im=(k,u)=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>{img[k]=i;ok()};i.onerror=no;i.src=u});
- const [raw,cz,cp]=await Promise.all([window.DADOS||fetch('dados.json',{cache:'no-cache'}).then(r=>r.json()),window.CURIOSIDADES||fetch('curiosidades.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null),window.CAPAS||fetch('capas.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),...['logo','trofeu','participou','b26','b52','b70','b100','b150',...CQ.map(c=>'c-'+c[0])].map(k=>im(k,IMG(k+'.png'))),Promise.race([document.fonts.load('800 20px Saira').catch(()=>0),new Promise(r=>setTimeout(r,2500))])]);
- S.j=ls.get('j')||'';const a=ls.get('a');if(cz?.jogadores)CZ=cz;if(cp)CAPAS=cp;LK=raw.links;RAW=raw.jogos;instala(prepara(RAW));if(a!==null&&a!==S.a){S.a=a;jogador()}
+ const [raw,cz,nm,cp]=await Promise.all([window.DADOS||fetch('dados.json',{cache:'no-cache'}).then(r=>r.json()),window.CURIOSIDADES||fetch('curiosidades.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null),window.NOMES_JOGOS||fetch('nomes.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),window.CAPAS||fetch('capas.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),...['logo','trofeu','participou','b26','b52','b70','b100','b150',...CQ.map(c=>'c-'+c[0])].map(k=>im(k,IMG(k+'.png'))),Promise.race([document.fonts.load('800 20px Saira').catch(()=>0),new Promise(r=>setTimeout(r,2500))])]);
+ S.j=ls.get('j')||'';const a=ls.get('a');if(cz?.jogadores)CZ=cz;if(cp)CAPAS=cp;if(nm)NOMES=nm;LK=raw.links;RAW=raw.jogos;instala(prepara(RAW));if(a!==null&&a!==S.a){S.a=a;jogador()}
  $('load').hidden=true;rota();scrollTo(0,0)}catch(x){console.error(x);$('load').textContent='Não consegui carregar os dados. Recarregue a página.'}})();
 }
 </script></body></html>
