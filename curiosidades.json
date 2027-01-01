@@ -59,12 +59,40 @@
    ]
   },
   {
-   "t": "Avatar sem jogo",
-   "x": "Mega Man X, Crash e Nier estão nas fotos. Nas listas dos donos, nenhum jogo deles.",
+   "t": "Três Crash, nenhum Crash",
+   "x": "ihh, LukMuniz e LukasBw7 usam a foto do Crash Bandicoot. Nas três listas, nenhum jogo dele.",
    "j": [
+    "ihh",
+    "LukMuniz",
+    "LukasBw7"
+   ]
+  },
+  {
+   "t": "Mega Man de vitrine",
+   "x": "Mega_X, Rodrigo dsf, Royal_Salute e °Fahrenheit têm Mega Man na foto, três deles o X. Somando as quatro listas, zero jogos da série. Ennead zerou 14 num ano só.",
+   "j": [
+    "Mega_X",
+    "Rodrigo dsf",
     "Royal_Salute",
-    "LukasBw7",
-    "Kazkis"
+    "°Fahrenheit",
+    "Ennead"
+   ]
+  },
+  {
+   "t": "Snakes de folga",
+   "x": "Plissken usa o Snake do cinema e SS_Snake, o dos jogos. Nenhum dos dois registrou um Metal Gear. Caius Ballad registrou cinco em 2015.",
+   "j": [
+    "Plissken",
+    "SS_Snake",
+    "Caius Ballad"
+   ]
+  },
+  {
+   "t": "Dois Zoros perdidos",
+   "x": "Maner e Hiei_SS usam a foto do Zoro, de One Piece. Um passou por 2016, o outro por 2015, 2023 e 2025. Não se encontraram, o que é bem do personagem.",
+   "j": [
+    "Maner",
+    "Hiei_SS"
    ]
   }
  ],
@@ -274,7 +302,7 @@
   },
   "Eleventh Doctor": {
    "t": "Viajante do tempo indie",
-   "x": "Pulou de Rolling Thunder 2, de 1990, para lançamentos do ano sem trocar de TARDIS. A lista é de curador: Gorogoa, Minit, Stories Untold e Speed Dating for Ghosts.",
+   "x": "A viagem começou em 2017, com 41 jogos, de The King of Fighters '97 a Cuphead. Voltou em 2018, sumiu e reapareceu em 2021. São {n} jogos com gosto de curador: Gorogoa, Minit, Stories Untold, Momodora e Speed Dating for Ghosts.",
    "a": "O nome é de Doctor Who, a foto é de animação japonesa. Regeneração é assim mesmo."
   },
   "Ultima Weapon": {
@@ -467,7 +495,7 @@
   },
   "c4rbss": {
    "t": "Decisões difíceis",
-   "x": "Zerou quase todo The Walking Dead da Telltale e New Vegas com cada uma das expansões. Gosta de escolher, e de conviver com a escolha. Também gosta de Waifu Clicker, e tudo bem."
+   "x": "Em 2017 assinava C4rbs e fez 22 jogos. Em 2024 fez 33, com quase todo The Walking Dead da Telltale e New Vegas com cada uma das expansões. Gosta de escolher, e de conviver com a escolha. Também gosta de Waifu Clicker, e tudo bem."
   },
   "Raptor87": {
    "t": "Fim de semana em 1997",
@@ -764,7 +792,7 @@
   },
   "tintiN": {
    "t": "Reportagem especial",
-   "x": "41 jogos em 2015, 29 em 2016 e, depois de um bom tempo, quatro em 2021: Gravity Rush, Rogue Legacy, BlazBlue e Cyberpunk 2077. Gosta de história contada: {t:Interactive drama} dramas interativos e {t:Point and click adventure} point and clicks. Pauta livre."
+   "x": "41 jogos em 2015, 29 em 2016 e 36 em 2018, este último quase todo platinado. Dying: Reborn foi zerado três vezes: no PS4, no Vita e no VR. Gosta de história contada, com {t:Interactive drama} dramas interativos, e em 2021 ainda passou para deixar quatro. Pauta livre."
   },
   "VEKTORIOS": {
    "t": "Só jogo do ano",
@@ -856,6 +884,792 @@
    "t": "A receita da espiga",
    "x": "Um jogo em 2025: Mullet MadJack, um FPS brasileiro em que você tem dez segundos de vida. Para um sábio de sabugo, muita adrenalina.",
    "a": "Um ninja mascarado em ataque. O Sítio mudou muito."
+  },
+  "Ennead": {
+   "t": "Três anos na meta",
+   "x": "Passou dos 52 três anos seguidos, com 54 em 2017, 54 em 2018 e 52 em 2019. Em 2018 emendou Mega Man do primeiro ao onze, com vários da série X no meio: {s:Mega Man} registros da série. Também foi atrás de três Super Robot Wars de letras diferentes, V, X e T.",
+   "a": "Cabelo rosa, fone branco e olhar para longe. Cara de quem já está ouvindo a trilha do próximo jogo."
+  },
+  "Otacon Link": {
+   "t": "O primeiro campeão",
+   "x": "Venceu o desafio de estreia, em 2015, com 62 jogos, e bateu a meta nos dois anos seguintes. Gostava de novidade: {novo} jogos foram zerados no ano em que saíram. Contou até as DLCs de Rise of the Tomb Raider e Fallout 4, e fez fila de Halo: {d:Bungie} jogos da Bungie.",
+   "a": "O nome junta Metal Gear e Zelda. A foto não é de nenhum dos dois: é uma menina de óculos abraçada a um instrumento de sopro."
+  },
+  "Megazordi64": {
+   "t": "Hora de morfar",
+   "x": "Abriu o desafio de 2018 com Diablo II, a expansão e Path of Exile, como se 52 jogos fossem pouco trabalho. Fechou o ano em 55, no pódio. São {n} jogos em três anos, com {t:Metroidvania} metroidvanias e Return of the Obra Dinn de sobremesa.",
+   "a": "O Megazord, sem nenhuma surpresa."
+  },
+  "Labate_C": {
+   "t": "Pódio na estreia",
+   "x": "Chegou em 2017 com 69 jogos, direto para o 3º lugar, e fechou 2018 nos 52 exatos. Não repetiu nenhum em {n}. Garimpava indie pequeno: Not a Hero, Laser Disco Defenders, Spy Chameleon, os dois Stealth Inc.",
+   "a": "Kylo Ren, de sabre em punho. Star Wars na foto, gato ninja e discoteca espacial na lista."
+  },
+  "Ravenps3": {
+   "t": "Quase campeão",
+   "x": "Fez 80 jogos em 2016 e ainda assim ficou em 2º, atrás de natinh0. A lista daquele ano vai de 1941: Counter Attack a Yakuza 5, com direito a Hyper Bishi Bashi Champ. No total, {t:First person shooter} jogos de tiro em primeira pessoa.",
+   "a": "O nome promete um corvo. A foto entrega um gato, e com cara de quem comeu o corvo."
+  },
+  "AlexJK": {
+   "t": "Aponte, clique, investigue",
+   "x": "São {t:Point and click adventure} point and clicks, muitos que ninguém mais registrou: Gemini Rue, The Shivah, Downfall, Detective Grimoire. Bateu a meta em 2016 e 2017, e ainda arranjou tempo para {d:Nihon Falcom} jogos da Falcom.",
+   "a": "Um mago de gorro de Natal na frente de uma explosão. Boas festas."
+  },
+  "Fatofi": {
+   "t": "Capcom no coração",
+   "x": "Apareceu todo ano de 2016 a 2020, sem pressa, e dobrou o ritmo no último: 29 jogos. São {d:Capcom} da Capcom e {t:Action platform} de ação e plataforma. Cuphead e Shovel Knight foram zerados duas vezes.",
+   "a": "Desenho de bonequinho, legenda com o próprio nome em letra de fliperama."
+  },
+  "Shyn": {
+   "t": "A arrancada de 2018",
+   "x": "Fez 22 jogos num ano, 9 no outro e, em 2018, 54 de uma vez. Fã de RPG de ação ({t:Action RPG}), com os Souls na linha de frente. Entre os achados, Omensight e Fairy Bloom Freesia.",
+   "a": "Link, de Breath of the Wild, com o boné do Mario. Duas campanhas pelo preço de uma."
+  },
+  "senryu": {
+   "t": "O rei dos eventos",
+   "x": "Contou cada evento de Fate/Grand Order e de The King of Fighters All Star, {g:The King of Fighters All Star} só deste. Mas o forte é pancadaria: {t:Fighting game} jogos de luta e {t:Beat 'em up} de briga de rua. Bateu na trave em 2019, com 50.",
+   "a": "Cabelo branco, jaqueta vermelha e olhar atravessado. Está pronto para a próxima luta."
+  },
+  "Ponce de Leon": {
+   "t": "Em busca da fonte",
+   "x": "Esteve nos quatro primeiros desafios e chegou perto dos 30 nos dois primeiros. Zerou as quatro DLCs de Muramasa Rebirth, uma a uma. De julgamento também entende: levou Phoenix Wright e Apollo Justice ao tribunal.",
+   "a": "Uma bola de fogo com cara de poucos amigos. Não parece a fonte da juventude."
+  },
+  "Quakeguy": {
+   "t": "Mira travada",
+   "x": "Metade da lista é tiro em primeira pessoa: {t:First person shooter} de {n}. Passou por Call of Duty, F.E.A.R., Red Faction e Doom, este zerado duas vezes. Fez 30 jogos em 2015 e 30 em 2016. De vez em quando descansava a mão em Mario Kart: Double Dash!!.",
+   "a": "O rosto do soldado de Quake. Nome, foto e lista combinam."
+  },
+  "vitzera": {
+   "t": "Nem a mãe escapou",
+   "x": "Zerou Escondido Meu Jogo Pela Mãe, o 1 e o 2. Fez 40 jogos em 2018, o melhor ano. Gosta de ideia esquisita e curta: Jazzpunk, Antichamber, Thirty Flights of Loving.",
+   "a": "Um homem apertando os olhos com a mão. Deve ter procurado o jogo escondido no lugar errado."
+  },
+  "Cebolinha Palmeirense": {
+   "t": "Plano infalível",
+   "x": "Estreou em 2016 com 63 jogos, o 4º lugar do ano, e não repetiu nenhum. O Vita trabalhou bastante: Little Deviants, Reality Fighters, Table Top Racing. Na outra ponta, Dragon's Crown e Grim Fandango.",
+   "a": "O Cebolinha de uniforme do Palmeiras, com \"Palmeilas\" escrito em cima. Nota dez em ortografia."
+  },
+  "Reila of Astora": {
+   "t": "Vice da primeira edição",
+   "x": "57 jogos em 2015, só cinco atrás do campeão. Contou Life is Strange episódio por episódio e foi fiel à Nintendo: {d:Nintendo} jogos, de Metroid Prime a Rhythm Heaven Fever.",
+   "a": "O nome vem de Dark Souls e a foto é uma raposa de Pokémon meditando. A paciência é a mesma."
+  },
+  "rizabr": {
+   "t": "BioWare de cabeceira",
+   "x": "São 13 jogos da BioWare em {n}, e nenhum repetido. Quando não estava salvando a galáxia, procurava susto: {t:Survival horror} de terror, incluindo Silence of the Sleep. Fez 41 em 2015.",
+   "a": "Cynthia, de Pokémon, pedindo silêncio. Quem já perdeu para ela obedece."
+  },
+  "superwesker": {
+   "t": "O chefe da Umbrella",
+   "x": "32 jogos em 2015, 32 em 2018. Resident Evil aparece {s:Resident Evil} vezes, como o apelido exige, e God of War {s:God of War}. Ainda passou pelos três primeiros Devil May Cry num mesmo ano.",
+   "a": "Dylan Dog cercado de mãos de zumbi. Wesker aprovaria o cenário."
+  },
+  "Sr. Anonymous": {
+   "t": "Maratona Metal Gear",
+   "x": "Participou só de 2020 e fez 59. Zerou Metal Gear Solid 1, 2, 3, 4, Peace Walker e Ground Zeroes. No celular foi de Gartic a Não Seja Demitido!.",
+   "a": "Punhos cruzados no escuro, sem rosto. Está à altura do nome."
+  },
+  "GantZ": {
+   "t": "Sério como o Sam",
+   "x": "Zerou quatro Serious Sam em 2016. São {t:First person shooter} jogos de tiro em primeira pessoa num total de {n}, e nenhum deles era lançamento do ano.",
+   "a": "O Vault Boy, de Fallout, de chapéu amarelo e metralhadora."
+  },
+  "Leonardo-19": {
+   "t": "Uma lista, um pódio",
+   "x": "Só jogou em 2015 e ficou em 3º, com 56. Contou The Walking Dead Season Two episódio por episódio, e colocou {t:Fighting game} jogos de luta ao lado de Dark Souls e Demon's Souls.",
+   "a": "Morrigan, de Darkstalkers, em versão realista."
+  },
+  "Asha": {
+   "t": "Portátil sempre à mão",
+   "x": "Fez os 52 exatos em 2018 garimpando Nintendo DS e Game Boy: Ontamarama, Meteos, Mario Hoops 3-on-3, Pocket Puyo Puyo Sun. Zerou Sonic the Hedgehog três vezes. Nenhum jogo da lista era lançamento.",
+   "a": "Uma criatura de orelhas enormes em pixel art, colorida como tela de fliperama."
+  },
+  "Kameratos": {
+   "t": "Estreia na conta exata",
+   "x": "52 jogos em 2019, nem um a mais. Começou por Breath of the Wild e The Witcher 3, o que é um jeito corajoso de abrir o ano. Também registrou StarCraft com a expansão Brood War.",
+   "a": "Um brasão do próprio desafio de 2019, com Lucina no meio. Troféu na parede."
+  },
+  "Gabriel=D": {
+   "t": "54 de primeira",
+   "x": "Participou só em 2015 e bateu a meta com folga. {novo} eram lançamentos do ano, e Life is Strange entrou nos cinco episódios. Entre um e outro, rodinhas antigas: Road Rash 3D, 3Xtreme e Dave Mirra Freestyle BMX.",
+   "a": "Um bebê de cabelo verde e chupeta dourada. Mais novo que Road Rash 3D, com certeza."
+  },
+  "Suordi": {
+   "t": "Sem olhar para trás",
+   "x": "Mais da metade dos {n} jogos foi zerada no ano do lançamento: {novo}. Passou por cinco desafios e nunca repetiu um. Somando tudo, dá exatamente a meta de um ano.",
+   "a": "A legenda diz \"There is no need to be upset\". Serve para quem ficou nos 25."
+  },
+  "john165": {
+   "t": "Fliperama da SNK",
+   "x": "52 jogos em 2017, na conta exata, e nunca mais voltou. Guardou raridade: SNK Gals' Fighters, Cyber-Lip e The Big Fight, que ninguém mais registrou. Abriu com Battle Circuit.",
+   "a": "Um periquito verde de cara vermelha num galho. O mais tranquilo da lista."
+  },
+  "Mathyos77": {
+   "t": "Briga de rua completa",
+   "x": "Outro que fez 52 cravados em 2017 e parou. São {t:Beat 'em up} beat 'em ups e {d:Capcom} jogos da Capcom, com Final Fight e Final Fight 2 quase emendados. E Sonic Blast Man, para quem gosta de soco.",
+   "a": "Mileena, de Mortal Kombat, de máscara."
+  },
+  "Eric Gobbo": {
+   "t": "Da fita cassete ao controle",
+   "x": "Foi até 1981 buscar Castle Wolfenstein e trouxe The Ninja e Saboteur! no caminho. 52 jogos em 2020, com {t:Beat 'em up} de pancadaria de rua, entre eles River City Ransom e Renegade."
+  },
+  "Delphinus": {
+   "t": "Faltou um",
+   "x": "Fez 51 jogos em 2018: a lista vai até o 52, mas o número 50 não existe. Encarou {s:Tomb Raider} Tomb Raider, inclusive The Angel of Darkness, além de Fallout 1 e 2. Persistência não falta.",
+   "a": "O Frajola com o nariz bem vermelho. Nunca pegou o Piu-Piu e nunca pegou o nº 50."
+  },
+  "themax": {
+   "t": "História em episódios",
+   "x": "46 jogos em 2015, o 6º do ano. Telltale aparece {d:Telltale Games} vezes, e o lanche era leve: Tennis in the Face, Breakquest, Woah Dave!. Foi também ao passado com Another World.",
+   "a": "Asura, de Asura's Wrath, com os olhos brancos de raiva."
+  },
+  "toad02": {
+   "t": "Cogumelo de gosto variado",
+   "x": "29 jogos em 2019, depois de dois em 2016. Undertale, Iconoclasts, Statik e Tetris Effect dividem espaço com {d:Capcom} da Capcom. Foi além e registrou até Art's Dream, a campanha de Dreams."
+  },
+  "fbo87": {
+   "t": "Nintendo fora da rota",
+   "x": "{d:Nintendo} jogos da Nintendo, quase nenhum óbvio: Rusty's Real Deal Baseball, Game & Wario, NES Remix. Ainda achou Attack of the Friday Monsters!, que só aparece aqui. Fez 28 em 2015."
+  },
+  "Pate_de_queijo": {
+   "t": "De tudo um patê",
+   "x": "Vai de Tales of Zestiria a Monster Jam: Crush It! sem avisar. Zerou Claire duas vezes e a trilogia Uncharted no mesmo embalo. Fez 15 jogos em 2016 e 24 em 2017."
+  },
+  "Dante": {
+   "t": "Devil May Cry? Não",
+   "x": "São {n} jogos e nenhum Devil May Cry. Em compensação tem Persona 5, Transistor e Senran Kagura 2. O melhor ano foi 2018, com 32.",
+   "a": "Uma cacatua azulada com raios saindo da cabeça. Estilo ele tem."
+  },
+  "itesch": {
+   "t": "Nave no portátil",
+   "x": "39 jogos em 2020, com {t:Shoot 'em up} de navinha: Graceful Explosion Machine, Steredenn e dois Sky Force. Começou por Hades e montou computador em PC Building Simulator.",
+   "a": "Goku com a camisa do Flamengo. O ataque está garantido."
+  },
+  "iLoveCR7": {
+   "t": "Nenhum gol",
+   "x": "O apelido é de craque, mas não há um jogo de futebol na lista. Preferiu Bayonetta, Mafia II e Manual Samuel, em que até respirar é por sua conta. Jogou em quatro desafios e fez 18 em 2018.",
+   "a": "Solaire, de Dark Souls, tomando um banho de mostarda. Louvado seja o sol."
+  },
+  "kellyleona": {
+   "t": "Dedo no gatilho",
+   "x": "Em {n} jogos, {t:First person shooter} de tiro em primeira pessoa e {t:Third person shooter} em terceira. Registrou Splinter Cell: Blacklist, Dark Sector e Titanfall. Entre um tiro e outro, Donkey Kong Country.",
+   "a": "Gabriel Belmont, de Castlevania: Lords of Shadow."
+  },
+  "o.aranhapvh": {
+   "t": "Locadora nos anos 90",
+   "x": "Streets of Rage, Batman Returns, Aladdin, Super Mario Bros. 3 e Rollergames: parece a prateleira de uma locadora. 25 jogos em 2015 e mais 12 três anos depois.",
+   "a": "Uma foto em preto e branco tão borrada que virou mistério."
+  },
+  "-Venom-": {
+   "t": "O jogo da vida",
+   "x": "Zerou The Game of Life 3 e Postal no mesmo ano, o que resume bem a pessoa. 35 jogos em 2015, sem repetir nenhum, com ActRaiser e ToeJam & Earl no pacote.",
+   "a": "Um cavalo de terno. Nada de simbionte por aqui."
+  },
+  "Filé de Borboleta": {
+   "t": "Prato único",
+   "x": "Veio em 2016, fez 28 jogos e saiu satisfeito. Nenhum era lançamento. O cardápio tem Driveclub, Fez e Alien: Isolation, e Beyond Oasis de entrada rara.",
+   "a": "Um super-herói magrelo fazendo muque. Coragem ele tem."
+  },
+  "Wein": {
+   "t": "Estrategista de bolso",
+   "x": "Cinco jogos da Intelligent Systems, entre Fire Emblem Fates e Code Name: S.T.E.A.M. O 3DS suou: Etrian Odyssey 2 Untold, The Legend of Legacy, Mercenaries Saga 2. Fez 22 em 2017.",
+   "a": "Um cachorro de colete policial e gorro de Natal. Serviço voluntário no plantão."
+  },
+  "Grose": {
+   "t": "Punhos e pneus",
+   "x": "26 jogos em 2015: {t:Beat 'em up} de pancadaria de rua, {t:Fighting game} de luta e {t:Racing} de corrida. Burning Fight, de 1991, é o mais antigo. Hyrule Warriors deve ter somado alguns milhares de inimigos.",
+   "a": "Um garoto de óculos e vergonha, usando o boné do Mario Odyssey."
+  },
+  "ihh": {
+   "t": "Lançamento fresco",
+   "x": "Em 2015, {novo} dos {n} jogos tinham saído naquele mesmo ano. Apotheon, Resogun, Yakuza 4 e The Last Remnant dão o tom: um pouco de cada coisa, bem escolhido.",
+   "a": "Crash Bandicoot na versão de poucos polígonos, parado de braços abertos."
+  },
+  "RDCM": {
+   "t": "Caçador de pérolas",
+   "x": "Mais da metade da lista só aparece aqui: Space Hack, The Culling of the Cows, Splashdown, Madagascar: Escape 2 Africa. Nos {n} jogos cabem {t:Racing} de corrida e até Bee Movie Game.",
+   "a": "A capa de Gex no PlayStation. Combina com o garimpo."
+  },
+  "Seladonia": {
+   "t": "Nem tudo era jogo",
+   "x": "Em 2015 misturou piadas na lista. Sobraram dois Drakengard, Nier, Hatoful Boyfriend, que é namoro com pombos, e Dr. Langeskov, dono do maior título do desafio. Em 2016 voltou para um só: The Void.",
+   "a": "A capa de My Horse & Me, com selo Full HD. A piada continua."
+  },
+  "Ika Jamaica": {
+   "t": "Pulo certeiro",
+   "x": "Dos 23 jogos de 2018, {t:Platform game} são de plataforma e {t:Action platform} de ação e plataforma. Tem Little Samson, cartucho de dar inveja em colecionador, e Felix the Cat. Para respirar, os três Dark Souls.",
+   "a": "O Caco, dos Muppets, em pânico e feliz ao mesmo tempo."
+  },
+  "pullig": {
+   "t": "Técnico nas horas vagas",
+   "x": "19 jogos em 2018, quase todos de ação pesada: Bayonetta, Bloodborne, Yakuza 6. E no meio, Football Manager 2017 registrado como zerado. É preciso coragem.",
+   "a": "Um caranguejo fumando em cima de uma pedra. Expediente encerrado."
+  },
+  "Fade": {
+   "t": "O peso do portátil",
+   "x": "Fez 21 jogos em 2016. Passou por Crisis Core, Birth by Sleep e Persona 3 FES, e guardou lugar para Professor Layton e Splatoon.",
+   "a": "Artorias, de Dark Souls, ajoelhado e cansado. Todos já estivemos assim."
+  },
+  "Noct": {
+   "t": "Herdeiro distraído",
+   "x": "Tem o nome do príncipe de Final Fantasy XV e zerou o X e o XII. 20 jogos em 2019, com os dois Overcooked, Mega Man X7 e X8 e um Donkey Kong Jr. de 1982.",
+   "a": "Noctis desenhado, olhando para longe. Procurando onde está o XV."
+  },
+  "Caius Ballad": {
+   "t": "Cinco vezes Snake",
+   "x": "Abriu 2015 com cinco Metal Gear Solid e emendou quatro Tales. Foram 19 jogos no ano, nenhum repetido. Nenhum Final Fantasy, apesar do nome.",
+   "a": "O próprio Caius, de Final Fantasy XIII-2."
+  },
+  "Plissken": {
+   "t": "Fuga de 2015",
+   "x": "19 jogos em uma única passagem. Far Cry 4, Outlast, Bloodborne, Shadow of Mordor: nada de passeio. Rayman Legends e Super Mario 3D World foram o descanso.",
+   "a": "O tapa-olho não deixa dúvida: Snake Plissken, de Fuga de Nova York."
+  },
+  "-Riku-": {
+   "t": "Plataforma em família",
+   "x": "Dos {n} jogos, {t:Platform game} são de plataforma, com Mario de um lado e Sonic do outro. Terminou também Longshot, o modo história de Madden NFL 18, e Guitar Hero 2.",
+   "a": "Um retrato em preto e branco sobre fundo rosa."
+  },
+  "ekt0pl4sm": {
+   "t": "Entrou no sistema",
+   "x": "Zerou TIS-100 e Hacknet, dois jogos em que a diversão é encarar um terminal. O resto tem corpo: Red Dead Redemption 2, God of War, Alien: Isolation. 15 jogos em 2018 e quatro em 2019."
+  },
+  "FXD": {
+   "t": "Tudo de 2015 em 2015",
+   "x": "18 jogos, {novo} deles lançados no próprio ano: Bloodborne, The Witcher 3, Mad Max, Until Dawn, Metal Gear Solid V. Um bom resumo do que se jogava naquele ano.",
+   "a": "O logo do Arch Linux com um bichinho recortado no meio."
+  },
+  "Clockwerk": {
+   "t": "Mistério e calmaria",
+   "x": "18 jogos em 2016: The Witness, Everybody's Gone to the Rapture, The Vanishing of Ethan Carter. Gosta de andar, olhar e descobrir. Heavy Rain e Beyond: Two Souls completam a sessão.",
+   "a": "Um garoto de touca com uma espingarda nas costas."
+  },
+  "MadScientist": {
+   "t": "Experimento Nintendo",
+   "x": "{d:Nintendo} jogos da Nintendo em {n}, com os dois Zelda do Nintendo 64. No outro tubo de ensaio, Gears of War 1 e 2.",
+   "a": "Uma criatura de madeira e folhas com flores no cabelo."
+  },
+  "Jack Napier": {
+   "t": "O plano antes da piada",
+   "x": "{t:Strategy} de estratégia em 18 jogos: The Banner Saga 3, Hard West, This Is the Police 2. Claro que o palhaço do crime passou por Arkham Knight. E depois espionou os vizinhos em Do Not Feed the Monkeys.",
+   "a": "O Coringa de A Piada Mortal."
+  },
+  "Hien": {
+   "t": "Só vale se terminar",
+   "x": "Listou 46 jogos em 2017 e avisou quais ainda não tinha terminado. Ficaram {n}, com {t:Fighting game} de luta. De quebra, Pac-Man, Galaga e Dig Dug.",
+   "a": "Um gato ao volante, em preto e branco. Estacionou e não sai."
+  },
+  "The Mission": {
+   "t": "Alvo variado",
+   "x": "17 jogos em 2017, de Duke Nukem 3D a Nioh. Passou por Age of Mythology, Pokémon Sun e Demon's Souls sem repetir gênero por muito tempo.",
+   "a": "Um homem de paletó com uma explosão na mão."
+  },
+  "j0kk3r": {
+   "t": "Nathan Drake em dia",
+   "x": "Esteve nos três primeiros desafios e zerou Uncharted do 1 ao 4. Fora isso, {s:Pokémon} Pokémon e um Devil May Cry. Dez dos {n} jogos vieram em 2017.",
+   "a": "O Link de Wind Waker, rindo com as mãos na cabeça."
+  },
+  "Mynduim": {
+   "t": "Ys em sequência",
+   "x": "Começou 2015 com Ys I, Ys II e Ys Origin, um atrás do outro. Entre os {n} jogos estão Vampire: The Masquerade - Bloodlines e Valdis Story, que ninguém mais registrou.",
+   "a": "Sailor Moon envergonhada, de mão na boca."
+  },
+  "gazabu": {
+   "t": "Do Sackboy ao Jackass",
+   "x": "Dois LittleBigPlanet e Jackass: The Game na mesma lista de 14 jogos. Fez tudo em 2015, com Valiant Hearts e Never Alone para equilibrar o humor.",
+   "a": "Um controle de Super Nintendo. Nem precisava de legenda."
+  },
+  "vitaminaum": {
+   "t": "Um biscoito de cada vez",
+   "x": "Registrou Cookie Clicker como zerado, o que por si só já merece página na enciclopédia. Contou Life is Strange em três partes e fez 13 jogos em 2015."
+  },
+  "TheK": {
+   "t": "Infamous e companhia",
+   "x": "13 jogos em 2015, {t:Action adventure} de ação e aventura. Dois inFamous, dois Assassin's Creed piratas e The Last of Us com a DLC.",
+   "a": "Papai Noel com a barba suja de vermelho. Espera-se que seja molho."
+  },
+  "serjdogr4u": {
+   "t": "Trilogia é pouco",
+   "x": "Em 2016 zerou a trilogia Uncharted remasterizada, emendou o 4 e fez os três Batman da Rocksteady. São sete dos 13 jogos do ano.",
+   "a": "Deadpool fazendo coração com as mãos."
+  },
+  "Lokao0": {
+   "t": "Ligeirinho",
+   "x": "Dois terços dos {n} jogos são Sonic: {s:Sonic} registros, com Generations e Lost World duas vezes cada. Quando o ouriço descansou, Steins;Gate e Persona 4.",
+   "a": "Uma figura em azul, como negativo de foto."
+  },
+  "GreenLove": {
+   "t": "Carta na manga",
+   "x": "12 jogos em 2015. Catherine, Ni no Kuni, Resistance 3 e uma surpresa: Magic 2014, o único jogo de cartas da lista.",
+   "a": "Um lutador de cabelo escuro e jaqueta vermelha, em pintura."
+  },
+  "paranoid44": {
+   "t": "Sono leve",
+   "x": "Jogou Alien: Isolation, Dying Light e Resident Evil Revelations 2 no mesmo ano. Com esse nome, dá para entender. Para acalmar, Peggle 2. 11 jogos em 2015.",
+   "a": "Shovel Knight sentado na fogueira. Merecido."
+  },
+  "DanBann": {
+   "t": "Cirurgião e ferreiro",
+   "x": "Operou em Trauma Center: Under the Knife 2 e forjou armas em Weapon Shop de Omasse, dois jogos que ninguém mais registrou. Foram 11 em 2016, de Project X Zone 2 a The Legend of Korra.",
+   "a": "Uma máscara azul e laranja de luta livre."
+  },
+  "Shimura": {
+   "t": "Fã de carteirinha da Naughty Dog",
+   "x": "Mais da metade dos {n} jogos é dela: seis, entre Uncharted e The Last of Us. O desvio de rota é Love Hina Advance, de 2001."
+  },
+  "LangoLango": {
+   "t": "De susto em susto",
+   "x": "11 jogos em 2018. Outlast e os dois Resident Evil Revelations de um lado, Overcooked e Rayman Origins do outro. Shenmue entrou com quase vinte anos de idade.",
+   "a": "Um dinossauro verde de braços cruzados e cara de sono."
+  },
+  "Skynoff": {
+   "t": "Mega Man em linha reta",
+   "x": "Em 2019 foi de Mega Man 2 a Mega Man 5 e parou aí. No ano anterior, Dishonored 2, Bayonetta e 99 Vidas. Total: {n} jogos.",
+   "a": "Um homem de braços cruzados encostado num esportivo branco dos anos 80."
+  },
+  "xipister": {
+   "t": "Dinossauros do PlayStation",
+   "x": "Dino Crisis 1 e 2, Chrono Trigger e Chrono Cross, Donkey Kong Country 2 e 3. Gosta de zerar em par. Fez nove jogos em 2016, depois de um só em 2015: Wild Guns."
+  },
+  "lucas789": {
+   "t": "Kamehameha no Game Boy",
+   "x": "{s:Dragon Ball} dos 10 jogos de 2015 são de Dragon Ball. O resto é Resident Evil, Outlast, Dino Crisis 2, Pokémon Crystal e Digimon World 3. Tarde de sábado garantida."
+  },
+  "Fórum de merda": {
+   "t": "Críticas construtivas",
+   "x": "O nome não poupou ninguém, mas a lista se comportou: 10 jogos em 2016, com Onimusha 1, 2 e 3 em ordem. Resident Evil 5 e Medal of Honor fecham a conta."
+  },
+  "°Fahrenheit": {
+   "t": "Seleção indie",
+   "x": "10 jogos em 2016, e parece lista de indicação: Undertale, Hyper Light Drifter, Hotline Miami, Shovel Knight, Jotun. De grande, Borderlands 2 e Fallout: New Vegas.",
+   "a": "Mega Man, pixel por pixel."
+  },
+  "sebastiao coelho neto": {
+   "t": "Nome, sobrenome e mira",
+   "x": "Quatro dos {n} jogos são de tiro em primeira pessoa, três em terceira. Max Payne 1 e 2 em sequência, com Kane & Lynch para não ficar leve demais.",
+   "a": "Mario em forma de elefante, de Super Mario Bros. Wonder."
+  },
+  "deriks": {
+   "t": "GameCube na estante",
+   "x": "Eternal Darkness, Luigi's Mansion, Pikmin e Killer7. Nove jogos em 2016 e uma aula sobre o cubinho, com Resident Evil 1 e 3 para completar.",
+   "a": "Um desenho feito no Paint, olho para cada lado e soco pronto."
+  },
+  "kurenaida": {
+   "t": "Um pouco por ano",
+   "x": "Cinco jogos em 2017, quatro em 2018. Gravity Rush, Tearaway e The Deadly Tower of Monsters mostram bom gosto fora do óbvio."
+  },
+  "Vings": {
+   "t": "Na contramão",
+   "x": "Driver: San Francisco, WET e Jet Set Radio: oito jogos em 2015 e quase nenhum lugar-comum. Foi também quem achou Moving Stories.",
+   "a": "Uma personagem de óculos amarelos agachada, pronta para saltar."
+  },
+  "TropicaAngel2": {
+   "t": "Férias assustadoras",
+   "x": "O nome é de praia, a lista é de terror: Resident Evil, Dino Crisis e Resident Evil Revelations. Oito jogos em 2015, com o primeiro Final Fantasy no meio."
+  },
+  "Juicebox": {
+   "t": "Suco de Rapture",
+   "x": "Bioshock, Bioshock Infinite e Burial at Sea: a série quase inteira em {n} jogos. Voltou em 2017 para um só, e era de Bioshock.",
+   "a": "Óculos redondos laranja e muito vermelho em volta."
+  },
+  "Hank_Moody": {
+   "t": "Corre e escreve",
+   "x": "Oito jogos em 2016, com Need for Speed e Rocket League na garagem. Until Dawn e Life is Strange ficaram para a parte dramática.",
+   "a": "Hank Moody, de Californication, na foto da delegacia."
+  },
+  "Sir.Heisenberg": {
+   "t": "Química com Kratos",
+   "x": "Três dos oito jogos de 2016 são God of War. GTA V e Battlefield 4 completam a lista de quem bate à porta.",
+   "a": "Heisenberg, de Breaking Bad, de gorro de Natal."
+  },
+  "krueger01": {
+   "t": "Sonhos variados",
+   "x": "Sete jogos em 2015: de Steel Empire, de 1992, a Pokémon Shuffle. Ikachan, em que você é uma lula, também conta. Jogo de terror, nenhum.",
+   "a": "Uma cabeça escura de bicho com a boca aberta, em vermelho."
+  },
+  "Math Dealer": {
+   "t": "Quatro Triforces",
+   "x": "Quatro dos sete jogos de 2015 são Zelda: A Link to the Past, Wind Waker, Twilight Princess e Skyward Sword. A conta fecha com Metroid, Final Fantasy XIII e Shadow of the Colossus.",
+   "a": "Uma personagem de anime de quepe, em choque com alguma coisa."
+  },
+  "Justhat": {
+   "t": "Terror e microjogos",
+   "x": "Alien: Isolation, Five Nights at Freddy's e Resident Evil de um lado. WarioWare e Donkey Kong Jungle Beat do outro. Sete jogos em 2015.",
+   "a": "A Zelda de A Link Between Worlds, sentada no trono."
+  },
+  "H4ckerm4n": {
+   "t": "Kept you waiting, huh?",
+   "x": "Cinco dos sete jogos de 2017 são Metal Gear Solid, do 1 ao V. Deus Ex: Human Revolution manteve o clima de espionagem.",
+   "a": "O meme do Hackerman, com letreiro e tudo."
+  },
+  "Jim64": {
+   "t": "Precisão no pulo",
+   "x": "Celeste e dois Donkey Kong Country em sete jogos de 2018. Gosta de Castlevania e do que se parece com ele: Rondo of Blood e Curse of the Moon.",
+   "a": "Link olhando o horizonte de Breath of the Wild."
+  },
+  "LukMuniz": {
+   "t": "Sete em 2020",
+   "x": "Super Mario World e Super Lucky's Tale convivem com Until Dawn e Jedi: Fallen Order. Sete jogos, {t:Platform game} de plataforma.",
+   "a": "Crash piscando e fazendo joinha com as duas mãos."
+  },
+  "eli scooby": {
+   "t": "Kratos até o fim",
+   "x": "Quatro dos seis jogos de 2015 são God of War, incluindo Ascension. Resogun e Far Cry 4 entraram para não virar fã-clube.",
+   "a": "Um golden retriever sorridente. Scooby não é, mas resolve mistério pelo petisco."
+  },
+  "Silverock®": {
+   "t": "Marca registrada",
+   "x": "Seis jogos em 2018, entre eles o fangame Super Metroid: Phazon, que só aparece aqui. Halo 5, Quantum Break e The Witcher 3 fazem o resto.",
+   "a": "Ryo Hazuki, de Shenmue, tomando um refrigerante entre uma pista e outra."
+  },
+  "xjackx": {
+   "t": "Sem facilidade",
+   "x": "Seis jogos em 2019: Bloodborne, Dark Souls 1, 2 e 3 e dois God of War. Não há botão de descanso nessa lista."
+  },
+  "Genelhucruzeiro": {
+   "t": "Começo de ano em festa",
+   "x": "Seis jogos em 2019, com Super Mario Party e Overcooked! 2 para jogar acompanhado. Resident Evil 2 foi sozinho mesmo.",
+   "a": "Ikki de Fênix, de Cavaleiros do Zodíaco. Sempre volta."
+  },
+  "alt'": {
+   "t": "Sem control nem delete",
+   "x": "Cinco jogos em 2015: Pool Nation, Saints Row: The Third, To the Moon, Dying Light e Van Helsing II. Não há dois parecidos.",
+   "a": "Aggretsuko no modo death metal."
+  },
+  "klonoa 42": {
+   "t": "Enigmas e tanques",
+   "x": "Cinco jogos em 2015, de Professor Layton a Valkyria Chronicles. Klonoa não apareceu.",
+   "a": "Uma estudante de anime em dia de sol."
+  },
+  "insect'by": {
+   "t": "Só peso pesado",
+   "x": "Undertale, Fallout 4, Final Fantasy VII, The Witcher 3 e Rise of the Tomb Raider. Cinco jogos em 2016, quatro deles RPG."
+  },
+  "Celagus": {
+   "t": "Herdeiro do castelo",
+   "x": "Symphony of the Night, Xeodrifter e Shantae em cinco jogos de 2016. Dark Souls II e Bravely Default levaram o resto do ano.",
+   "a": "Pixel art feita à mão no papel quadriculado."
+  },
+  "MalleoBH": {
+   "t": "Passeio narrativo",
+   "x": "King's Quest, Never Alone e Everybody's Gone to the Rapture. Cinco jogos em 2016, com Street Fighter V para acordar.",
+   "a": "O lobo de Okami uivando em volta do número 20."
+  },
+  "Lavender1769": {
+   "t": "Três chicotes e um kart",
+   "x": "Três dos cinco jogos de 2018 são Castlevania. Os outros são Painkiller e Chocobo Racing, combinação que ninguém repetiu.",
+   "a": "Um retrato de dama do século XVIII. O ano no apelido não é à toa."
+  },
+  "goiabo": {
+   "t": "Cinco boas escolhas",
+   "x": "Hollow Knight, Celeste, Sundered, Cat Quest e Bayonetta 2, todos em 2018. Pouca quantidade, nenhuma bola fora.",
+   "a": "Uma foto antiga de cavalheiros sem camisa, com o logo de Motorslice por cima."
+  },
+  "Artemis Fowl": {
+   "t": "Ladrão de bom gosto",
+   "x": "Cinco jogos em 2018: Xenoblade Chronicles, Bravely Second, Demon's Crest, Spirit Tracks e Order of Ecclesia. Coleção de quem roubaria o cartucho certo.",
+   "a": "Um guerreiro de cabelo claro e armadura vermelha."
+  },
+  "Weblah": {
+   "t": "Cristal raro",
+   "x": "Dragon Crystal, de 1990, só existe nesta lista. Os outros três de 2015 são Super Mario World, Super Mario Land 2 e NES Remix.",
+   "a": "Uma caveira de boina e cachimbo. Capitão sem navio."
+  },
+  "crimson_smoog": {
+   "t": "Bruxa em dose dupla",
+   "x": "Bayonetta 1 e 2, Valkyria Chronicles e Grim Fandango. Quatro jogos em 2015 e nenhum mais ou menos.",
+   "a": "Um sintetizador com um rosto enorme em neon atrás. Moog, smoog."
+  },
+  "felipeworm": {
+   "t": "Quatro provas de paciência",
+   "x": "Donkey Kong Country, Ori, Super Meat Boy e Bloodborne em 2016. Foi pouco em número, não em mortes.",
+   "a": "Um guerreiro de perfil, espada na mão e tom sépia."
+  },
+  "burn1004": {
+   "t": "Ação de cinema",
+   "x": "Sniper X with Jason Statham, Battlefield 4, Battlefield Hardline e Need for Speed: The Run. Quatro jogos em 2016 e um roteiro de filme de explosão.",
+   "a": "Uma nota musical em preto e branco, feita de quadradinhos."
+  },
+  "Pega§us BR": {
+   "t": "Sessão Xbox 360",
+   "x": "'Splosion Man, Forza Horizon, Murdered e Blood Dragon em 2017. O primeiro só aparece aqui, em que o botão de pular também explode.",
+   "a": "Um guerreiro de faixa na cabeça e mãos juntas, todo em vermelho."
+  },
+  "Paero": {
+   "t": "Quatro e tchau",
+   "x": "Passou por 2017 com Final Fight, SpeedRunners, Ground Zeroes e The Amazing Spider-Man 2. Foi o único do desafio a encarar este último.",
+   "a": "Goku de olhar sério."
+  },
+  "nominedomine": {
+   "t": "Filosofia em quatro atos",
+   "x": "The Stanley Parable, Firewatch, Dark Souls III e Fire Emblem Heroes, em 2017. Em nome do jogo."
+  },
+  "renbh": {
+   "t": "Quatro caminhos",
+   "x": "Shantae, Wolfenstein II, Batman da Telltale e Nier: Automata. Quatro jogos em 2018, quatro gêneros.",
+   "a": "Uma silhueta escura cercada de verde."
+  },
+  "Marcos-": {
+   "t": "Sombra e leitura",
+   "x": "Gunpoint e Metal Gear Solid V pedem silêncio. fault - milestone one pede leitura. Modern Warfare 3 não pede nada. Quatro jogos em 2018."
+  },
+  "Seedbox13": {
+   "t": "Quebra-cabeça bem montado",
+   "x": "Gorogoa, Shadow of the Colossus, Super Bomberman R e Assassin's Creed Origins. Quatro jogos em 2018."
+  },
+  "Gillian": {
+   "t": "Três rounds e Cuphead",
+   "x": "Dos quatro jogos de 2019, três são de luta: Street Fighter IV, Mortal Kombat X e Ultimate Marvel vs. Capcom 3. O quarto é Cuphead, ou seja, briga do mesmo jeito.",
+   "a": "Um guerreiro de cabelo azul espetado, no traço de Akira Toriyama."
+  },
+  "rsantunes": {
+   "t": "Da magia à lavoura",
+   "x": "The Legend of Korra, inFamous: First Light e Farming Simulator 14. Em 2015 dobrou água, néon e colheu o milho.",
+   "a": "Um personagem de cabelo prateado, bem de perto."
+  },
+  "Esmaga_Sapo": {
+   "t": "Alerta aos sapos",
+   "x": "Três jogos em 2015: Trine 2, Battlefield 4 e Advanced Warfare. Sapo_PSX só chegou ao desafio anos depois. Sorte a dele.",
+   "a": "O Fantasma, dos quadrinhos, mostrando o anel da caveira."
+  },
+  "Maner": {
+   "t": "Noturno",
+   "x": "Castlevania: Dracula X, Batman: Arkham City e Metal Gear Solid V. Três jogos em 2016, todos melhores no escuro.",
+   "a": "Zoro, de One Piece, com um olho fechado."
+  },
+  "jukashow": {
+   "t": "Pequenos negócios",
+   "x": "Editou jornal em The Westport Independent, treinou boxeador em Punch Club e pegou a estrada em Horizon Chase. Três jogos em 2016.",
+   "a": "Uma lhama encarando a câmera. Outra espiando atrás."
+  },
+  "AlucardSan": {
+   "t": "Vampiro ao volante",
+   "x": "Dying Light, Max: The Curse of Brotherhood e Horizon Chase, em 2016. Nenhum Castlevania, mas zumbi à noite conta como parente.",
+   "a": "Alucard, de Hellsing, em vermelho e preto."
+  },
+  "Rocha Loures": {
+   "t": "Mala feita",
+   "x": "Resident Evil Remake, Rayman Legends e God of War: Ghost of Sparta. Três jogos em 2017, bagagem leve.",
+   "a": "Tenshinhan de máscara de mergulho."
+  },
+  "Ovelha_Quaker": {
+   "t": "Café da manhã reforçado",
+   "x": "NBA Playgrounds, Life is Strange e Fallout: New Vegas em 2017. Três jogos e fibra de sobra.",
+   "a": "O senhor da aveia, com outro rosto no lugar. Ovelha, nenhuma."
+  },
+  "-Yo": {
+   "t": "Volta rápida",
+   "x": "Uncharted 2 e Shadow of the Colossus em 2017. Três anos depois, mais um: Breath of Fire, de 1993.",
+   "a": "Uma piloto apoiada na moto, capacete na frente."
+  },
+  "Doutor Sono": {
+   "t": "Bons sonhos",
+   "x": "Três jogos em 2018: Milon no Doki Doki Daibouken, Pokémon Trading Card Game 2 e Four Swords Adventures. Os dois primeiros só foram lançados no Japão na época.",
+   "a": "Um senhor de óculos escuros, bigode branco e camiseta tie-dye."
+  },
+  "CrazyGuitar": {
+   "t": "Trio afinado",
+   "x": "Spider-Man, Dragon Ball FighterZ e Resident Evil 2. Três jogos em 2019, nenhum deles de guitarra.",
+   "a": "Uma guitarra com asas esculpidas no corpo."
+  },
+  "Grave Uypo": {
+   "t": "Dupla de 2015",
+   "x": "Mega Man 7 e Life is Strange. Num deles dá para voltar no tempo, no outro você só gostaria.",
+   "a": "Um personagem de anime de cabelo cinza e gola alta."
+  },
+  "Odisseus": {
+   "t": "Viagem curta e difícil",
+   "x": "Dark Souls e Resident Evil Remake, em 2015. O Odisseu original levou dez anos para voltar. Este ainda não voltou.",
+   "a": "Alfred E. Neuman, da revista Mad. Ele não está preocupado."
+  },
+  "JonattanAgra": {
+   "t": "Do fundo do mar ao apocalipse",
+   "x": "Dois jogos em 2015, Bioshock e Darksiders. Um acaba com uma cidade, o outro já começa com o mundo acabado."
+  },
+  "Skyloft": {
+   "t": "Ilha errada",
+   "x": "Tem nome de Zelda: Skyward Sword, mas zerou The Last of Us e Dragon's Dogma em 2015.",
+   "a": "O estandarte de 40 anos de The Legend of Zelda."
+  },
+  "SagaOPC": {
+   "t": "Clássicos de 1997 e 2000",
+   "x": "Symphony of the Night e Grandia II. Só dois jogos em 2015, e dá para defender os dois em qualquer discussão.",
+   "a": "Um careca de headset e joinha, com cara de transmissão ao vivo."
+  },
+  "DarkShade": {
+   "t": "Hong Kong e Londres",
+   "x": "Sleeping Dogs e ZombiU em 2015. O segundo ninguém mais registrou.",
+   "a": "Uma figura mascarada de olhos vermelhos e duas pistolas."
+  },
+  "Wastelander": {
+   "t": "RPG sem atalho",
+   "x": "Dragon Age: Inquisition e The Witcher 2. São dois jogos em 2015 e mais horas que muita lista de dez.",
+   "a": "Sonya Blade, do primeiro Mortal Kombat, comemorando."
+  },
+  "Kalango.": {
+   "t": "Batida perfeita",
+   "x": "Trouxe Tomb Raider e Burnout Paradise em 2015. Outros três zeraram a remasterização, mas a versão original só aparece aqui.",
+   "a": "Um rapaz de bigode fino e olheiras, no traço de Zelda: Wind Waker."
+  },
+  "KazumaKiryu": {
+   "t": "O Dragão foi treinar",
+   "x": "Só jogo de briga em 2016: Dead or Alive 5 e Nidhogg. Yakuza, nenhum."
+  },
+  "JoHN_WinchesteR": {
+   "t": "Debaixo da terra, debaixo d'água",
+   "x": "Metro: Last Light e Bioshock 2, em 2016. Dois lugares sem janela.",
+   "a": "Jackie Chun, de Dragon Ball. Qualquer semelhança com Mestre Kame é coincidência."
+  },
+  "primooooo_": {
+   "t": "Cinco letras O",
+   "x": "E dois jogos em 2016: Uncharted 4 e The Walking Dead Season Two.",
+   "a": "O origami de Heavy Rain."
+  },
+  "Danilo Souza": {
+   "t": "Dois acertos de contas",
+   "x": "God of War e Sleeping Dogs, em 2016. Vingança na Grécia e vingança em Hong Kong.",
+   "a": "Hatsune Miku, cantando sobre outra coisa."
+  },
+  "brunofrancaa": {
+   "t": "Tesouro e tática",
+   "x": "Uncharted 4 e o Fire Emblem de Game Boy Advance, em 2017."
+  },
+  "Perekopeko": {
+   "t": "Direto da loja",
+   "x": "Resident Evil 7 e Nier: Automata em 2017, os dois recém-lançados. Duas escolhas, nenhum erro."
+  },
+  "Mega_X": {
+   "t": "Cadê o X?",
+   "x": "Ratchet & Clank 2 e Tekken Revolution em 2017. Mega Man X não veio.",
+   "a": "Mega Man X de cachecol vermelho ao vento. Pelo menos na foto ele veio."
+  },
+  "E.Jean": {
+   "t": "Dupla melancólica",
+   "x": "Metal Gear Solid V e Nier, em 2018. Ninguém saiu ileso.",
+   "a": "A Morte, de Darksiders II, de foice na mão."
+  },
+  "caioo": {
+   "t": "Luta ou fuga",
+   "x": "Street Fighter V e Until Dawn em 2018. Num se bate, no outro se corre."
+  },
+  "DitaParlo": {
+   "t": "Drama e aventura",
+   "x": "Life is Strange e Uncharted 4, em 2018."
+  },
+  "berna1987": {
+   "t": "Máquinas contra o mundo",
+   "x": "Wolfenstein: The New Order e Nier: Automata em 2019. Robô não faltou.",
+   "a": "Pink Floyd em foto antiga, com o nome embaixo."
+  },
+  "Rifiguesantos": {
+   "t": "Chapéu e ratos",
+   "x": "Super Mario Odyssey e A Plague Tale: Innocence, em 2020. Difícil achar dois climas mais diferentes.",
+   "a": "O logo da NBA, só que o jogador está sentado. Banco de reservas."
+  },
+  "Farbanks": {
+   "t": "Um salto de fé",
+   "x": "Assassin's Creed II, em 2015. Um jogo só, mas do lado certo da série.",
+   "a": "Uma garota de capacete de aviador fazendo bola de chiclete."
+  },
+  "Mr. Smoke": {
+   "t": "Volta única",
+   "x": "Super Mario Kart, em 2015. Largou, chegou e foi embora.",
+   "a": "Um camundongo mal-encarado, versão oficina de um certo rato famoso."
+  },
+  "JUGULADOR": {
+   "t": "Só mais um turno",
+   "x": "Civilization: Beyond Earth, em 2015. Um jogo na lista, mas quem conhece a série sabe onde foi parar o resto do ano."
+  },
+  "voidZero": {
+   "t": "Um bilhão de armas",
+   "x": "Borderlands, em 2015. Uma lista de um jogo e um inventário cheio."
+  },
+  "Future_Soldier": {
+   "t": "Procurado",
+   "x": "Need for Speed: Most Wanted, em 2015. Fugiu da polícia e do desafio.",
+   "a": "Um rosto no escuro, só um olho aparecendo."
+  },
+  "RodrigoRamalho": {
+   "t": "Seis filmes, um jogo",
+   "x": "LEGO Star Wars: The Complete Saga, em 2015. Na conta vale um, na prática são seis filmes.",
+   "a": "Wario, bem de perto. Perto demais."
+  },
+  "rjaimesouza1991": {
+   "t": "Fase sem fim",
+   "x": "Super Mario Maker, em 2016. Zerar um jogo que os outros continuam criando é um feito.",
+   "a": "Um inkling de Splatoon, de óculos aviador e coque."
+  },
+  "SS_Snake": {
+   "t": "Achado de 3DS",
+   "x": "The Starship Damrey, em 2016. É o único registro do jogo em doze anos de desafio.",
+   "a": "Snake mirando, no traço de Yoji Shinkawa."
+  },
+  "Bahax": {
+   "t": "Um só, e dói",
+   "x": "Crisis Core: Final Fantasy VII, em 2016. Quem chegou ao final entende por que parou ali.",
+   "a": "Uma Mona Lisa refeita com uma criatura de camisa azul, entre velas."
+  },
+  "Leo ~ Sp": {
+   "t": "Leve e redondo",
+   "x": "Kirby: Triple Deluxe, em 2016. Um jogo, zero estresse.",
+   "a": "O Coisa, do Quarteto Fantástico, de charuto. Não parece fã de Kirby, mas é."
+  },
+  "william_magalhaes": {
+   "t": "Cowabunga",
+   "x": "Teenage Mutant Ninja Turtles: The Hyperstone Heist, em 2017. Um jogo, quatro tartarugas.",
+   "a": "Um burrinho de metal com olhos arregalados."
+  },
+  "Mal'Ganis": {
+   "t": "Cavaleiro de um jogo",
+   "x": "The Order: 1886, em 2017. O nome é do senhor do medo de Warcraft, a lista é da Londres vitoriana.",
+   "a": "Joseph Joestar, de JoJo, já sabendo a sua próxima fala."
+  },
+  "Rodrigo dsf": {
+   "t": "Triple Triad",
+   "x": "Final Fantasy VIII, em 2018. Um jogo só, sem contar as partidas de carta.",
+   "a": "Mega Man X, com o nome na legenda."
+  },
+  "Inari": {
+   "t": "Hyrule bastou",
+   "x": "The Legend of Zelda: Breath of the Wild, em 2018. Com um mapa desses, não faltou mais nada."
+  },
+  "Liljhou": {
+   "t": "Explosão única",
+   "x": "Just Cause 3, em 2018. Um jogo na lista, um arquipélago inteiro em chamas.",
+   "a": "Kratos de barba. Just Cause devia ser mais relaxante."
+  },
+  "Red Baron": {
+   "t": "Pouso no Egito",
+   "x": "Assassin's Creed Origins, em 2018. O Barão trocou o avião por uma águia.",
+   "a": "O logo do Red Baron, capacete e bigode."
+  },
+  "RodieTogato": {
+   "t": "Pedido na mesa",
+   "x": "Overcooked! 2, em 2019. Uma lista curta, uma cozinha em chamas."
+  },
+  "Taki": {
+   "t": "Vozes na cabeça",
+   "x": "Hellblade: Senua's Sacrifice, em 2019. Melhor com fone.",
+   "a": "A capa de Jar of Flies, do Alice in Chains."
+  },
+  "GwanTZ": {
+   "t": "Missão única",
+   "x": "Call of Duty: Modern Warfare, em 2020. Entrou, limpou a sala e saiu.",
+   "a": "Lelouch, de Code Geass, pronto para dar uma ordem."
+  },
+  "capixaba": {
+   "t": "Direto ao ponto",
+   "x": "Wolfenstein II: The New Colossus, em 2020. Uma lista sem rodeios."
+  },
+  "marcus882": {
+   "t": "Uma dimensão a mais",
+   "x": "Super Mario 3D Land, em 2020. Um jogo, e dos bons para levar no bolso.",
+   "a": "Um soldado de armadura pesada, em cartaz vermelho e preto."
+  },
+  "Shazão": {
+   "t": "Coragem",
+   "x": "Sonic R, em 2020. De todos os jogos de corrida do mundo, escolheu este. Respeito."
   }
  }
 }
