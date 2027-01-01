@@ -226,7 +226,7 @@ nav a:hover{border-color:var(--ln)}
 <script>
 {
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), nf=n=>n.toLocaleString('pt-BR');
-const COR=['#ff6f86','#ffa856','#f4dc6a','#62b8ff','#8ffff0','#d794ff','#9be36b'];
+const COR=['#ff6f86','#ffa856','#f4dc6a','#62b8ff','#8ffff0','#d794ff','#9be36b','#e6c3a5','#ff9f8a','#c7d0e8','#6fd6a3','#a9a2ff','#ffc2dc','#d3c34f'];
 const METAS=[[1,'participou','Participou'],[26,'b26','26 jogos'],[52,'b52','52 jogos'],[70,'b70','70 jogos'],[100,'b100','100 jogos'],[150,'b150','150 jogos']];
 const IMG=n=>window.IMGS?.[n]||n;
 let D=[],ANOS=[],JOG=[],LK={},ANT={},RAW=[],img={};
@@ -258,7 +258,7 @@ function prepara(raw){const rows=raw.map(r=>({g:certo(nome(r[0]),lim(r[4]).slice
 
 const conta=(rows,c)=>{const m=new Map();for(const r of rows)if(r[c])m.set(r[c],(m.get(r[c])||0)+1);return[...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt'))};
 const lider=l=>{const t=l.filter(x=>x[1]===l[0][1]).map(x=>x[0]);return t.join(', ')+' ('+l[0][1]+')'};
-const cor=a=>COR[(a-2021+700)%7];
+const cor=a=>COR[(a-2021+1400)%14];
 const bot=(el,ops,at,fn)=>{el.innerHTML=ops.map(([v,t])=>`<button data-v="${esc(v)}" aria-pressed="${v===at}">${esc(t)}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)fn(b.dataset.v)}};
 const barras=(el,l,c)=>{const m=Math.max(1,...l.map(x=>x[1]));el.innerHTML=l.map(([k,n])=>`<div class="b"><div><span>${esc(k)}</span><b>${n}</b></div><u style="width:${n/m*100}%;background:${c?c(k):'var(--aq)'}"></u></div>`).join('')};
 
@@ -308,6 +308,7 @@ function mostraCq(){const l=conquistas(S.j,S.a),n=l.filter(x=>x.ok).length;$('cq
 
 /* ---------- assinatura ---------- */
 const EST=[['badges','Badges'],['conq','Conquistas'],['hist','Histórico'],['claro','Troféu claro'],['escuro','Troféu escuro']];
+const anosHist=v=>[...new Set(v.map(r=>r.a))].sort().slice(-12); /* só os anos de que a pessoa participou */
 const sigAno=()=>S.a||D.filter(r=>r.j===S.j).reduce((m,r)=>r.a>m?r.a:m,'');
 function desenha(c,k){
  const W=700,H=110;c.width=W*k;c.height=H*k;const x=c.getContext('2d');x.scale(k,k);x.imageSmoothingQuality='high';
@@ -319,7 +320,7 @@ function desenha(c,k){
  T(S.j,53,102,12,600,'center',ink,98);
  T('Desafio dos 52 jogos em um ano'+(h?'':' · '+a),345,17,14,800);
  I(img.logo,638,24,84,38);T('Total de jogos',638,60,12,400,'center',sub);T(String(n),638,92,32,800);
- if(h){const l=ANOS.slice(-7),st=460/l.length;l.forEach((y,i)=>{const q=meus.filter(r=>r.a===y).length,X=115+st*(i+.5);T(q?String(q):'–',X,70,Math.min(32,st*.42),800,'center',q>=52?'#a5126a':ink);T(y,X,95,13,400,'center',sub)})}
+ if(h){const l=anosHist(meus),st=460/l.length;l.forEach((y,i)=>{const q=meus.filter(r=>r.a===y).length,X=115+st*(i+.5);T(q?String(q):'–',X,70,Math.min(32,st*.42),800,'center',q>=52?'#a5126a':ink);T(y,X,95,13,400,'center',sub)})}
  else if(S.e==='badges'){const l=METAS.filter(m=>n>=m[0]),st=Math.min(92,456/l.length);l.forEach(([m,f,t],i)=>{const X=345+(i-(l.length-1)/2)*st;I(img[f],X,58,74,66);T(t,X,103,12,600,'center',sub,st-4)})}
  else if(S.e==='conq'){const l=conquistas(S.j,a).filter(x=>x.ok),st=Math.min(92,456/(l.length||1));if(!l.length)T('Nenhuma conquista em '+a+' ainda',345,72,16,600,'center',sub);l.forEach((x,i)=>{const X=345+(i-(l.length-1)/2)*st;I(img['c-'+x.k],X,58,Math.min(74,st+10),66);T(x.c,X,103,12,600,'center',sub,st-4)})}
  else{I(img.trofeu,155,63,60,80);x.strokeStyle=dk?'#aaa':'#b9b9c2';x.beginPath();x.moveTo(205,40);x.lineTo(565,40);x.moveTo(205,92);x.lineTo(565,92);x.stroke();T(S.j,385,76,30,800,'center',ink,350)}
@@ -331,7 +332,7 @@ const sigArq=(j,a,e)=>'assinaturas/'+(e==='hist'?`historico/${sigId(j)}`:`${a}/$
 window.ASSINATURAS={
  lista:()=>JOG.flatMap(j=>{const meus=D.filter(r=>r.j===j),as=[...new Set(meus.map(r=>r.a))].sort();
   return[...as.flatMap(a=>EST.filter(e=>e[0]!=='hist').map(e=>[a,e[0]])),['','hist']].map(([a,e])=>({j,a,e,foto:link(j)?arq(link(j)):'',arqs:[j,...(ANT[j]||[])].map(k=>sigArq(k,a,e)),
-   dados:[j,a,e,e==='hist'?ANOS.slice(-7).map(y=>[y,meus.filter(r=>r.a===y).length]).concat(meus.length):meus.filter(r=>r.a===a).length,e==='conq'?conquistas(j,a).filter(x=>x.ok).map(x=>x.c):0]}))}),
+   dados:[j,a,e,e==='hist'?anosHist(meus).map(y=>[y,meus.filter(r=>r.a===y).length]).concat(meus.length):meus.filter(r=>r.a===a).length,e==='conq'?conquistas(j,a).filter(x=>x.ok).map(x=>x.c):0]}))}),
  codigo:()=>desenha+JSON.stringify(METAS),
  async png({j,a,e,foto}){S.j=j;S.a=a;S.e=e;visto.add(j);if(foto&&!avc.has(j))await new Promise(ok=>{const i=new Image;i.onload=()=>{avc.set(j,i);ok()};i.onerror=ok;i.src=foto});const c=document.createElement('canvas');desenha(c,1);return c.toDataURL('image/png')}};
 $('slk').onfocus=e=>e.target.select();
