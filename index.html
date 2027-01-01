@@ -67,12 +67,15 @@ nav a:hover{border-color:var(--ln)}
 <style>
 .sig{background:var(--pan)}.sig .w{padding-block:36px}
 #baixa{background:var(--pk)!important;border-color:var(--pk);color:#1a0410!important}
+.sl{margin-top:20px;max-width:1050px}.sl label{font-weight:600}.sl div{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.sl input{flex:1 1 280px;min-width:0}.sl p{font-size:15px}
 #cv{width:100%;max-width:1050px;display:block;margin:18px 0;border:1px solid var(--ln)}
 </style>
 <section class="sig"><div class="w"><h2>Assinatura para o fórum</h2><p class="mut" id="sigano"></p>
 <canvas id="cv" width="1400" height="220" role="img" aria-label="Prévia da assinatura"></canvas>
 <div class="row"><div class="row" id="est" role="group" aria-label="Modelo da assinatura"></div>
-<button class="go" id="baixa">Baixar PNG</button></div><p id="smsg" class="mut" role="status" style="margin-top:10px"></p></div></section>
+<button class="go" id="baixa">Baixar PNG</button></div>
+<div class="sl"><label for="slk">Link da imagem para a assinatura do fórum</label><div><input id="slk" readonly><button class="go" id="slc">Copiar link</button></div>
+<p class="mut">No fórum, abra a edição da assinatura, clique no botão de imagem, cole o link e escolha Inserir. Se os seus jogos forem corrigidos aqui, a imagem do link é atualizada.</p></div><p id="smsg" class="mut" role="status" style="margin-top:10px"></p></div></section>
 <style>
 .rs{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:36px 56px;padding-block:40px 20px;align-items:start}
 #rc{width:100%;display:block;margin:18px 0;border:1px solid var(--ln)}
@@ -320,7 +323,21 @@ function desenha(c,k){
  else if(S.e==='conq'){const l=conquistas(S.j,a).filter(x=>x.ok),st=Math.min(92,456/(l.length||1));if(!l.length)T('Nenhuma conquista em '+a+' ainda',345,72,16,600,'center',sub);l.forEach((x,i)=>{const X=345+(i-(l.length-1)/2)*st;I(img['c-'+x.k],X,58,Math.min(74,st+10),66);T(x.c,X,103,12,600,'center',sub,st-4)})}
  else{I(img.trofeu,155,63,60,80);x.strokeStyle=dk?'#aaa':'#b9b9c2';x.beginPath();x.moveTo(205,40);x.lineTo(565,40);x.moveTo(205,92);x.lineTo(565,92);x.stroke();T(S.j,385,76,30,800,'center',ink,350)}
 }
-function assina(){retro();bot($('est'),EST,S.e,v=>{S.e=v;assina()});$('sigano').textContent=S.e==='hist'?'Todos os anos, com destaque para os que bateram 52.':`Referente ao desafio de ${sigAno()}. Troque o ano lá em cima para gerar outra.`;desenha($('cv'),2);$('smsg').textContent=avc.has(S.j)?'':'A foto desta pessoa ainda não tem cópia no site, por isso a assinatura sai com as iniciais. Para incluir agora: clique com o botão direito na foto lá em cima, escolha "Copiar imagem" e cole nesta página com Ctrl+V.'}
+/* Link da imagem: a ação "Gerar assinaturas" no GitHub desenha todas com a função acima e guarda em assinaturas/. */
+const SITE='https://desafio52jogos.github.io/';
+const sigId=j=>[...chave(j)].map(c=>/[a-z0-9]/.test(c)?c:'-'+c.codePointAt(0).toString(16)).join('');
+const sigArq=(j,a,e)=>'assinaturas/'+(e==='hist'?`historico/${sigId(j)}`:`${a}/${sigId(j)}-${e}`)+'.png';
+window.ASSINATURAS={
+ lista:()=>JOG.flatMap(j=>{const meus=D.filter(r=>r.j===j),as=[...new Set(meus.map(r=>r.a))].sort();
+  return[...as.flatMap(a=>EST.filter(e=>e[0]!=='hist').map(e=>[a,e[0]])),['','hist']].map(([a,e])=>({j,a,e,foto:link(j)?arq(link(j)):'',arqs:[j,...(ANT[j]||[])].map(k=>sigArq(k,a,e)),
+   dados:[j,a,e,e==='hist'?ANOS.slice(-7).map(y=>[y,meus.filter(r=>r.a===y).length]).concat(meus.length):meus.filter(r=>r.a===a).length,e==='conq'?conquistas(j,a).filter(x=>x.ok).map(x=>x.c):0]}))}),
+ codigo:()=>desenha+JSON.stringify(METAS),
+ async png({j,a,e,foto}){S.j=j;S.a=a;S.e=e;visto.add(j);if(foto&&!avc.has(j))await new Promise(ok=>{const i=new Image;i.onload=()=>{avc.set(j,i);ok()};i.onerror=ok;i.src=foto});const c=document.createElement('canvas');desenha(c,1);return c.toDataURL('image/png')}};
+$('slk').onfocus=e=>e.target.select();
+$('slc').onclick=async()=>{const u=$('slk').value,m=$('smsg');let ok=true;try{await navigator.clipboard.writeText(u)}catch{$('slk').select();try{ok=document.execCommand('copy')}catch{ok=false}}
+ const ha=await new Promise(r=>{const i=new Image;i.onload=()=>r(true);i.onerror=()=>r(false);i.src=u+'?'+Date.now()});
+ m.textContent=(ok?'Link copiado.':'O navegador não deixou copiar. O link está selecionado: use Ctrl+C.')+(ha?ls.get('av:'+S.j)?' A imagem do link usa a foto guardada no site, não a que você colou aqui.':'':' A imagem dele ainda não foi publicada, tente de novo em alguns minutos.');evento('link-'+S.e,'Copiou link: '+EST.find(x=>x[0]===S.e)[1])};
+function assina(){retro();$('slk').value=SITE+sigArq(S.j,sigAno(),S.e);bot($('est'),EST,S.e,v=>{S.e=v;assina()});$('sigano').textContent=S.e==='hist'?'Todos os anos, com destaque para os que bateram 52.':`Referente ao desafio de ${sigAno()}. Troque o ano lá em cima para gerar outra.`;desenha($('cv'),2);$('smsg').textContent=avc.has(S.j)?'':'A foto desta pessoa ainda não tem cópia no site, por isso a assinatura sai com as iniciais. Para incluir agora: clique com o botão direito na foto lá em cima, escolha "Copiar imagem" e cole nesta página com Ctrl+V.'}
 async function salva(nome,b){if(window.claude?.use){const d=await Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(r,8000,null))]);if(!d)throw 0;await d.save({filename:nome,data:b})}else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nome;a.click()}}
 $('baixa').onclick=()=>{const c=document.createElement('canvas');desenha(c,1);const nome=`assinatura-${chave(S.j)||'jogador'}-${S.e==='hist'?'historico':sigAno()}.png`;
  c.toBlob(async b=>{const m=$('smsg');try{
