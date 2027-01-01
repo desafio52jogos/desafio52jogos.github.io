@@ -296,11 +296,12 @@ function lista(v){const q=chave($('qj').value.trim()||'~'),b=$('qj').value.trim(
 
 /* ---------- conquistas ---------- */
 const CQ=[['retro','Retrô'],['antenado','Antenado'],['fa','Fã de carteirinha','Fã'],['ecletico','Eclético'],['maratona','Maratonista'],['campeao','Campeão do ano','Campeão'],['veterano','Veterano'],['lenda','Lenda']];
+const CARREIRA=6; /* anos para Veterano (participou) e Lenda (52 ou mais) */
 function doAno(j,a){const v=D.filter(r=>r.j===j&&r.a===a),n=v.filter(r=>+r.l<2000).length,l=v.filter(r=>r.l===a).length,d=conta(v,'d')[0],t=new Set(v.map(r=>r.t)).size,g=conta(v,'g')[0],rk=conta(D.filter(r=>r.a===a),'j'),pos=1+rk.filter(x=>x[1]>v.length).length;
  return{retro:[n>=20,`${n} de 20 jogos lançados antes de 2000`,`${n} jogos de antes de 2000`],antenado:[l>=10,`${l} de 10 lançamentos do ano`,`${l} lançamentos do ano`],fa:[d[1]>=10,`${d[1]} de 10 jogos do mesmo estúdio`,`${d[1]} jogos: ${d[0]}`],ecletico:[t>=20,`${t} de 20 gêneros`,`${t} gêneros diferentes`],maratona:[g[1]>=3,`Zerar o mesmo jogo 3 vezes`,`${g[0]}, ${g[1]} vezes`],campeao:[pos===1,`Terminar em 1º (ficou em ${pos}º)`,`1º lugar em ${a}`]}}
-function conquistas(j,a){const meus=[...new Set(D.filter(r=>r.j===j).map(r=>r.a))].sort(),q52=meus.filter(y=>D.filter(r=>r.j===j&&r.a===y).length>=52).length,T=ANOS.length,o={};
+function conquistas(j,a){const meus=[...new Set(D.filter(r=>r.j===j).map(r=>r.a))].sort(),q52=meus.filter(y=>D.filter(r=>r.j===j&&r.a===y).length>=52).length,o={};
  if(a)Object.assign(o,doAno(j,a));else{const m=meus.map(y=>[y,doAno(j,y)]);for(const k in m[0][1]){const w=m.filter(x=>x[1][k][0]).map(x=>x[0]);o[k]=[w.length>0,'Ainda não conquistada','Em '+w.join(', ')]}}
- o.veterano=[meus.length===T,`Participou de ${meus.length} dos ${T} desafios`,`Participou dos ${T} desafios`];o.lenda=[q52===T,`52+ em ${q52} dos ${T} anos`,`52+ em todos os ${T} anos`];
+ o.veterano=[meus.length>=CARREIRA,`${meus.length} de ${CARREIRA} desafios`,`Participou de ${meus.length} desafios`];o.lenda=[q52>=CARREIRA,`52+ em ${q52} de ${CARREIRA} anos`,`52+ em ${q52} anos`];
  return CQ.map(([k,n,c])=>({k,n,c:c||n,ok:o[k][0],t:o[k][0]?o[k][2]:o[k][1]}))}
 function mostraCq(){const l=conquistas(S.j,S.a),n=l.filter(x=>x.ok).length;$('cqt').textContent=`${n} de ${l.length}`+(S.a?` em ${S.a}. Veterano e Lenda contam a carreira toda.`:' somando todos os anos.');
  $('cq').innerHTML=[...l].sort((a,b)=>b.ok-a.ok).map(x=>`<div class="${x.ok?'':'off'}"><img src="${IMG('c-'+x.k+'.png')}" alt=""><span><b>${x.n}</b><small>${esc(x.t)}</small></span></div>`).join('')}
@@ -539,7 +540,9 @@ function rota(){const [p,q,q2]=location.hash.slice(1).split('/'),h=V.includes(p)
 function apelidos(rows){const g=new Map(),ult=new Map();ANT={};for(const r of rows){const a=ult.get(r.o);if(!a||r.a>a)ult.set(r.o,r.a)}
  for(const j of ult.keys()){const id=/outerspace\.com\.br\/data\/avatars\/\w\/\d+\/(\d+)\./.exec(LK[j]||'')?.[1];if(id)g.set(id,[...(g.get(id)||[]),j])}
  const novo=new Map();for(const l of g.values())if(l.length>1){l.sort((a,b)=>ult.get(b).localeCompare(ult.get(a)));l.slice(1).forEach(j=>novo.set(j,l[0]));ANT[l[0]]=l.slice(1)}
- for(const r of rows)r.j=novo.get(r.o)||r.o}
+ for(const r of rows)r.j=novo.get(r.o)||r.o;
+ /* nome antigo que só existe na relação de links também aparece em 'Antes' */
+ const UID=/outerspace\.com\.br\/data\/avatars\/\w\/\d+\/(\d+)\./;for(const j in LK){if(ult.has(j))continue;const l=g.get(UID.exec(LK[j])?.[1]);if(l)(ANT[l[0]]=ANT[l[0]]||[]).push(j)}}
 function instala(rows){apelidos(rows);D=rows;ANOS=[...new Set(D.map(r=>r.a))].sort();const rk=conta(D,'j');JOG=rk.map(x=>x[0]).sort((a,b)=>a.localeCompare(b,'pt'));
  indexa();GJ=null;$('jl').innerHTML='';Q.n=0;$('pj').innerHTML=$('da').innerHTML=$('db').innerHTML=JOG.map(j=>`<option>${esc(j)}</option>`).join('');const u=ANOS.at(-1);if(!JOG.includes(S.j)){S.j=conta(D.filter(r=>r.a===u),'j')[0][0]}S.a=u;S.ra=u;jogador();rankings();timeline();maquina();curiosidades();semLink()}
 $('pj').onchange=e=>{S.j=e.target.value;if(!S.a)S.a='';jogador()};
