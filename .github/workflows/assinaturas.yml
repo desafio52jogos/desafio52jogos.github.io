@@ -1,0 +1,32 @@
+name: Gerar assinaturas
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [dados.json, nomes.json, index.html, gerar-assinaturas.mjs, .github/workflows/assinaturas.yml, '*.png', '*.jpg']
+permissions:
+  contents: write
+  pages: write
+concurrency: assinaturas
+jobs:
+  assinaturas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Baixar o site
+        run: git clone --depth 1 "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" .
+      - name: Desenhar as assinaturas
+        run: |
+          npm install --no-save --no-package-lock puppeteer-core@24
+          node gerar-assinaturas.mjs
+      - name: Salvar e publicar
+        run: |
+          git config user.name "assinaturas"
+          git config user.email "desafio52jogos@outlook.com"
+          git add assinaturas
+          if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
+          git commit -q -m "Atualiza as assinaturas"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && break; [ $i = 5 ] && exit 1; sleep 10; done
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
